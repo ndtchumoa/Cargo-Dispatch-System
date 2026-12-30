@@ -1,0 +1,253 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.18">
+	<ConfigVersions>
+		<Metadata name="AccumulationRegister.ShipmentStatusByPoint" id="1e1741df-74fd-4bc4-9845-a1605cd88501" configVersion="d2bba5e6c06b8145a4ee20fb4f51547200000000">
+			<Metadata name="AccumulationRegister.ShipmentStatusByPoint.Dimension.RouteSegment" id="2df58cee-e8ae-4b21-9f80-dc0f966a3b11"/>
+			<Metadata name="AccumulationRegister.ShipmentStatusByPoint.Dimension.Assignment" id="30ba8103-1d41-477e-a67c-21b636a6f690"/>
+			<Metadata name="AccumulationRegister.ShipmentStatusByPoint.Resource.Quantity" id="8a9534dc-68e0-4d2d-80ea-8da3e4d6eddb"/>
+			<Metadata name="AccumulationRegister.ShipmentStatusByPoint.Dimension.Order" id="92d7abd0-b861-45c9-ac3b-79431dbaaa3a"/>
+		</Metadata>
+		<Metadata name="Catalog.Customer" id="3c67a782-bf3d-419d-890f-43d3cea90b25" configVersion="5a523fcabb929a4e8970d183ef3e38da00000000">
+			<Metadata name="Catalog.Customer.Attribute.Email" id="6e41b193-6cc2-44ba-a34d-ffd52155d5aa"/>
+			<Metadata name="Catalog.Customer.Attribute.Address" id="973f4aeb-c331-4d3a-a268-b9dc37c09386"/>
+			<Metadata name="Catalog.Customer.Attribute.Phone" id="c5167498-c619-49a7-9731-b6cc60e084da"/>
+		</Metadata>
+		<Metadata name="Catalog.Customer.Form.ItemForm" id="eb53f1a1-75ec-4501-a74a-1b3848869d0e" configVersion="a454907d06e9e345ad37f6535a438eea00000000"/>
+		<Metadata name="Catalog.Customer.Form.ItemForm.Form" id="eb53f1a1-75ec-4501-a74a-1b3848869d0e.0" configVersion="eea6dc3f47fb2b409f4282612e57f29000000000"/>
+		<Metadata name="Catalog.Customer.Form.ListForm" id="4f66e97c-37d6-4495-bbbd-3bf40b0b72b0" configVersion="d73c6f6855fb0b4fac0aa0073c3316af00000000"/>
+		<Metadata name="Catalog.Customer.Form.ListForm.Form" id="4f66e97c-37d6-4495-bbbd-3bf40b0b72b0.0" configVersion="7899aa7e5e310043b118ec1b005609fa00000000"/>
+		<Metadata name="Catalog.Customer.ObjectModule" id="3c67a782-bf3d-419d-890f-43d3cea90b25.0" configVersion="4041a97091b239418f866eeef58429d800000000"/>
+		<Metadata name="Catalog.DeliveryStaff" id="f0a972b5-3313-47f2-803f-96095212cf18" configVersion="69fc21decf0c5443b479c9a65262321f00000000">
+			<Metadata name="Catalog.DeliveryStaff.Attribute.Email" id="2d47e7d1-a52d-4fd6-b1d8-0a43cd00190e"/>
+			<Metadata name="Catalog.DeliveryStaff.Attribute.Address" id="300dc50b-44c4-4225-8216-8c36c1d2bfc8"/>
+			<Metadata name="Catalog.DeliveryStaff.Attribute.UserName" id="d683567f-9b4b-4555-8c5f-cbc17c67769e"/>
+			<Metadata name="Catalog.DeliveryStaff.Attribute.Phone" id="ea87e45c-a889-406f-b0a1-b3b24790245b"/>
+		</Metadata>
+		<Metadata name="Catalog.DeliveryStaff.Form.ItemForm" id="5398e662-519a-4ce6-9c31-cfbe61f00aa4" configVersion="f54f154b0f1ff64cbfd71f2b2650ebbf00000000"/>
+		<Metadata name="Catalog.DeliveryStaff.Form.ItemForm.Form" id="5398e662-519a-4ce6-9c31-cfbe61f00aa4.0" configVersion="cde25a8835c0bb4dacf105a5802b845600000000"/>
+		<Metadata name="Catalog.DeliveryStaff.Form.ListForm" id="cfeef96c-fff0-4153-a5ce-17640147d480" configVersion="21e1268618b5694e88af032d4d4cbea400000000"/>
+		<Metadata name="Catalog.DeliveryStaff.Form.ListForm.Form" id="cfeef96c-fff0-4153-a5ce-17640147d480.0" configVersion="1fdad192666d304bb66a300d574f4a2e00000000"/>
+		<Metadata name="Catalog.DeliveryStaff.ObjectModule" id="f0a972b5-3313-47f2-803f-96095212cf18.0" configVersion="4ffc504944fe1240bbc3b8e521987e6700000000"/>
+		<Metadata name="Catalog.Route" id="f6da740b-44e3-4e98-a4e6-1e16608c630d" configVersion="9e74e8d33677ea4c8187a7af9e596a0900000000">
+			<Metadata name="Catalog.Route.Attribute.Status" id="d2aef02f-a8a5-41a4-9bf8-0ac86d61b030"/>
+		</Metadata>
+		<Metadata name="Catalog.Route.Form.ItemForm" id="4733e61b-d769-4ea2-b78e-bb3a031c04cb" configVersion="39b9fbe53fd796419b281a432993394500000000"/>
+		<Metadata name="Catalog.Route.Form.ItemForm.Form" id="4733e61b-d769-4ea2-b78e-bb3a031c04cb.0" configVersion="8bb94dfb9d2fb645b7469dd5dd02272f00000000"/>
+		<Metadata name="Catalog.Route.Form.ListForm" id="2a5ce4da-694d-4ceb-b322-d8bb0ae0d644" configVersion="c8e8e4a6c335014ba6a8a52152aef4f700000000"/>
+		<Metadata name="Catalog.Route.Form.ListForm.Form" id="2a5ce4da-694d-4ceb-b322-d8bb0ae0d644.0" configVersion="ebabeb492b7f99498993d40791a7dd9c00000000"/>
+		<Metadata name="Catalog.Route.ObjectModule" id="f6da740b-44e3-4e98-a4e6-1e16608c630d.0" configVersion="3e88540ee38cae4ea86cc110120c18a900000000"/>
+		<Metadata name="Catalog.RouteSegment" id="8a54c9e9-dbbe-43b0-910a-ac9b18e8aa38" configVersion="c03eb7bc48f46a4999f230f67d569c9300000000">
+			<Metadata name="Catalog.RouteSegment.Attribute.Length" id="17336687-3250-43e7-8f85-05d6e0e6cf18"/>
+			<Metadata name="Catalog.RouteSegment.Attribute.StartPoint" id="327c1324-106d-412d-9567-3763d8f83817"/>
+			<Metadata name="Catalog.RouteSegment.Attribute.SequenceNumber" id="f04c59d1-1882-4a83-adc4-c6ea3dbc995b"/>
+			<Metadata name="Catalog.RouteSegment.Attribute.EndPoint" id="f2525949-35d6-4d32-92bf-0f7cf44a859b"/>
+		</Metadata>
+		<Metadata name="Catalog.RouteSegment.Form.ItemForm" id="5486aed7-841d-48ae-9c0c-e1f90770bb62" configVersion="63d0d4585ee09545b6a8ae69fa87a5ce00000000"/>
+		<Metadata name="Catalog.RouteSegment.Form.ItemForm.Form" id="5486aed7-841d-48ae-9c0c-e1f90770bb62.0" configVersion="013f209667572b41b8a2310ffc9c2f2900000000"/>
+		<Metadata name="Catalog.RouteSegment.Form.ListForm" id="2fc3f935-fd7c-4f87-98a3-91cf1abe0906" configVersion="410208b54fe63b4f88859d05647ba8b400000000"/>
+		<Metadata name="Catalog.RouteSegment.Form.ListForm.Form" id="2fc3f935-fd7c-4f87-98a3-91cf1abe0906.0" configVersion="7943475b9bdb2d45afedaee3272aed4500000000"/>
+		<Metadata name="Catalog.RouteSegment.ObjectModule" id="8a54c9e9-dbbe-43b0-910a-ac9b18e8aa38.0" configVersion="92bcb40fc5b58b4989ab41314dd91a5300000000"/>
+		<Metadata name="Catalog.TransshipmentPoint" id="517cd5ae-e44f-4614-89f6-c96dbfacd8df" configVersion="922950171708d047a27da746e92e28b700000000">
+			<Metadata name="Catalog.TransshipmentPoint.Attribute.PickupTimeStart" id="16248dee-4caa-47d1-b625-91158fa61b61"/>
+			<Metadata name="Catalog.TransshipmentPoint.Attribute.PickupTimeEnd" id="5dd00e91-4993-4c7c-a2ef-36f956f84ef8"/>
+			<Metadata name="Catalog.TransshipmentPoint.Attribute.Address" id="b2973510-f35a-404e-957e-2e8357b50b2d"/>
+		</Metadata>
+		<Metadata name="Catalog.TransshipmentPoint.Form.ItemForm" id="c1673f73-3f07-46ff-be64-a4827b499c70" configVersion="389b6e82af0d9c4096be7e772d1ca90700000000"/>
+		<Metadata name="Catalog.TransshipmentPoint.Form.ItemForm.Form" id="c1673f73-3f07-46ff-be64-a4827b499c70.0" configVersion="c1652c358de9134cbdad3e3e492ea56800000000"/>
+		<Metadata name="Catalog.TransshipmentPoint.Form.ListForm" id="28e6fbb6-b166-4534-8f3c-9171bc8c7af5" configVersion="e1cc27f98c93ff4692319ffda215ee5c00000000"/>
+		<Metadata name="Catalog.TransshipmentPoint.Form.ListForm.Form" id="28e6fbb6-b166-4534-8f3c-9171bc8c7af5.0" configVersion="b796a3946b216340a6b6d31fd8304f3f00000000"/>
+		<Metadata name="Catalog.TransshipmentPoint.ObjectModule" id="517cd5ae-e44f-4614-89f6-c96dbfacd8df.0" configVersion="5f43b12e77964942b3c9a8bf785730cb00000000"/>
+		<Metadata name="Catalog.Vehicle" id="10888351-bfb5-4695-a2ff-ed67df625601" configVersion="5981e9831788454dae9e903b5c25ee8900000000">
+			<Metadata name="Catalog.Vehicle.Attribute.Status" id="1ac5338e-eeed-48e3-b657-7e6e2a14685c"/>
+			<Metadata name="Catalog.Vehicle.Attribute.LoadCapacity" id="1be77b69-6324-4b09-b72d-6985e65b6a49"/>
+			<Metadata name="Catalog.Vehicle.Attribute.VehicleType" id="697d1087-cd9d-4313-8111-a0de098539dc"/>
+		</Metadata>
+		<Metadata name="Catalog.Vehicle.Form.ItemForm" id="1cea52a4-75d1-4937-8d26-2f596aecd451" configVersion="f2af1e952723b340bd8d1c211c9734d900000000"/>
+		<Metadata name="Catalog.Vehicle.Form.ItemForm.Form" id="1cea52a4-75d1-4937-8d26-2f596aecd451.0" configVersion="0576709bbb263642adb008889dd1a52700000000"/>
+		<Metadata name="Catalog.Vehicle.Form.ListForm" id="9c42eacb-eaa0-495c-be98-7242a4b173e3" configVersion="34a75513aa5ef74fbae3d21a50ba0c3500000000"/>
+		<Metadata name="Catalog.Vehicle.Form.ListForm.Form" id="9c42eacb-eaa0-495c-be98-7242a4b173e3.0" configVersion="4603ef5debb2a9449de5831b36ee520900000000"/>
+		<Metadata name="Catalog.Vehicle.ObjectModule" id="10888351-bfb5-4695-a2ff-ed67df625601.0" configVersion="cdd0895b854566439e2a14d370b494ee00000000"/>
+		<Metadata name="CommonCommand.GenerateDemoData" id="c9b2a000-b34c-402a-a75a-cc4d7f72951c" configVersion="d0357fc429e101469d5fb53f9a70bc2f00000000"/>
+		<Metadata name="CommonCommand.GenerateDemoData.CommandModule" id="c9b2a000-b34c-402a-a75a-cc4d7f72951c.2" configVersion="2f58d34396aeb945a33165a0d579fe1d00000000"/>
+		<Metadata name="CommonModule.DemoData" id="f37d7022-dd39-4b38-b1e4-e82ffdd4acd9" configVersion="b282519fb070a34199dec35ade75772e00000000"/>
+		<Metadata name="CommonModule.DemoData.Module" id="f37d7022-dd39-4b38-b1e4-e82ffdd4acd9.0" configVersion="ae98798ba4c42847ab3aadb4a434452d00000000"/>
+		<Metadata name="CommonModule.DispatchRules" id="875a1a28-bb64-4d42-b81c-3ecf36afe4c2" configVersion="da49066d3be5f54e9ee8b46e35547e8100000000"/>
+		<Metadata name="CommonModule.DispatchRules.Module" id="875a1a28-bb64-4d42-b81c-3ecf36afe4c2.0" configVersion="ea2b19bdf802774891eaf5204990b05800000000"/>
+		<Metadata name="CommonModule.FreightRates" id="13e0e47d-2ca1-40ac-bd1d-75236e795ad9" configVersion="d23ef4da63b07f44ae33d62ce79afbf200000000"/>
+		<Metadata name="CommonModule.FreightRates.Module" id="13e0e47d-2ca1-40ac-bd1d-75236e795ad9.0" configVersion="4b88e9332c7ad44ca59bc9be5b11d81500000000"/>
+		<Metadata name="CommonModule.InvoiceServices" id="b16d0e73-0b5a-4914-bda1-f35e416f4c0e" configVersion="33c3200e55b6b64b82314f71d930e77500000000"/>
+		<Metadata name="CommonModule.InvoiceServices.Module" id="b16d0e73-0b5a-4914-bda1-f35e416f4c0e.0" configVersion="2b0f095e63787a42a2014632352e8ac800000000"/>
+		<Metadata name="CommonModule.OrderRules" id="6d7a721f-9048-489b-9bac-ba537927261c" configVersion="6899ea02d909b54b90f3ff175b6a784a00000000"/>
+		<Metadata name="CommonModule.OrderRules.Module" id="6d7a721f-9048-489b-9bac-ba537927261c.0" configVersion="4b85c11a3a8cf94d96daf13d39ebdfff00000000"/>
+		<Metadata name="CommonModule.PrintForms" id="a0f28adc-c776-48f0-b975-090fd2aa4210" configVersion="e42d041f4274194c8468dde1af39690300000000"/>
+		<Metadata name="CommonModule.PrintForms.Module" id="a0f28adc-c776-48f0-b975-090fd2aa4210.0" configVersion="adb367c698aeae40a89396b8960fa04600000000"/>
+		<Metadata name="CommonModule.TrackingServices" id="5dadde4c-8787-4ac1-929c-116d9bab6111" configVersion="6c215fd359aebf498fa8996faeca97d100000000"/>
+		<Metadata name="CommonModule.TrackingServices.Module" id="5dadde4c-8787-4ac1-929c-116d9bab6111.0" configVersion="cc9c96f4611ebf40beb70ab6b199bafc00000000"/>
+		<Metadata name="CommonModule.WaybillCascade" id="1cd55187-c686-4a60-94ea-12217782f8c2" configVersion="2cc9c73c2275724d857d736a9db126a900000000"/>
+		<Metadata name="CommonModule.WaybillCascade.Module" id="1cd55187-c686-4a60-94ea-12217782f8c2.0" configVersion="60586a25ac628b4cb62f3d5495e75e8100000000"/>
+		<Metadata name="CommonPicture.CustomerService" id="64a152d3-189a-4eaf-8358-2698cb271332" configVersion="1e583e01cc29a54f858c7a91c1baddc100000000"/>
+		<Metadata name="CommonPicture.CustomerService.Picture" id="64a152d3-189a-4eaf-8358-2698cb271332.0" configVersion="64ddcec5670f9345aefd7cbeb6ab031300000000"/>
+		<Metadata name="CommonPicture.Dispatching" id="c0552a73-0772-4407-a174-c24a5b4b6be3" configVersion="81a8df03abe42243a6f400d0fd520a8900000000"/>
+		<Metadata name="CommonPicture.Dispatching.Picture" id="c0552a73-0772-4407-a174-c24a5b4b6be3.0" configVersion="da09cbebb0d41349b79797985f49d7df00000000"/>
+		<Metadata name="CommonPicture.Enterprise" id="44d8181c-fb05-46f4-b27a-dda5be66002d" configVersion="858abb13d2666242a3f5b615c4a73ad500000000"/>
+		<Metadata name="CommonPicture.Enterprise.Picture" id="44d8181c-fb05-46f4-b27a-dda5be66002d.0" configVersion="35c0cf18be46ea4e9ce8446ff09749e300000000"/>
+		<Metadata name="CommonPicture.Finance" id="5a3c4f3f-bd5d-4ab2-84ae-61154911e0b2" configVersion="6cd379f67f67da4dac1920cab3b22e4500000000"/>
+		<Metadata name="CommonPicture.Finance.Picture" id="5a3c4f3f-bd5d-4ab2-84ae-61154911e0b2.0" configVersion="f936ee6ee9905a48bddb00d3e1fe1a2100000000"/>
+		<Metadata name="CommonPicture.ShipmentTracking" id="11ae0a0e-17ff-4d8e-b830-4700a8efe12f" configVersion="710d6d06afc1414ca599d06f99d9ad7700000000"/>
+		<Metadata name="CommonPicture.ShipmentTracking.Picture" id="11ae0a0e-17ff-4d8e-b830-4700a8efe12f.0" configVersion="a8e173c84e43104a9b346a1226006d9c00000000"/>
+		<Metadata name="Configuration.Configuration" id="4557678d-f116-41f1-a3a7-0c7d55d2f0c9" configVersion="6152515188957d469e624b8ea9818ce800000000"/>
+		<Metadata name="Configuration.Configuration.ClientApplicationInterface" id="56843fcc-f86e-47a5-824f-9b29349eaca9.b" configVersion="841e58ba28af3f4f90b72f6f4462af0800000000"/>
+		<Metadata name="Configuration.Configuration.CommandInterface" id="56843fcc-f86e-47a5-824f-9b29349eaca9.a" configVersion="4d63caf22fb8bb40bde1b8acf75fc42600000000"/>
+		<Metadata name="Configuration.Configuration.SessionModule" id="56843fcc-f86e-47a5-824f-9b29349eaca9.7" configVersion="efa943030d2a3f41ac07adce4122684b00000000"/>
+		<Metadata name="Constant.AllowReturns" id="1b4cbcd3-c158-471c-ab48-81cfd6f13eb7" configVersion="d37df412009b094dae155fade6f399e300000000"/>
+		<Metadata name="DataProcessor.BulkAssignment" id="15678388-6638-44b1-a809-69ffe6e6a8e6" configVersion="e9ca1629d5eb834ba961bf7c3da603c100000000">
+			<Metadata name="DataProcessor.BulkAssignment.TabularSection.Orders.Attribute.Weight" id="225f0587-b524-4204-967b-42d82f5c5ad3"/>
+			<Metadata name="DataProcessor.BulkAssignment.Attribute.Vehicle" id="2c07fb40-c0f5-41a9-a3fc-f94e3290ba11"/>
+			<Metadata name="DataProcessor.BulkAssignment.Attribute.RouteSegment" id="32e12e71-b046-4257-bb3f-3ee8fbfa3d23"/>
+			<Metadata name="DataProcessor.BulkAssignment.TabularSection.Orders" id="354c0078-02a2-4014-8a87-3e8cbf57923f"/>
+			<Metadata name="DataProcessor.BulkAssignment.Attribute.DeliveryStaff" id="38c406ce-b4bc-45ec-a41f-a963452e3c46"/>
+			<Metadata name="DataProcessor.BulkAssignment.TabularSection.Orders.Attribute.Selected" id="8b103f16-b7c2-4f66-937f-263ceb437b5d"/>
+			<Metadata name="DataProcessor.BulkAssignment.TabularSection.Orders.Attribute.Order" id="c548e580-38f2-4788-8bc6-67ed58e80768"/>
+			<Metadata name="DataProcessor.BulkAssignment.Attribute.Shift" id="c616bc62-6cf3-4dc7-ba1c-c502cd3e91d7"/>
+		</Metadata>
+		<Metadata name="DataProcessor.BulkAssignment.Form.Form" id="6beb54b1-2e5a-45e6-abb0-f6f9f26191df" configVersion="d359200eabc0cc49b71822cc231dec8300000000"/>
+		<Metadata name="DataProcessor.BulkAssignment.Form.Form.Form" id="6beb54b1-2e5a-45e6-abb0-f6f9f26191df.0" configVersion="09fdda391c705d4aa8705e40cd3204da00000000"/>
+		<Metadata name="Document.Assignment" id="9a5d5eab-feff-4382-b860-da07b38fa119" configVersion="5696564a25849346b2e52df8be0b1c4300000000">
+			<Metadata name="Document.Assignment.TabularSection.Orders.Attribute.Order" id="00fe12e9-bac8-4496-a0b2-147c36bbfa32"/>
+			<Metadata name="Document.Assignment.Attribute.DeliveryStaff" id="0c7ac985-f0d1-44bb-8c10-ecc549f658a2"/>
+			<Metadata name="Document.Assignment.TabularSection.Orders" id="44a463ac-d470-49b6-8a85-bba5871c1ff0"/>
+			<Metadata name="Document.Assignment.Attribute.Vehicle" id="609177f8-8ca8-4b30-87d7-6e8c0abe2dff"/>
+			<Metadata name="Document.Assignment.Attribute.RouteSegment" id="840997d2-a178-430b-8868-d00a6c79cd84"/>
+			<Metadata name="Document.Assignment.Attribute.Shift" id="db655adb-0495-4f35-9280-cccc591a4a0b"/>
+			<Metadata name="Document.Assignment.Attribute.Comment" id="e95be4db-e0e8-441b-9b09-0cd35f57c094"/>
+		</Metadata>
+		<Metadata name="Document.Assignment.Form.DocumentForm" id="3f9102f7-4599-485b-affa-357da7056f7a" configVersion="9948cc711ff05a4295b0c60dbfa210de00000000"/>
+		<Metadata name="Document.Assignment.Form.DocumentForm.Form" id="3f9102f7-4599-485b-affa-357da7056f7a.0" configVersion="03bfe132da1cc34f86af01ac7b8c187900000000"/>
+		<Metadata name="Document.Assignment.Form.ListForm" id="b54e637b-9615-4697-bf06-6bd4a1484eb8" configVersion="870a51c77fec314f9dc43bf5f666983100000000"/>
+		<Metadata name="Document.Assignment.Form.ListForm.Form" id="b54e637b-9615-4697-bf06-6bd4a1484eb8.0" configVersion="c47ff2158324ce42a7838b18463a632500000000"/>
+		<Metadata name="Document.Assignment.ObjectModule" id="9a5d5eab-feff-4382-b860-da07b38fa119.0" configVersion="359821393bf16a48ad493e1a8e29793d00000000"/>
+		<Metadata name="Document.Assignment.Template.DispatchOrder" id="b8a81205-496c-4431-b8c1-409f6e304c34" configVersion="50781d344ef08b47a99c12466a52ae1200000000"/>
+		<Metadata name="Document.Assignment.Template.DispatchOrder.Template" id="b8a81205-496c-4431-b8c1-409f6e304c34.0" configVersion="cb45481dfd2b504d88bab4cd8946ae2000000000"/>
+		<Metadata name="Document.Invoice" id="7e2de117-c30f-40af-aea0-cd79e21082ab" configVersion="93bd5bfa055d8745a7277f528c36212300000000">
+			<Metadata name="Document.Invoice.Attribute.CreatedTime" id="436d8d27-3dac-4ef6-8d24-49b4436c4e63"/>
+			<Metadata name="Document.Invoice.Attribute.Customer" id="575f5b68-461f-40c1-a0bf-bb024a32710c"/>
+			<Metadata name="Document.Invoice.Attribute.Status" id="5d01d634-e960-4202-ad0a-6bf75a94a6f2"/>
+			<Metadata name="Document.Invoice.TabularSection.Orders" id="7a6e6c8e-9a38-46dd-a59e-13df6d6758eb"/>
+			<Metadata name="Document.Invoice.TabularSection.Orders.Attribute.Order" id="9d84c7fc-6f17-4ad1-bc90-483f9f55f602"/>
+			<Metadata name="Document.Invoice.Attribute.CompletedTime" id="aa80b7fe-a9f9-4f7f-99a2-e672d6152320"/>
+		</Metadata>
+		<Metadata name="Document.Invoice.Form.DocumentForm" id="755f3e5c-0ada-4cf6-863b-c0f84c7c436b" configVersion="9789a8d8973b31459451fa4485f9198b00000000"/>
+		<Metadata name="Document.Invoice.Form.DocumentForm.Form" id="755f3e5c-0ada-4cf6-863b-c0f84c7c436b.0" configVersion="80f1ea060c9bac4ab82e45392a18987e00000000"/>
+		<Metadata name="Document.Invoice.Form.ListForm" id="9bc9b6e7-772f-4403-8840-63166efa12b6" configVersion="8cf5effeefd00848b73c3edeaa078c3a00000000"/>
+		<Metadata name="Document.Invoice.Form.ListForm.Form" id="9bc9b6e7-772f-4403-8840-63166efa12b6.0" configVersion="7b5b94c377835c4e9b3d5b4b0d19158500000000"/>
+		<Metadata name="Document.Invoice.ObjectModule" id="7e2de117-c30f-40af-aea0-cd79e21082ab.0" configVersion="4214c722be0f7a4ca9e9e201ad307a8000000000"/>
+		<Metadata name="Document.Invoice.Template.ShippingInvoice" id="b8216b9e-7dda-4354-9597-c2094ad50780" configVersion="98c1fc8b831a9f46aedf3e5b0f69f71c00000000"/>
+		<Metadata name="Document.Invoice.Template.ShippingInvoice.Template" id="b8216b9e-7dda-4354-9597-c2094ad50780.0" configVersion="c2637b3daf973f4cb3bdb5d6142e55b900000000"/>
+		<Metadata name="Document.Order" id="c4a928a0-589a-4e44-9da4-6f7b5e1257af" configVersion="120e03caa0cc1349b902df91686e460e00000000">
+			<Metadata name="Document.Order.Attribute.Comment" id="05ff88b8-9516-4ce2-a469-e44ae5da9554"/>
+			<Metadata name="Document.Order.Attribute.Weight" id="2e629135-4b4f-4453-88b4-66d7003c5534"/>
+			<Metadata name="Document.Order.Attribute.ShippingFee" id="58fa8303-fdba-4b85-917a-12fe48e6003b"/>
+			<Metadata name="Document.Order.Attribute.DeclaredValue" id="698c9be6-c29e-46e7-ba65-056b10b3e4b1"/>
+			<Metadata name="Document.Order.Attribute.Route" id="813754d0-5a7d-48f6-be91-f7ac512d5c69"/>
+			<Metadata name="Document.Order.Attribute.Sender" id="a348f98c-6fe5-49eb-b7bf-3635164c780b"/>
+			<Metadata name="Document.Order.Attribute.Recipient" id="abe58dd2-5aa2-487e-bbfc-883cbfcee25b"/>
+			<Metadata name="Document.Order.Command.Print" id="d7008358-b34c-4cc3-b8eb-7f75464d3390"/>
+			<Metadata name="Document.Order.Attribute.Status" id="de04fead-c950-4491-993e-fd29213e7a99"/>
+			<Metadata name="Document.Order.Attribute.Invoice" id="ee6f2a4d-7c55-4b83-b3a8-628d6f1a11f6"/>
+		</Metadata>
+		<Metadata name="Document.Order.Command.Print.CommandModule" id="d7008358-b34c-4cc3-b8eb-7f75464d3390.2" configVersion="c1ee4d81aa78cc4baa821665a14962e900000000"/>
+		<Metadata name="Document.Order.Form.DocumentForm" id="35f074a0-8d63-4cfe-b1bd-8050fca6eda9" configVersion="160a5ee50ae55b4f873206f14de7d01300000000"/>
+		<Metadata name="Document.Order.Form.DocumentForm.Form" id="35f074a0-8d63-4cfe-b1bd-8050fca6eda9.0" configVersion="05b0444159d5bc4086541626a25fa8b200000000"/>
+		<Metadata name="Document.Order.Form.ListForm" id="ed31c899-9f1f-4540-804c-7f31156369ea" configVersion="3027ea1a3ba414479c466db99495cebb00000000"/>
+		<Metadata name="Document.Order.Form.ListForm.Form" id="ed31c899-9f1f-4540-804c-7f31156369ea.0" configVersion="32678e44c7f5dd4fa7319a43cdac268000000000"/>
+		<Metadata name="Document.Order.ManagerModule" id="c4a928a0-589a-4e44-9da4-6f7b5e1257af.2" configVersion="2c92e4ab665a0c44818f5a5ef017b18100000000"/>
+		<Metadata name="Document.Order.ObjectModule" id="c4a928a0-589a-4e44-9da4-6f7b5e1257af.0" configVersion="37c4d91707c8f44c8b01002813b69f4800000000"/>
+		<Metadata name="Document.Order.Template.GoodsReceiptNote" id="2f15f4d6-09b3-4597-98ca-d7e3e9050952" configVersion="06ec0034be433c44833ff906bdba89a100000000"/>
+		<Metadata name="Document.Order.Template.GoodsReceiptNote.Template" id="2f15f4d6-09b3-4597-98ca-d7e3e9050952.0" configVersion="04eaa2be20aebb42825ff69bfb37be1000000000"/>
+		<Metadata name="Document.WaybillDetail" id="21b92ef3-7ea1-4f05-8ced-4e68bb9a7254" configVersion="03f4db1933bb11408d4952462906477a00000000">
+			<Metadata name="Document.WaybillDetail.Attribute.PickupTime" id="331208b7-771f-4bfd-a470-96857e73a32a"/>
+			<Metadata name="Document.WaybillDetail.Attribute.Comment" id="3e096df9-4cf9-47fd-8e02-fc52c7e83975"/>
+			<Metadata name="Document.WaybillDetail.Attribute.Order" id="565e978f-7ea8-4700-96b4-3a2ed81370d7"/>
+			<Metadata name="Document.WaybillDetail.Attribute.ReturnTime" id="7ee12549-2b44-4425-9b1f-b119e7e71f32"/>
+			<Metadata name="Document.WaybillDetail.Attribute.DeliveryTime" id="966d9ee7-e5ab-43e4-a66d-46e87ae3e71d"/>
+			<Metadata name="Document.WaybillDetail.Attribute.Assignment" id="9747fa3b-ad8e-4722-93cf-e15e6adc7c13"/>
+			<Metadata name="Document.WaybillDetail.Attribute.RouteSegment" id="a79af0c1-e526-4917-9497-96b3e60efc10"/>
+			<Metadata name="Document.WaybillDetail.Attribute.Status" id="b3ad4139-e67d-48c0-90d8-1504e88c6ab0"/>
+		</Metadata>
+		<Metadata name="Document.WaybillDetail.Form.DocumentForm" id="b8051183-e359-4f36-9d18-dd64da8dd124" configVersion="7a7a83aff0774243ac1d59d23007207800000000"/>
+		<Metadata name="Document.WaybillDetail.Form.DocumentForm.Form" id="b8051183-e359-4f36-9d18-dd64da8dd124.0" configVersion="96aff1e7ce24994288c2a4faffd2eb3700000000"/>
+		<Metadata name="Document.WaybillDetail.Form.ListForm" id="3a991d0f-cf95-4891-8bb5-539b02853a04" configVersion="217594a693ea9844ab5e74fa5df1bb2400000000"/>
+		<Metadata name="Document.WaybillDetail.Form.ListForm.Form" id="3a991d0f-cf95-4891-8bb5-539b02853a04.0" configVersion="5e2a5ec57f13d14cbcd9d67996cefc1800000000"/>
+		<Metadata name="Document.WaybillDetail.ObjectModule" id="21b92ef3-7ea1-4f05-8ced-4e68bb9a7254.0" configVersion="5f771ff3fdd03c40944a992273c4874200000000"/>
+		<Metadata name="Document.WaybillDetail.Template.DeliveryConfirmationNote" id="0da3e70b-dc83-4d5a-a004-b239b8ee8c0e" configVersion="494c07b22313dd44bc8f1a60f833bd9a00000000"/>
+		<Metadata name="Document.WaybillDetail.Template.DeliveryConfirmationNote.Template" id="0da3e70b-dc83-4d5a-a004-b239b8ee8c0e.0" configVersion="0d3a64e7ab230c4da2bb834fcf8c8fa900000000"/>
+		<Metadata name="Enum.InvoiceStatus" id="e6d0e5a0-28e3-4896-978c-723fec71e566" configVersion="18dfe438294ee241b8592dc6303fce5d00000000">
+			<Metadata name="Enum.InvoiceStatus.EnumValue.Paid" id="a1945c27-2166-4913-a2fb-4599049d597f"/>
+			<Metadata name="Enum.InvoiceStatus.EnumValue.Unpaid" id="e286c6d6-32c1-43dc-bfec-06e8a46383e4"/>
+		</Metadata>
+		<Metadata name="Enum.OrderStatus" id="89332d44-3b19-491c-a100-963d53f90efe" configVersion="5c895ba7b4d5594e9bf79e8bc96c4ab100000000">
+			<Metadata name="Enum.OrderStatus.EnumValue.Delivered" id="0061b93d-dc22-4e0f-8a7c-68293fb97b49"/>
+			<Metadata name="Enum.OrderStatus.EnumValue.InTransit" id="27877b33-16cc-4735-aaea-392df55f247f"/>
+			<Metadata name="Enum.OrderStatus.EnumValue.Returned" id="af3b48cc-2519-4ae5-8506-4e24d609bed4"/>
+			<Metadata name="Enum.OrderStatus.EnumValue.PendingProcessing" id="dc0c9fd1-c05d-4af4-947d-7b8bfbdc028b"/>
+		</Metadata>
+		<Metadata name="Enum.RouteStatus" id="7af3bb52-07f9-4522-87bd-76abbbb88c95" configVersion="84b91873eb391044b335031aba00b2e600000000">
+			<Metadata name="Enum.RouteStatus.EnumValue.Active" id="3f304363-c368-4b1d-8638-7b3e7bca21e3"/>
+			<Metadata name="Enum.RouteStatus.EnumValue.Suspended" id="ef29a235-1385-4094-8256-55cf253ea483"/>
+		</Metadata>
+		<Metadata name="Enum.VehicleStatus" id="320dbf11-e46a-4d86-9d18-1c9f3fa11826" configVersion="a40ef8172084b248b9fbc6071b2163bc00000000">
+			<Metadata name="Enum.VehicleStatus.EnumValue.Active" id="14c4a94e-e9b7-4a28-9a4b-0aac46636796"/>
+			<Metadata name="Enum.VehicleStatus.EnumValue.Maintenance" id="25a83561-ccbc-404c-b5cd-a2b410869b86"/>
+			<Metadata name="Enum.VehicleStatus.EnumValue.InTransit" id="c681d308-4efc-4cee-858c-e454d2416000"/>
+			<Metadata name="Enum.VehicleStatus.EnumValue.Inactive" id="f8516944-0ddf-4c28-a2f8-23799032184f"/>
+		</Metadata>
+		<Metadata name="Enum.VehicleType" id="7427a6ef-50e2-4e61-a592-a1f4e3d2e040" configVersion="02eb766b5aa3a44c86bcb5c99a95a91300000000">
+			<Metadata name="Enum.VehicleType.EnumValue.Container" id="0a617743-6bbc-4bfc-aa92-2eed3de38c39"/>
+			<Metadata name="Enum.VehicleType.EnumValue.Truck" id="e225e8ef-1fb5-4366-afa9-cfe657eea568"/>
+		</Metadata>
+		<Metadata name="EventSubscription.WaybillDetailOnWrite" id="edaa8e53-985e-4199-b28a-3f688e11cf71" configVersion="55e17dd721f8254f9b6bcc19e6bcf34900000000"/>
+		<Metadata name="FunctionalOption.ReturnsHandling" id="4e1e3882-0e02-4447-84d5-1ad757a49577" configVersion="5018eb61b35c904998a5715421fc1c5f00000000"/>
+		<Metadata name="InformationRegister.FreightRateTable" id="d47f0b4d-c570-47d9-9d80-068358aa27b9" configVersion="d184669d34c0644a86441c8470bceb7c00000000">
+			<Metadata name="InformationRegister.FreightRateTable.Resource.UnitRate" id="14071a22-c70e-44f5-bb9d-2ca7f42ef028"/>
+			<Metadata name="InformationRegister.FreightRateTable.Resource.DistanceFrom" id="248650d9-851c-42c4-ae10-ba86491fa10d"/>
+			<Metadata name="InformationRegister.FreightRateTable.Dimension.TierCode" id="5ecaecc4-76bb-4968-8fe5-8776a7d20830"/>
+			<Metadata name="InformationRegister.FreightRateTable.Resource.WeightTo" id="685593c3-6063-450e-b9e9-8825852c5fd1"/>
+			<Metadata name="InformationRegister.FreightRateTable.Resource.WeightFrom" id="98fe6431-5696-4b52-9a71-ad3f9a192d82"/>
+			<Metadata name="InformationRegister.FreightRateTable.Resource.DistanceTo" id="dcee0ee1-9ad7-4099-902f-0caf44ab806a"/>
+		</Metadata>
+		<Metadata name="InformationRegister.FreightRateTable.RecordSetModule" id="d47f0b4d-c570-47d9-9d80-068358aa27b9.1" configVersion="c9897ec99f8d424e89eb8665f6025f1a00000000"/>
+		<Metadata name="InformationRegister.VehicleOperationalStatus" id="ad4a58e3-c29f-4cce-99d5-d181eef8fa56" configVersion="9a69568561e91741955a59841264ba7e00000000">
+			<Metadata name="InformationRegister.VehicleOperationalStatus.Dimension.Vehicle" id="5701993d-0e92-4496-8aaf-104c50af3825"/>
+			<Metadata name="InformationRegister.VehicleOperationalStatus.Resource.State" id="b0c067dd-d52f-4c15-aada-7e03a9b5e599"/>
+		</Metadata>
+		<Metadata name="Language.English" id="2c6ee8a6-c8f7-4dc2-a363-fc254a15718a" configVersion="9395ee35aa890c47b73c7fab9169086700000000"/>
+		<Metadata name="Report.GoodsAtTransshipmentPoints" id="a40fd519-69ce-4f5e-a4d1-2185693a8c1a" configVersion="174639da471fd7498287f47f51cdc69900000000"/>
+		<Metadata name="Report.GoodsAtTransshipmentPoints.Template.MainDataCompositionSchema" id="8c24dece-fa89-49bd-a45c-9a3096f025c8" configVersion="a60acd5e4f93d941b6338eab9f38bc6300000000"/>
+		<Metadata name="Report.GoodsAtTransshipmentPoints.Template.MainDataCompositionSchema.Template" id="8c24dece-fa89-49bd-a45c-9a3096f025c8.0" configVersion="fd528e0e6967af4bbcb4838bd63af6c100000000"/>
+		<Metadata name="Report.RevenueByRoute" id="9692158c-10eb-4176-a461-92e2c72c950b" configVersion="ee77e1b567eb004c8c7b1e4709cd897800000000"/>
+		<Metadata name="Report.RevenueByRoute.Template.MainDataCompositionSchema" id="b698e22c-cb30-4771-b219-3a2d09955acb" configVersion="4c3d3e2ad6042b44b27732e72e58f0a800000000"/>
+		<Metadata name="Report.RevenueByRoute.Template.MainDataCompositionSchema.Template" id="b698e22c-cb30-4771-b219-3a2d09955acb.0" configVersion="cee30cb5d8532b45bbad8ffc44a64d5800000000"/>
+		<Metadata name="Report.VehicleAndStaffPerformance" id="b00b3b4d-c419-4cd0-883c-b33d59bc9684" configVersion="612fd84351091647adb60634bf8f17bb00000000"/>
+		<Metadata name="Report.VehicleAndStaffPerformance.Template.MainDataCompositionSchema" id="812e3dcc-0622-4ded-bb6b-2c965cfa0d7e" configVersion="9dd4bc2d1a37664ca7a71736fe123be500000000"/>
+		<Metadata name="Report.VehicleAndStaffPerformance.Template.MainDataCompositionSchema.Template" id="812e3dcc-0622-4ded-bb6b-2c965cfa0d7e.0" configVersion="736852033a5d384fbbc23495fdf9db0500000000"/>
+		<Metadata name="Role.Accountant" id="73adbd8d-6722-48bd-9641-4cd645b8a653" configVersion="90a7042508bbc24e8806feb233ab87c400000000"/>
+		<Metadata name="Role.Accountant.Rights" id="73adbd8d-6722-48bd-9641-4cd645b8a653.0" configVersion="34bbadf790c3fb4abf9c46112b0fead800000000"/>
+		<Metadata name="Role.Director" id="1755cf58-12a6-42ec-89e3-009abd6ba26e" configVersion="700ee2ecd148bc44bd7c5985b51d3a7100000000"/>
+		<Metadata name="Role.Director.Rights" id="1755cf58-12a6-42ec-89e3-009abd6ba26e.0" configVersion="39d6d35a9e9cac41b6b43c7db6b153ba00000000"/>
+		<Metadata name="Role.Dispatcher" id="92b453d2-40e1-4ff4-b5f0-ac8a2eebb096" configVersion="f64424e449780042b059bf3e75f105af00000000"/>
+		<Metadata name="Role.Dispatcher.Rights" id="92b453d2-40e1-4ff4-b5f0-ac8a2eebb096.0" configVersion="2e91eec1d1ec384b903f57308ba7d8c300000000"/>
+		<Metadata name="Role.Driver" id="b5bfbd82-b474-480f-b44f-c188e6720d99" configVersion="4d1bdbb90d8e5a4eaa0cb26017ebb1d300000000"/>
+		<Metadata name="Role.Driver.Rights" id="b5bfbd82-b474-480f-b44f-c188e6720d99.0" configVersion="0a4df415980c2a4f830ea232b0edb7b200000000"/>
+		<Metadata name="Role.OrderIntakeClerk" id="49ebb5b5-b35d-4925-81ba-e715e3b31872" configVersion="246df71d7ffafa4c9e59309134c40eff00000000"/>
+		<Metadata name="Role.OrderIntakeClerk.Rights" id="49ebb5b5-b35d-4925-81ba-e715e3b31872.0" configVersion="03a4f30d5edf6549852d4916bed1442d00000000"/>
+		<Metadata name="Role.SystemAdministrator" id="8c428af4-bc0e-4955-88e6-c1f4d375eae6" configVersion="2b3a05ce5dae7e4ea8833d32a33f147e00000000"/>
+		<Metadata name="Role.SystemAdministrator.Rights" id="8c428af4-bc0e-4955-88e6-c1f4d375eae6.0" configVersion="9cd43f0b75159f4fbfac76a8591a1ccf00000000"/>
+		<Metadata name="SessionParameter.CurrentStaff" id="1d050eb7-ec8d-4db5-a6ac-f88fe3b5458b" configVersion="603b8356e95d3947b87fe3340df4b95e00000000"/>
+		<Metadata name="Subsystem.CustomerService" id="bce4da57-0423-4715-8ddf-dd270126ad5e" configVersion="3828884a4f7f494f8c91250a4939d75f00000000"/>
+		<Metadata name="Subsystem.Dispatching" id="e2caef1c-e3ba-4561-a1b5-928f0030ee19" configVersion="8a66c3818bb3bf4dacead6993707a28100000000"/>
+		<Metadata name="Subsystem.Enterprise" id="843779a4-e796-4ed6-8a46-3c2049d16efb" configVersion="786c96914ebce448bd584ae909ad70c800000000"/>
+		<Metadata name="Subsystem.Finance" id="8452c2f2-5a43-4e69-8b24-977cf55d23ce" configVersion="0ff3ba2ebb1adb4aaa73e70bdd1d031600000000"/>
+		<Metadata name="Subsystem.ShipmentTracking" id="152ecd4a-714c-449a-b2ed-dfdbed01097c" configVersion="c1ab2ebb85bd8e43aad18d733f56d39400000000"/>
+		<Metadata name="Subsystem.ShipmentTracking.CommandInterface" id="152ecd4a-714c-449a-b2ed-dfdbed01097c.1" configVersion="ba7d625db9396e47bbcb2a942d7cf6d000000000"/>
+	</ConfigVersions>
+</ConfigDumpInfo>

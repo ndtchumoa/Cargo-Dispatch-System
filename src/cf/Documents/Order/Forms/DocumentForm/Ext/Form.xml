@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<ChildItems>
+			<Button name="FormPrintGoodsReceipt" id="37">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.PrintGoodsReceipt</CommandName>
+				<ExtendedTooltip name="FormPrintGoodsReceiptExtendedTooltip" id="38"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="Number" id="1">
+			<DataPath>Object.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="NumberContextMenu" id="2"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Date" id="4">
+			<DataPath>Object.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DateContextMenu" id="5"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+			<Events>
+				<Event name="OnChange">DateOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="Sender" id="7">
+			<DataPath>Object.Sender</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="SenderContextMenu" id="8"/>
+			<ExtendedTooltip name="SenderExtendedTooltip" id="9"/>
+		</InputField>
+		<InputField name="Recipient" id="10">
+			<DataPath>Object.Recipient</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="RecipientContextMenu" id="11"/>
+			<ExtendedTooltip name="RecipientExtendedTooltip" id="12"/>
+		</InputField>
+		<InputField name="Route" id="13">
+			<DataPath>Object.Route</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="RouteContextMenu" id="14"/>
+			<ExtendedTooltip name="RouteExtendedTooltip" id="15"/>
+			<Events>
+				<Event name="OnChange">RouteOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="Distance" id="31">
+			<DataPath>Distance</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DistanceContextMenu" id="32"/>
+			<ExtendedTooltip name="DistanceExtendedTooltip" id="33"/>
+		</InputField>
+		<InputField name="DeclaredValue" id="34">
+			<DataPath>Object.DeclaredValue</DataPath>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DeclaredValueContextMenu" id="35"/>
+			<ExtendedTooltip name="DeclaredValueExtendedTooltip" id="36"/>
+		</InputField>
+		<InputField name="Weight" id="16">
+			<DataPath>Object.Weight</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="WeightContextMenu" id="17"/>
+			<ExtendedTooltip name="WeightExtendedTooltip" id="18"/>
+			<Events>
+				<Event name="OnChange">RouteOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="ShippingFee" id="25">
+			<DataPath>Object.ShippingFee</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ShippingFeeContextMenu" id="26"/>
+			<ExtendedTooltip name="ShippingFeeExtendedTooltip" id="27"/>
+		</InputField>
+		<InputField name="Status" id="22">
+			<DataPath>Object.Status</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="StatusContextMenu" id="23"/>
+			<ExtendedTooltip name="StatusExtendedTooltip" id="24"/>
+		</InputField>
+		<InputField name="Comment" id="28">
+			<DataPath>Object.Comment</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CommentContextMenu" id="29"/>
+			<ExtendedTooltip name="CommentExtendedTooltip" id="30"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.Order</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Object.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="Distance" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Distance</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="PrintGoodsReceipt" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Print goods receipt</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Print goods receipt</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>PrintGoodsReceipt</Action>
+		</Command>
+	</Commands>
+	<CommandInterface>
+		<CommandBar>
+			<Item>
+				<Command>0:c5fbf531-3433-40dd-b5ad-c069b83401d5</Command>
+				<Type>Auto</Type>
+				<DefaultVisible>false</DefaultVisible>
+				<Visible>
+					<xr:Common>false</xr:Common>
+				</Visible>
+			</Item>
+		</CommandBar>
+	</CommandInterface>
+</Form>

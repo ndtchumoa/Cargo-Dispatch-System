@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Code" id="1">
+			<DataPath>Object.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CodeContextMenu" id="2"/>
+			<ExtendedTooltip name="CodeExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Description" id="4">
+			<DataPath>Object.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DescriptionContextMenu" id="5"/>
+			<ExtendedTooltip name="DescriptionExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Status" id="7">
+			<DataPath>Object.Status</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="StatusContextMenu" id="8"/>
+			<ExtendedTooltip name="StatusExtendedTooltip" id="9"/>
+		</InputField>
+		<UsualGroup name="SegmentsGroup" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Segments group</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Segments group</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="SegmentsGroupExtendedTooltip" id="11"/>
+			<ChildItems>
+				<Table name="Segments" id="12">
+					<UseAlternationRowColor>true</UseAlternationRowColor>
+					<EnableStartDrag>true</EnableStartDrag>
+					<DataPath>Segments</DataPath>
+					<RowPictureDataPath>Segments.DefaultPicture</RowPictureDataPath>
+					<AutoRefresh>false</AutoRefresh>
+					<AutoRefreshPeriod>60</AutoRefreshPeriod>
+					<Period>
+						<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+						<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+						<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+					</Period>
+					<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+					<RestoreCurrentRow>false</RestoreCurrentRow>
+					<TopLevelParent xsi:nil="true"/>
+					<ShowRoot>true</ShowRoot>
+					<AllowRootChoice>false</AllowRootChoice>
+					<UpdateOnDataChange>Auto</UpdateOnDataChange>
+					<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+					<ContextMenu name="SegmentsContextMenu" id="13"/>
+					<AutoCommandBar name="SegmentsCommandBar" id="14">
+						<Autofill>false</Autofill>
+						<ChildItems>
+							<Button name="SegmentsAddSegment" id="52">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.AddSegment</CommandName>
+								<ExtendedTooltip name="SegmentsAddSegmentExtendedTooltip" id="53"/>
+							</Button>
+							<Button name="SegmentsRefreshSegments" id="54">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Command.RefreshSegments</CommandName>
+								<ExtendedTooltip name="SegmentsRefreshSegmentsExtendedTooltip" id="55"/>
+							</Button>
+							<Button name="SegmentsDelete" id="56">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.Segments.StandardCommand.Delete</CommandName>
+								<ExtendedTooltip name="SegmentsDeleteExtendedTooltip" id="57"/>
+							</Button>
+							<Button name="SegementsChange" id="58">
+								<Type>CommandBarButton</Type>
+								<CommandName>Form.Item.Segments.StandardCommand.Change</CommandName>
+								<ExtendedTooltip name="SegementsChangeExtendedTooltip" id="59"/>
+							</Button>
+						</ChildItems>
+					</AutoCommandBar>
+					<ExtendedTooltip name="SegmentsExtendedTooltip" id="15"/>
+					<SearchStringAddition name="SegmentsSearchString" id="16">
+						<AdditionSource>
+							<Item>Segments</Item>
+							<Type>SearchStringRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="SegmentsSearchStringContextMenu" id="17"/>
+						<ExtendedTooltip name="SegmentsSearchStringExtendedTooltip" id="18"/>
+					</SearchStringAddition>
+					<ViewStatusAddition name="SegmentsViewStatus" id="19">
+						<AdditionSource>
+							<Item>Segments</Item>
+							<Type>ViewStatusRepresentation</Type>
+						</AdditionSource>
+						<ContextMenu name="SegmentsViewStatusContextMenu" id="20"/>
+						<ExtendedTooltip name="SegmentsViewStatusExtendedTooltip" id="21"/>
+					</ViewStatusAddition>
+					<SearchControlAddition name="SegmentsSearchControl" id="22">
+						<AdditionSource>
+							<Item>Segments</Item>
+							<Type>SearchControl</Type>
+						</AdditionSource>
+						<ContextMenu name="SegmentsSearchControlContextMenu" id="23"/>
+						<ExtendedTooltip name="SegmentsSearchControlExtendedTooltip" id="24"/>
+					</SearchControlAddition>
+					<Events>
+						<Event name="BeforeAddRow">SegmentsBeforeAddRow</Event>
+					</Events>
+					<ChildItems>
+						<LabelField name="SegmentsSequenceNumber" id="34">
+							<DataPath>Segments.SequenceNumber</DataPath>
+							<ContextMenu name="SegmentsSequenceNumberContextMenu" id="35"/>
+							<ExtendedTooltip name="SegmentsSequenceNumberExtendedTooltip" id="36"/>
+						</LabelField>
+						<LabelField name="SegmentsStartPoint" id="37">
+							<DataPath>Segments.StartPoint</DataPath>
+							<ContextMenu name="SegmentsStartPointContextMenu" id="38"/>
+							<ExtendedTooltip name="SegmentsStartPointExtendedTooltip" id="39"/>
+						</LabelField>
+						<LabelField name="SegmentsEndPoint" id="40">
+							<DataPath>Segments.EndPoint</DataPath>
+							<ContextMenu name="SegmentsEndPointContextMenu" id="41"/>
+							<ExtendedTooltip name="SegmentsEndPointExtendedTooltip" id="42"/>
+						</LabelField>
+						<LabelField name="SegmentsLength" id="43">
+							<DataPath>Segments.Length</DataPath>
+							<ContextMenu name="SegmentsLengthContextMenu" id="44"/>
+							<ExtendedTooltip name="SegmentsLengthExtendedTooltip" id="45"/>
+						</LabelField>
+					</ChildItems>
+				</Table>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="TotalsGroup" id="62">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Totals group</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Totals group</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="TotalsGroupExtendedTooltip" id="63"/>
+			<ChildItems>
+				<InputField name="SegmentCount" id="67">
+					<DataPath>SegmentCount</DataPath>
+					<TitleLocation>Left</TitleLocation>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="SegmentCountContextMenu" id="68"/>
+					<ExtendedTooltip name="SegmentCountExtendedTooltip" id="69"/>
+				</InputField>
+				<InputField name="TotalLength" id="64">
+					<DataPath>TotalLength</DataPath>
+					<TitleLocation>Left</TitleLocation>
+					<HorizontalStretch>false</HorizontalStretch>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TotalLengthContextMenu" id="65"/>
+					<ExtendedTooltip name="TotalLengthExtendedTooltip" id="66"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Route</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+		<Attribute name="Segments" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Segments</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>false</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<MainTable>Catalog.RouteSegment</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>SequenceNumber</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="TotalLength" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Total length</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="SegmentCount" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Segment count</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>3</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="AddSegment" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add segment</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Add segment</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>AddSegment</Action>
+		</Command>
+		<Command name="RefreshSegments" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh segments</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh segments</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>RefreshSegments</Action>
+		</Command>
+	</Commands>
+</Form>

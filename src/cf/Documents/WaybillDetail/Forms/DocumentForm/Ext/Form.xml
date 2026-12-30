@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<ChildItems>
+			<Button name="FormConfirmDelivery" id="30">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ConfirmDelivery</CommandName>
+				<ExtendedTooltip name="FormConfirmDeliveryExtendedTooltip" id="31"/>
+			</Button>
+			<Button name="FormConfirmPickup" id="28">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ConfirmPickup</CommandName>
+				<ExtendedTooltip name="FormConfirmPickupExtendedTooltip" id="29"/>
+			</Button>
+			<Button name="FormMarkReturned" id="32">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.MarkReturned</CommandName>
+				<ExtendedTooltip name="FormMarkReturnedExtendedTooltip" id="33"/>
+			</Button>
+			<Button name="FormPrintDeliveryConfirmation" id="34">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.PrintDeliveryConfirmation</CommandName>
+				<ExtendedTooltip name="FormPrintDeliveryConfirmationExtendedTooltip" id="35"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="Number" id="1">
+			<DataPath>Object.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="NumberContextMenu" id="2"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Date" id="4">
+			<DataPath>Object.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DateContextMenu" id="5"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Order" id="7">
+			<DataPath>Object.Order</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="OrderContextMenu" id="8"/>
+			<ExtendedTooltip name="OrderExtendedTooltip" id="9"/>
+		</InputField>
+		<InputField name="RouteSegment" id="10">
+			<DataPath>Object.RouteSegment</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="RouteSegmentContextMenu" id="11"/>
+			<ExtendedTooltip name="RouteSegmentExtendedTooltip" id="12"/>
+		</InputField>
+		<InputField name="Assignment" id="13">
+			<DataPath>Object.Assignment</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="AssignmentContextMenu" id="14"/>
+			<ExtendedTooltip name="AssignmentExtendedTooltip" id="15"/>
+		</InputField>
+		<InputField name="PickupTime" id="16">
+			<DataPath>Object.PickupTime</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="PickupTimeContextMenu" id="17"/>
+			<ExtendedTooltip name="PickupTimeExtendedTooltip" id="18"/>
+		</InputField>
+		<InputField name="DeliveryTime" id="19">
+			<DataPath>Object.DeliveryTime</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DeliveryTimeContextMenu" id="20"/>
+			<ExtendedTooltip name="DeliveryTimeExtendedTooltip" id="21"/>
+		</InputField>
+		<InputField name="ReturnTime" id="36">
+			<DataPath>Object.ReturnTime</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ReturnTimeContextMenu" id="37"/>
+			<ExtendedTooltip name="ReturnTimeExtendedTooltip" id="38"/>
+		</InputField>
+		<InputField name="Status" id="22">
+			<DataPath>Object.Status</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="StatusContextMenu" id="23"/>
+			<ExtendedTooltip name="StatusExtendedTooltip" id="24"/>
+		</InputField>
+		<InputField name="Comment" id="25">
+			<DataPath>Object.Comment</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CommentContextMenu" id="26"/>
+			<ExtendedTooltip name="CommentExtendedTooltip" id="27"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.WaybillDetail</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Object.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ConfirmPickup" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Confirm pickup</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Confirm pickup</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ConfirmPickup</Action>
+		</Command>
+		<Command name="ConfirmDelivery" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Confirm delivery</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Confirm delivery</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ConfirmDelivery</Action>
+		</Command>
+		<Command name="MarkReturned" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mark returned</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mark returned</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>MarkReturned</Action>
+			<FunctionalOptions>
+				<Item>FunctionalOption.ReturnsHandling</Item>
+			</FunctionalOptions>
+		</Command>
+		<Command name="PrintDeliveryConfirmation" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Print delivery confirmation</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Print delivery confirmation</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>PrintDeliveryConfirmation</Action>
+		</Command>
+	</Commands>
+</Form>

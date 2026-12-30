@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="RouteSegment" id="1">
+			<DataPath>Object.RouteSegment</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="RouteSegmentContextMenu" id="2"/>
+			<ExtendedTooltip name="RouteSegmentExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="DeliveryStaff" id="4">
+			<DataPath>Object.DeliveryStaff</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DeliveryStaffContextMenu" id="5"/>
+			<ExtendedTooltip name="DeliveryStaffExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Vehicle" id="7">
+			<DataPath>Object.Vehicle</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="VehicleContextMenu" id="8"/>
+			<ExtendedTooltip name="VehicleExtendedTooltip" id="9"/>
+		</InputField>
+		<InputField name="Shift" id="10">
+			<DataPath>Object.Shift</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ChoiceList>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>06:00-12:00</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">MorningShift</Value>
+					</xr:Value>
+				</xr:Item>
+				<xr:Item>
+					<xr:Presentation/>
+					<xr:CheckState>0</xr:CheckState>
+					<xr:Value xsi:type="FormChoiceListDesTimeValue">
+						<Presentation>
+							<v8:item>
+								<v8:lang>en</v8:lang>
+								<v8:content>12:00-18:00</v8:content>
+							</v8:item>
+						</Presentation>
+						<Value xsi:type="xs:string">AfternoonShift</Value>
+					</xr:Value>
+				</xr:Item>
+			</ChoiceList>
+			<ContextMenu name="ShiftContextMenu" id="11"/>
+			<ExtendedTooltip name="ShiftExtendedTooltip" id="12"/>
+		</InputField>
+		<Table name="Orders" id="13">
+			<Representation>List</Representation>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>Object.Orders</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="OrdersContextMenu" id="14"/>
+			<AutoCommandBar name="OrdersCommandBar" id="15"/>
+			<ExtendedTooltip name="OrdersExtendedTooltip" id="16"/>
+			<SearchStringAddition name="OrdersSearchString" id="17">
+				<AdditionSource>
+					<Item>Orders</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="OrdersSearchStringContextMenu" id="18"/>
+				<ExtendedTooltip name="OrdersSearchStringExtendedTooltip" id="19"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="OrdersViewStatus" id="20">
+				<AdditionSource>
+					<Item>Orders</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="OrdersViewStatusContextMenu" id="21"/>
+				<ExtendedTooltip name="OrdersViewStatusExtendedTooltip" id="22"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="OrdersSearchControl" id="23">
+				<AdditionSource>
+					<Item>Orders</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="OrdersSearchControlContextMenu" id="24"/>
+				<ExtendedTooltip name="OrdersSearchControlExtendedTooltip" id="25"/>
+			</SearchControlAddition>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.BulkAssignment</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+	</Attributes>
+</Form>

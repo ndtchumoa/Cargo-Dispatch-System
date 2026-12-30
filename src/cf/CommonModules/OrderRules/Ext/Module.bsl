@@ -1,7 +1,4 @@
-﻿// Returns True if an order may move from FromStatus to ToStatus.
-// Allowed: PendingProcessing -> InTransit; InTransit -> Delivered | Returned;
-// staying in the same status is always allowed. Delivered and Returned are terminal.
-// Complexity: O(1).
+﻿// Accepts an unchanged status. Delivered and returned orders cannot change status.
 Function IsTransitionAllowed(FromStatus, ToStatus) Export
 
 	If FromStatus = ToStatus Then
@@ -19,12 +16,9 @@ Function IsTransitionAllowed(FromStatus, ToStatus) Export
 
 EndFunction                       
 
-// Returns True if the route has at least one segment and every segment has a posted
-// Delivered waybill, with no waybill of the order in another status.
-// Complexity: O(S + W) for S segments and W waybills of the order.
+// Requires a nonempty route and posted delivery on every segment.
 Function AreAllSegmentsDelivered(OrderRef) Export
 
-	// System consistency check/update: must not depend on the caller's object rights.
 	SetPrivilegedMode(True);
 
 	Query = New Query;
@@ -68,7 +62,7 @@ Function AreAllSegmentsDelivered(OrderRef) Export
 
 EndFunction
 
-// Returns "" if an invoice may be created for the order, otherwise the blocking reason.
+// Returns an empty string for an invoiceable order or the reason it is blocked.
 Function GetInvoicingBlocker(OrderRef) Export
 
 	If OrderRef.Status <> Enums.OrderStatus.Delivered Then
@@ -79,7 +73,6 @@ Function GetInvoicingBlocker(OrderRef) Export
 		Return "Not every waybill of the order has status Delivered.";
 	EndIf;
 
-	// An order linked to a deleted invoice may be invoiced again.
 	If ValueIsFilled(OrderRef.Invoice) And Not OrderRef.Invoice.DeletionMark Then
 		Return "The order is already invoiced.";
 	EndIf;

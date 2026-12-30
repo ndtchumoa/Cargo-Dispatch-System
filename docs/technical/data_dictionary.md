@@ -110,7 +110,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `DeliveryTime` | dateTime | Thời điểm giao |
 | `Status` | EnumRef.OrderStatus | Tiến độ riêng của chặng |
 | `Comment` | string(250) | Lý do bắt buộc khi hoàn trả |
-| `ReturnTime` | dateTime | Thời điểm hoàn trả |
+| `ReturnTime` | dateTime | Thời điểm hoàn trả, lưu cả ngày và giờ. Dữ liệu cũ chỉ có ngày không tự khôi phục được giờ thực tế. |
 
 ### [FreightRateTable](../../src/cf/InformationRegisters/FreightRateTable.xml)
 

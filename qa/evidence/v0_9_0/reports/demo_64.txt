@@ -1,0 +1,160 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560
+0d8d325 + src/cf patch SHA-256 805196C4D3AABCD67164B87E1FD25733AA7254E8E3A63A7579E4ABA3F82DC136
+2026-10-31 23:59:59 | threshold 24h | 20261014
+derived totals
+n=64
+orders=64
+delivered=40
+returned=8
+open=16
+deliveredAll=40
+balance=16
+waiting=8
+transit=8
+backlog=8
+waitingKg=4600
+transitKg=3800
+busy=8
+overload=0
+trips=130
+km=11220
+legs=114
+returns=8
+bills=32
+fee=20556000
+declared=663950000
+total=684506000
+paid=282381500
+unpaid=402124500
+1C excerpts
+d7run64
+guard Enable returns before generating the demo history.
+generate ms=14,331
+Created 64 orders, failed 0.
+repeat Demo data already exists in this period. Nothing was created.
+order=Order 00000000001 dated 8/3/2026 6:00:00 AM state=Delivered kg=200 fee=160,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000002 dated 8/4/2026 6:00:00 AM state=Delivered kg=400 fee=320,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000003 dated 8/5/2026 6:00:00 AM state=Delivered kg=150 fee=72,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000004 dated 8/6/2026 6:00:00 AM state=Delivered kg=800 fee=480,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000005 dated 8/7/2026 6:00:00 AM state=Delivered kg=300 fee=900,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000006 dated 8/8/2026 6:00:00 AM state=Delivered kg=150 fee=120,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000007 dated 8/9/2026 6:00:00 AM state=Delivered kg=400 fee=320,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000008 dated 8/10/2026 6:00:00 AM state=Delivered kg=800 fee=1,680,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000009 dated 8/11/2026 6:00:00 AM state=Delivered kg=500 fee=300,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000010 dated 8/12/2026 6:00:00 AM state=Delivered kg=800 fee=800,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000011 dated 8/13/2026 6:00:00 AM state=Delivered kg=50 fee=18,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000012 dated 8/14/2026 6:00:00 AM state=Delivered kg=1,200 fee=1,200,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000013 dated 8/15/2026 6:00:00 AM state=Delivered kg=800 fee=480,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000014 dated 8/16/2026 6:00:00 AM state=Delivered kg=400 fee=60,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000015 dated 8/17/2026 6:00:00 AM state=Delivered kg=1,500 fee=1,500,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000016 dated 8/18/2026 6:00:00 AM state=Delivered kg=1,000 fee=2,100,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000017 dated 8/19/2026 6:00:00 AM state=Delivered kg=1,500 fee=1,500,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000018 dated 8/20/2026 6:00:00 AM state=Delivered kg=50 fee=18,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000019 dated 8/21/2026 6:00:00 AM state=Delivered kg=400 fee=320,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000020 dated 8/22/2026 6:00:00 AM state=Delivered kg=200 fee=30,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000021 dated 8/23/2026 6:00:00 AM state=Delivered kg=400 fee=1,200,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000022 dated 8/24/2026 6:00:00 AM state=Delivered kg=150 fee=262,500 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000023 dated 8/25/2026 6:00:00 AM state=Delivered kg=100 fee=80,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000024 dated 8/26/2026 6:00:00 AM state=Delivered kg=500 fee=500,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000025 dated 8/27/2026 6:00:00 AM state=Delivered kg=150 fee=72,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000026 dated 8/28/2026 6:00:00 AM state=Delivered kg=50 fee=18,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000027 dated 8/29/2026 6:00:00 AM state=Delivered kg=200 fee=96,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000028 dated 8/30/2026 6:00:00 AM state=Delivered kg=150 fee=72,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000029 dated 8/31/2026 6:00:00 AM state=Delivered kg=150 fee=22,500 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000030 dated 9/1/2026 6:00:00 AM state=Delivered kg=1,000 fee=2,100,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000031 dated 9/2/2026 6:00:00 AM state=Delivered kg=1,500 fee=5,400,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000032 dated 9/3/2026 6:00:00 AM state=Delivered kg=50 fee=120,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000033 dated 9/4/2026 6:00:00 AM state=Delivered kg=300 fee=240,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000034 dated 9/5/2026 6:00:00 AM state=Delivered kg=150 fee=120,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000035 dated 9/6/2026 6:00:00 AM state=Delivered kg=500 fee=100,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000036 dated 9/7/2026 6:00:00 AM state=Delivered kg=100 fee=15,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000037 dated 9/8/2026 6:00:00 AM state=Delivered kg=1,000 fee=2,100,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000038 dated 9/9/2026 6:00:00 AM state=Delivered kg=500 fee=100,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000039 dated 9/10/2026 6:00:00 AM state=Delivered kg=1,200 fee=720,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000040 dated 9/11/2026 6:00:00 AM state=Delivered kg=50 fee=18,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000041 dated 9/12/2026 6:00:00 AM state=Returned kg=200 fee=160,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000042 dated 9/13/2026 6:00:00 AM state=Returned kg=500 fee=1,800,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000043 dated 9/14/2026 6:00:00 AM state=Returned kg=300 fee=144,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000044 dated 9/15/2026 6:00:00 AM state=Returned kg=200 fee=96,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000045 dated 9/16/2026 6:00:00 AM state=Returned kg=50 fee=18,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000046 dated 9/17/2026 6:00:00 AM state=Returned kg=50 fee=18,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000047 dated 9/18/2026 6:00:00 AM state=Returned kg=200 fee=96,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000048 dated 9/19/2026 6:00:00 AM state=Returned kg=1,000 fee=2,100,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000049 dated 9/20/2026 6:00:00 AM state=In transit kg=500 fee=1,050,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000050 dated 9/21/2026 6:00:00 AM state=In transit kg=500 fee=1,050,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000051 dated 9/22/2026 6:00:00 AM state=In transit kg=100 fee=175,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000052 dated 9/23/2026 6:00:00 AM state=In transit kg=100 fee=300,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000053 dated 9/24/2026 6:00:00 AM state=In transit kg=1,500 fee=3,150,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000054 dated 9/25/2026 6:00:00 AM state=In transit kg=1,200 fee=4,320,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000055 dated 9/26/2026 6:00:00 AM state=In transit kg=300 fee=900,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000056 dated 9/27/2026 6:00:00 AM state=In transit kg=400 fee=320,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000057 dated 9/28/2026 6:00:00 AM state=In transit kg=200 fee=96,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000058 dated 9/29/2026 6:00:00 AM state=In transit kg=300 fee=900,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000059 dated 9/30/2026 6:00:00 AM state=In transit kg=200 fee=96,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000060 dated 10/1/2026 6:00:00 AM state=In transit kg=400 fee=1,200,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000061 dated 10/2/2026 6:00:00 AM state=In transit kg=300 fee=144,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000062 dated 10/3/2026 6:00:00 AM state=In transit kg=100 fee=80,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000063 dated 10/4/2026 6:00:00 AM state=In transit kg=1,500 fee=1,500,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000064 dated 10/5/2026 6:00:00 AM state=In transit kg=800 fee=160,000 balance=1 deliveredAll=No invoice=No
+waybill=Order 00000000041 dated 9/12/2026 6:00:00 AM state=Returned truck=Truck9 picked=9/12/2026 8:02:30 AM returned=9/12/2026 10:10:00 AM overload=No
+waybill=Order 00000000042 dated 9/13/2026 6:00:00 AM state=Returned truck=Truck1 picked=9/13/2026 8:55:00 AM returned=9/13/2026 10:25:00 AM overload=No
+waybill=Order 00000000043 dated 9/14/2026 6:00:00 AM state=Returned truck=Truck1 picked=9/14/2026 7:15:00 AM returned=9/14/2026 7:52:30 AM overload=No
+waybill=Order 00000000044 dated 9/15/2026 6:00:00 AM state=Returned truck=Truck10 picked=9/15/2026 7:15:00 AM returned=9/15/2026 7:52:30 AM overload=No
+waybill=Order 00000000045 dated 9/16/2026 6:00:00 AM state=Returned truck=Truck12 picked=9/16/2026 8:17:30 AM returned=9/16/2026 9:10:00 AM overload=No
+waybill=Order 00000000046 dated 9/17/2026 6:00:00 AM state=Returned truck=Truck12 picked=9/17/2026 7:15:00 AM returned=9/17/2026 7:52:30 AM overload=No
+waybill=Order 00000000047 dated 9/18/2026 6:00:00 AM state=Returned truck=Truck14 picked=9/18/2026 8:17:30 AM returned=9/18/2026 9:10:00 AM overload=No
+waybill=Order 00000000048 dated 9/19/2026 6:00:00 AM state=Returned truck=Truck9 picked=9/19/2026 9:57:30 AM returned=9/19/2026 12:27:30 PM overload=No
+vehicle=V1 catalog=Active operational=In transit
+vehicle=V2 catalog=Active operational=Active
+vehicle=V3 catalog=Active operational=In transit
+vehicle=V4 catalog=Active operational=Active
+vehicle=V5 catalog=Active operational=Active
+vehicle=V6 catalog=Active operational=Active
+vehicle=V7 catalog=Active operational=In transit
+vehicle=V8 catalog=Active operational=In transit
+vehicle=V9 catalog=Active operational=In transit
+vehicle=V10 catalog=Active operational=In transit
+vehicle=V11 catalog=Active operational=Active
+vehicle=V12 catalog=Active operational=Active
+vehicle=V13 catalog=Active operational=In transit
+vehicle=V14 catalog=Active operational=In transit
+vehicle=V15 catalog=Maintenance operational=
+vehicle=V16 catalog=Inactive operational=
+GoodsAtTransshipmentPoints dataset rows=16
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000049 dated 9/20/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=500 WaitingWeight=500 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=1,000.124722 BacklogFlag=1
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000050 dated 9/21/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=500 WaitingWeight=500 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=976.124722 BacklogFlag=1
+Point=C NextPoint=F RouteSegment=Leg3 OrderRef=Order 00000000051 dated 9/22/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=100 WaitingWeight=100 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=950.458056 BacklogFlag=1
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000052 dated 9/23/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=100 WaitingWeight=100 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=927.499722 BacklogFlag=1
+Point=C NextPoint=F RouteSegment=Leg3 OrderRef=Order 00000000053 dated 9/24/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=1,500 WaitingWeight=1,500 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=902.458056 BacklogFlag=1
+Point=E NextPoint=G RouteSegment=Leg3 OrderRef=Order 00000000054 dated 9/25/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=1,200 WaitingWeight=1,200 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=877.583056 BacklogFlag=1
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000055 dated 9/26/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=300 WaitingWeight=300 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=855.499722 BacklogFlag=1
+Point=C NextPoint=F RouteSegment=Leg2 OrderRef=Order 00000000056 dated 9/27/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=400 WaitingWeight=400 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=832.374722 BacklogFlag=1
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000057 dated 9/28/2026 6:00:00 AM AssignmentRef=Assignment 000000120 dated 9/28/2026 8:02:30 AM Quantity=1 WeightKg=200 WaitingWeight=0 TransitWeight=200 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000058 dated 9/29/2026 6:00:00 AM AssignmentRef=Assignment 000000122 dated 9/29/2026 8:40:00 AM Quantity=1 WeightKg=300 WaitingWeight=0 TransitWeight=300 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000059 dated 9/30/2026 6:00:00 AM AssignmentRef=Assignment 000000124 dated 9/30/2026 8:02:30 AM Quantity=1 WeightKg=200 WaitingWeight=0 TransitWeight=200 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=A NextPoint=D RouteSegment=Leg1 OrderRef=Order 00000000060 dated 10/1/2026 6:00:00 AM AssignmentRef=Assignment 000000125 dated 10/1/2026 7:00:00 AM Quantity=1 WeightKg=400 WaitingWeight=0 TransitWeight=400 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=A NextPoint=D RouteSegment=Leg1 OrderRef=Order 00000000061 dated 10/2/2026 6:00:00 AM AssignmentRef=Assignment 000000126 dated 10/2/2026 7:00:00 AM Quantity=1 WeightKg=300 WaitingWeight=0 TransitWeight=300 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=B NextPoint=C RouteSegment=Leg1 OrderRef=Order 00000000062 dated 10/3/2026 6:00:00 AM AssignmentRef=Assignment 000000127 dated 10/3/2026 7:00:00 AM Quantity=1 WeightKg=100 WaitingWeight=0 TransitWeight=100 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=B NextPoint=C RouteSegment=Leg1 OrderRef=Order 00000000063 dated 10/4/2026 6:00:00 AM AssignmentRef=Assignment 000000128 dated 10/4/2026 7:00:00 AM Quantity=1 WeightKg=1,500 WaitingWeight=0 TransitWeight=1,500 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000064 dated 10/5/2026 6:00:00 AM AssignmentRef=Assignment 000000130 dated 10/5/2026 7:40:00 AM Quantity=1 WeightKg=800 WaitingWeight=0 TransitWeight=800 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+GoodsAtTransshipmentPoints report rows=74
+render  Total 16 8 8 8 8,400 4,600 3,800 18,854.04
+GoodsAtTransshipmentPoints ms=189
+VehicleAndStaffPerformance dataset rows=252
+Vehicle=Truck9 DeliveryStaff=Staff3 AssignmentRef=Assignment 000000095 dated 9/12/2026 7:47:30 AM WaybillRef=Waybill detail 000000095 dated 9/12/2026 8:02:30 AM WaybillStatus=Returned RouteSegment=Leg2 EventTime=9/12/2026 10:10:00 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=200 TransitMinutes=0
+Vehicle=Truck1 DeliveryStaff=Staff4 AssignmentRef=Assignment 000000097 dated 9/13/2026 8:40:00 AM WaybillRef=Waybill detail 000000097 dated 9/13/2026 8:55:00 AM WaybillStatus=Returned RouteSegment=Leg2 EventTime=9/13/2026 10:25:00 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=500 TransitMinutes=0
+Vehicle=Truck1 DeliveryStaff=Staff4 AssignmentRef=Assignment 000000098 dated 9/14/2026 7:00:00 AM WaybillRef=Waybill detail 000000098 dated 9/14/2026 7:15:00 AM WaybillStatus=Returned RouteSegment=Leg1 EventTime=9/14/2026 7:52:30 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=300 TransitMinutes=0
+Vehicle=Truck10 DeliveryStaff=Staff5 AssignmentRef=Assignment 000000099 dated 9/15/2026 7:00:00 AM WaybillRef=Waybill detail 000000099 dated 9/15/2026 7:15:00 AM WaybillStatus=Returned RouteSegment=Leg1 EventTime=9/15/2026 7:52:30 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=200 TransitMinutes=0
+Vehicle=Truck12 DeliveryStaff=Staff7 AssignmentRef=Assignment 000000101 dated 9/16/2026 8:02:30 AM WaybillRef=Waybill detail 000000101 dated 9/16/2026 8:17:30 AM WaybillStatus=Returned RouteSegment=Leg2 EventTime=9/16/2026 9:10:00 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=50 TransitMinutes=0
+Vehicle=Truck12 DeliveryStaff=Staff7 AssignmentRef=Assignment 000000102 dated 9/17/2026 7:00:00 AM WaybillRef=Waybill detail 000000102 dated 9/17/2026 7:15:00 AM WaybillStatus=Returned RouteSegment=Leg1 EventTime=9/17/2026 7:52:30 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=50 TransitMinutes=0
+Vehicle=Truck14 DeliveryStaff=Staff9 AssignmentRef=Assignment 000000104 dated 9/18/2026 8:02:30 AM WaybillRef=Waybill detail 000000104 dated 9/18/2026 8:17:30 AM WaybillStatus=Returned RouteSegment=Leg2 EventTime=9/18/2026 9:10:00 AM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=200 TransitMinutes=0
+Vehicle=Truck9 DeliveryStaff=Staff10 AssignmentRef=Assignment 000000107 dated 9/19/2026 9:42:30 AM WaybillRef=Waybill detail 000000107 dated 9/19/2026 9:57:30 AM WaybillStatus=Returned RouteSegment=Leg3 EventTime=9/19/2026 12:27:30 PM EventMonth=9/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=1,000 TransitMinutes=0
+VehicleAndStaffPerformance report rows=85
+render  Total 130 122 114 8 6.56 93.44 11,220 59,900 65.3
+ByStaff rows=97
+VehicleAndStaffPerformance ms=532
+RevenueByRoute dataset rows=32
+RevenueByRoute report rows=106
+render  Total Total 32 32 20,556,000.00 663,950,000.00 684,506,000 282,381,500 402,124,500 41.25
+RevenueByRoute ms=232
+done

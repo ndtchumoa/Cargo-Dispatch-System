@@ -1,0 +1,11 @@
+TC-06 pickup
+TC-06 delivered
+TC-06 Delivered balance=0 eligible=Yes
+Vehicle=V1 DeliveryStaff=A1 AssignmentRef=Assignment 000000001 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000001 dated 12/31/2026 12:57:26 AM WaybillStatus=Delivered RouteSegment=Leg1 EventTime=12/31/2026 12:57:26 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 KmDelivered=20 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+Vehicle=V2 DeliveryStaff=A2 AssignmentRef=Assignment 000000002 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000002 dated 12/31/2026 12:57:26 AM WaybillStatus=Delivered RouteSegment=Leg2 EventTime=12/31/2026 12:57:26 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 KmDelivered=30 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+--- variants ---
+TC-06.C Row 1: The previous segment has not been delivered yet.
+TC-06.A OK Delivered Y=Active balance=0
+TC-06.D early DeliveryTime must not be earlier than PickupTime.
+TC-06.D equal OK waiting=1
+TC-06.B first=In transit second=OK after=Active

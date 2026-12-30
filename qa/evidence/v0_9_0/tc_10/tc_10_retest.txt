@@ -1,0 +1,26 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560
+0d8d325 + src/cf patch SHA-256 805196C4D3AABCD67164B87E1FD25733AA7254E8E3A63A7579E4ABA3F82DC136
+d7other
+RP-12 driver reports=No/No/No
+TC-10 actor=A2 driver=Yes dispatcher=No
+TC-10 pickup=You can only handle your own assignments.
+done
+d7audit2
+TC-10 status=Pending processing count=0 balance=0
+done
+d7unmapped
+RP-12 driver reports=No/No/No
+TC-10 actor=NoStaff driver=Yes dispatcher=No
+TC-10 pickup=You can only handle your own assignments.
+done
+d7audit0
+TC-10 status=Pending processing count=0 balance=0
+done
+d7own
+RP-12 driver reports=No/No/No
+TC-10 actor=A1 driver=Yes dispatcher=No
+TC-10 pickup=OK
+done
+d7audit1
+TC-10 status=In transit count=1 balance=1
+done

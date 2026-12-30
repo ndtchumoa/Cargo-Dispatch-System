@@ -1,5 +1,4 @@
-﻿
-&AtClient
+﻿&AtClient
 Procedure CommandProcessing(CommandParameter, CommandExecuteParameters)
 	//{{_PRINT_WIZARD(Print)
 	Spreadsheet = New SpreadsheetDocument;

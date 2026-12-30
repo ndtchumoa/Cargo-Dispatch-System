@@ -34,4 +34,4 @@ Thêm đường dẫn in ra ở biến `$ib` vào danh sách infobase có sẵn 
 
 ## Dữ liệu mô phỏng tùy chọn
 
-[DemoData](../../src/cf/CommonModules/DemoData/Ext/Module.bsl) dự kiến sinh 64 đơn từ 03/08/2026 với seed 20261014. Dùng một infobase riêng có đủ xe cho hàng đến 1.500 kg và biểu giá hiệu lực trong cả kỳ. Nếu kỳ đã có đơn, bộ sinh dừng. Ghi lại số thành công và lỗi trước khi thử lại. Chế độ đặc quyền của bộ sinh không kiểm chứng quyền người dùng.
+[DemoData](../../src/cf/CommonModules/DemoData/Ext/Module.bsl) sinh mặc định 64 đơn từ 03/08/2026 với seed 20261014. Dùng một infobase riêng có đủ xe cho hàng đến 1.500 kg và biểu giá hiệu lực trong cả kỳ. Nếu kỳ đã có đơn, bộ sinh dừng. Ghi lại số thành công và lỗi trước khi thử lại. Bật AllowReturns trên bản thử trước khi chạy. Dùng `DemoData.Generate(8)` để thử lô nhỏ. Xem [dữ liệu nền và phân bố](../../qa/demo_experiments.md). Chế độ đặc quyền của bộ sinh không kiểm chứng quyền người dùng.

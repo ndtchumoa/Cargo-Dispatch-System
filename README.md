@@ -20,7 +20,7 @@ Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạ
 
 ## Kết quả kiểm thử
 
-Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. Cả 15 ca kiểm thử đang chờ chạy.
+Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. [Kiểm thử lại](qa/test_results.md) xác nhận hoàn trả trong ngày và quyền nhận hàng của tài xế. Đã đối soát [hai lô 8 và 64 đơn](qa/demo_experiments.md). Hai luồng thử nhanh đạt khi dựng từ commit `60c277a`. Kiểm thử đồng thời còn bị giới hạn kết nối.
 
 [Xem biên bản kiểm thử](qa/test_results.md) · [Kịch bản TC-01–15](qa/test_plan.md)
 

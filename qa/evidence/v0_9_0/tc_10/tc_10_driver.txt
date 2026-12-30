@@ -1,0 +1,11 @@
+driver2
+actor=A2 driver=Yes dispatcher=No
+ERROR {CommonModule.TrackingServices.Module(10)}: Error getting value of context attribute (CurrentStaff): Access violation!
+driver1
+actor=A1 driver=Yes dispatcher=No
+ERROR {CommonModule.TrackingServices.Module(10)}: Error getting value of context attribute (CurrentStaff): Access violation!
+TC-10 after=Pending processing
+--- variants ---
+TC-10.B actor=NoStaff driver=Yes
+ERROR {CommonModule.TrackingServices.Module(10)}: Error getting value of context attribute (CurrentStaff): Access violation!
+TC-10.B status=Pending processing balance=0

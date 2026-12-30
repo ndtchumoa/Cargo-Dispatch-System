@@ -1,0 +1,20 @@
+TC-03 1001 Planned weight 1,001 kg exceeds the vehicle capacity 1,000 kg.  posted=No vehicle=
+TC-03 1000 OK posted=Yes
+TC-03 posted=Yes state=In transit
+AS edit OK stored=1,200 posted=Yes
+AS deleted vehicle OK
+AS deleted staff OK
+AS change weight after posting OK stored=1,200 capacity=1,000 posted=Yes
+AS maintenance The vehicle is not in status Active. Q12
+AS register maintenance OK
+AS deleted vehicle OK
+AS deleted staff OK
+--- variants ---
+TC-03.D Row 2: the order is listed more than once.
+TC-03.E Vehicle is required.
+TC-03.E DeliveryStaff is required.
+TC-03.E Shift is required.
+TC-03.E At least one order is required.
+TC-03.C 1000.01 Planned weight 1,000.01 kg exceeds the vehicle capacity 1,000 kg.  busy=No
+TC-03.A 999.99 posted=Yes state=In transit
+TC-03.F OK total=1,050 posted=Yes

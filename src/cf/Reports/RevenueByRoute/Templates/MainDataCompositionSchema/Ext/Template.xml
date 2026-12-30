@@ -42,7 +42,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Invoiced amount</v8:content>
+					<v8:content>Invoice total including declared value (VND)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -62,7 +62,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Shipping revenue</v8:content>
+					<v8:content>Freight revenue (VND)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -102,7 +102,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Order flag</v8:content>
+					<v8:content>Orders</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -119,6 +119,12 @@
 		<field xsi:type="DataSetFieldField">
 			<dataPath>DeclaredValue</dataPath>
 			<field>DeclaredValue</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Declared value (VND)</v8:content>
+				</v8:item>
+			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
 			<dataPath>PaidAmount</dataPath>
@@ -189,7 +195,7 @@ WHERE
 	</calculatedField>
 	<calculatedField>
 		<dataPath>CollectionRate</dataPath>
-		<expression>CASE WHEN InvoicedAmount = 0 THEN 0 ELSE PaidAmount * 100 / InvoicedAmount END</expression>
+		<expression>CASE WHEN InvoicedAmount = 0 THEN 0 ELSE Round(PaidAmount * 100 / InvoicedAmount, 2) END</expression>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>en</v8:lang>
@@ -227,15 +233,15 @@ WHERE
 	</totalField>
 	<totalField>
 		<dataPath>InvoicesCount</dataPath>
-		<expression>Sum(InvoicesCount)</expression>
+		<expression>Count(Distinct InvoiceRef)</expression>
 	</totalField>
 	<totalField>
 		<dataPath>PaidInvoicesCount</dataPath>
-		<expression>Sum(PaidInvoicesCount)</expression>
+		<expression>Count(Distinct PaidInvoicesCount)</expression>
 	</totalField>
 	<totalField>
 		<dataPath>CollectionRate</dataPath>
-		<expression>CASE WHEN Sum(InvoicedAmount) = 0 THEN 0 ELSE Sum(PaidAmount) * 100 / Sum(InvoicedAmount) END</expression>
+		<expression>CASE WHEN Sum(InvoicedAmount) = 0 THEN 0 ELSE Round(Sum(PaidAmount) * 100 / Sum(InvoicedAmount), 2) END</expression>
 	</totalField>
 	<parameter>
 		<name>EndDate</name>
@@ -252,7 +258,7 @@ WHERE
 			</v8:DateQualifiers>
 		</valueType>
 		<value xsi:type="xs:dateTime">2099-12-31T00:00:00</value>
-		<useRestriction>true</useRestriction>
+		<useRestriction>false</useRestriction>
 		<use>Always</use>
 	</parameter>
 	<parameter>
@@ -270,7 +276,7 @@ WHERE
 			</v8:DateQualifiers>
 		</valueType>
 		<value xsi:type="xs:dateTime">2026-01-01T00:00:00</value>
-		<useRestriction>true</useRestriction>
+		<useRestriction>false</useRestriction>
 		<use>Always</use>
 	</parameter>
 	<settingsVariant>

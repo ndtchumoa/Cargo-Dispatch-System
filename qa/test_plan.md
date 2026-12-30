@@ -1,5 +1,7 @@
 # Kịch bản kiểm thử
 
+Mở [bảng kiểm thử theo từng tình huống](test_cases.md) để xem điều kiện đầu vào, bước thực hiện và kết quả mong đợi. Ghi mã biến thể vào phần ghi chú của nhóm tương ứng.
+
 Dựng [dữ liệu nền](../docs/guides/setup.md). Khôi phục trạng thái đầu cho các ca độc lập. Chạy TC-05 và TC-06 nối tiếp. Với mọi thao tác bị chặn, kiểm tra lại chứng từ và sổ sau khi tải lại màn hình.
 
 ## Phạm vi và ưu tiên đề xuất

@@ -1,0 +1,14 @@
+vehicle
+v1
+actor=AdminTest driver=No dispatcher=Yes
+ERROR {CommonModule.DemoData.Module(574)}: second session timeout
+Training version limitation reached
+Infobase connections limitation reached
+invoice
+i1
+actor=AdminTest driver=No dispatcher=Yes
+ERROR {CommonModule.DemoData.Module(574)}: second session timeout
+Training version limitation reached
+Infobase connections limitation reached
+TC-11 truck assignments=0
+TC-11 invoices=0 linked=

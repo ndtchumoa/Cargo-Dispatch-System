@@ -113,7 +113,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Waiting flag</v8:content>
+					<v8:content>Waiting orders</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -123,7 +123,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>In transit flag</v8:content>
+					<v8:content>Orders in transit</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -133,7 +133,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Waiting hours</v8:content>
+					<v8:content>Total waiting hours</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -143,7 +143,27 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Backlog flag</v8:content>
+					<v8:content>Overdue orders</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>WaitingWeight</dataPath>
+			<field>WaitingWeight</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Waiting weight (kg)</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>TransitWeight</dataPath>
+			<field>TransitWeight</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>In transit (kg)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -156,6 +176,10 @@
 	Positions.AssignmentRef AS AssignmentRef,
 	Positions.Quantity AS Quantity,
 	Positions.WeightKg AS WeightKg,
+	CASE WHEN Positions.AssignmentRef = VALUE(Document.Assignment.EmptyRef)
+		THEN Positions.WeightKg ELSE 0 END AS WaitingWeight,
+	CASE WHEN Positions.AssignmentRef = VALUE(Document.Assignment.EmptyRef)
+		THEN 0 ELSE Positions.WeightKg END AS TransitWeight,
 	CASE
 		WHEN Positions.AssignmentRef = VALUE(Document.Assignment.EmptyRef)
 			THEN "Waiting at point"
@@ -171,7 +195,6 @@
 			THEN 0
 		ELSE Positions.Quantity
 	END AS InTransitFlag,
-	// Hours waited only for goods still waiting; a past OnDate never gives negative hours.
 	CASE
 		WHEN Positions.AssignmentRef = VALUE(Document.Assignment.EmptyRef)
 			AND Positions.WaitingHoursRaw &gt; 0
@@ -193,9 +216,9 @@ FROM
 		Balance.Assignment AS AssignmentRef,
 		Balance.QuantityBalance AS Quantity,
 		Balance.Order.Weight * Balance.QuantityBalance AS WeightKg,
-		DATEDIFF(WaybillDoc.Date, &amp;OnDate, HOUR) AS WaitingHoursRaw
+		DATEDIFF(WaybillDoc.Date, &amp;BalanceAt, SECOND) / 3600 AS WaitingHoursRaw
 	FROM
-		AccumulationRegister.ShipmentStatusByPoint.Balance(&amp;OnDate, ) AS Balance
+		AccumulationRegister.ShipmentStatusByPoint.Balance(DATEADD(&amp;BalanceAt, SECOND, 1), ) AS Balance
 			LEFT JOIN Document.WaybillDetail AS WaybillDoc
 			ON WaybillDoc.Order = Balance.Order
 				AND WaybillDoc.RouteSegment = Balance.RouteSegment
@@ -223,33 +246,23 @@ FROM
 		<expression>Sum(WeightKg)</expression>
 	</totalField>
 	<totalField>
+		<dataPath>WaitingWeight</dataPath>
+		<expression>Sum(WaitingWeight)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>TransitWeight</dataPath>
+		<expression>Sum(TransitWeight)</expression>
+	</totalField>
+	<totalField>
 		<dataPath>WaitingHours</dataPath>
-		<expression>Sum(WaitingHours)</expression>
+		<expression>Round(Sum(WaitingHours), 2)</expression>
 	</totalField>
 	<parameter>
 		<name>OnDate</name>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>en</v8:lang>
-				<v8:content>On date</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type>xs:dateTime</v8:Type>
-			<v8:DateQualifiers>
-				<v8:DateFractions>DateTime</v8:DateFractions>
-			</v8:DateQualifiers>
-		</valueType>
-		<value xsi:type="xs:dateTime">2029-12-31T00:00:00</value>
-		<useRestriction>true</useRestriction>
-		<use>Always</use>
-	</parameter>
-	<parameter>
-		<name>Period</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>en</v8:lang>
-				<v8:content>Period</v8:content>
+				<v8:content>As of (blank for current time)</v8:content>
 			</v8:item>
 		</title>
 		<valueType>
@@ -260,6 +273,25 @@ FROM
 		</valueType>
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>false</useRestriction>
+		<use>Always</use>
+	</parameter>
+	<parameter>
+		<name>BalanceAt</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>BalanceAt</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<expression>CASE WHEN &amp;OnDate = DateTime(1, 1, 1) THEN CurrentDate() ELSE &amp;OnDate END</expression>
+		<useRestriction>true</useRestriction>
 	</parameter>
 	<parameter>
 		<name>ThresholdHours</name>
@@ -277,8 +309,8 @@ FROM
 				<v8:AllowedSign>Any</v8:AllowedSign>
 			</v8:NumberQualifiers>
 		</valueType>
-		<value xsi:type="xs:decimal">0</value>
-		<useRestriction>true</useRestriction>
+		<value xsi:type="xs:decimal">24</value>
+		<useRestriction>false</useRestriction>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Default</dcsset:name>
@@ -301,6 +333,12 @@ FROM
 					<dcsset:field>WeightKg</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>WaitingWeight</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>TransitWeight</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>WaitingHours</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -310,15 +348,11 @@ FROM
 			<dcsset:dataParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>OnDate</dcscor:parameter>
-					<dcscor:value xsi:type="xs:dateTime">2029-12-31T00:00:00</dcscor:value>
-				</dcscor:item>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:parameter>Period</dcscor:parameter>
 					<dcscor:value xsi:type="xs:dateTime">0001-01-01T00:00:00</dcscor:value>
 				</dcscor:item>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>ThresholdHours</dcscor:parameter>
-					<dcscor:value xsi:type="xs:decimal">0</dcscor:value>
+					<dcscor:value xsi:type="xs:decimal">24</dcscor:value>
 				</dcscor:item>
 			</dcsset:dataParameters>
 			<dcsset:outputParameters>
@@ -399,12 +433,17 @@ FROM
 						<dcsset:selection/>
 						<dcsset:filter>
 							<dcsset:item xsi:type="dcsset:FilterItemComparison">
-								<dcsset:left xsi:type="dcscor:Field">WaitingFlag</dcsset:left>
+								<dcsset:left xsi:type="dcscor:Field">BacklogFlag</dcsset:left>
 								<dcsset:comparisonType>Greater</dcsset:comparisonType>
 								<dcsset:right xsi:type="xs:decimal">0</dcsset:right>
 							</dcsset:item>
 						</dcsset:filter>
-						<dcsset:appearance/>
+						<dcsset:appearance>
+							<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+								<dcscor:parameter>BackColor</dcscor:parameter>
+								<dcscor:value xsi:type="v8ui:Color">#FFF0C2</dcscor:value>
+							</dcscor:item>
+						</dcsset:appearance>
 					</dcsset:item>
 				</dcsset:conditionalAppearance>
 			</dcsset:item>

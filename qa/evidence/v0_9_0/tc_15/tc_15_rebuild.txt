@@ -1,0 +1,46 @@
+b16869ded69d3f3a35ee30d72e38243b7680c926
+clean load
+Configuration successfully updated
+No errors found
+instrumented copy
+No errors found
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM AssignmentRef= Quantity=1 WeightKg=100 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=22 BacklogFlag=1
+GoodsAtTransshipmentPoints report rows=69
+TC-05 In transit next=Pending processing pending=Yes balance=1 count=1
+TC-06 Delivered balance=0 eligible=Yes
+TC-09 edit A paid invoice cannot be changed or deleted.
+TC-09 Paid rows=1 fee=25,000 total=2,025,000
+TC-09 print rows=25
+TC-07 pickup
+TC-07 disabled Failed to post "Waybill detail 000000003 dated 12/31/2026 1:00:27 AM"! In transit
+ReturnTime must not be earlier than PickupTime.
+TC-07 empty Failed to post "Waybill detail 000000003 dated 12/31/2026 1:00:27 AM"! In transit
+ReturnTime must not be earlier than PickupTime.
+TC-07 return Failed to post "Waybill detail 000000003 dated 12/31/2026 1:00:27 AM"!
+ReturnTime must not be earlier than PickupTime.
+TC-07 In transit  stamped=No balance=1 billing Row 1: the order is not fully delivered.
+Route=AC InvoiceRef=Invoice 000000001 dated 10/12/2026 9:00:00 AM InvoiceStatus=Paid InvoiceTime=12/31/2026 1:00:26 AM InvoiceMonth=12/1/2026 12:00:00 AM OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM OrderFlag=1 PaidFlag=1 ShippingRevenue=25,000 DeclaredValue=2,000,000 InvoicedAmount=2,025,000 PaidAmount=2,025,000 UnpaidAmount=0
+RevenueByRoute report rows=67
+Vehicle=V1 DeliveryStaff=A1 AssignmentRef=Assignment 000000001 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000001 dated 12/31/2026 1:00:25 AM WaybillStatus=Delivered RouteSegment=Leg1 EventTime=12/31/2026 1:00:25 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 KmDelivered=20 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+Vehicle=V2 DeliveryStaff=A2 AssignmentRef=Assignment 000000002 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000002 dated 12/31/2026 1:00:25 AM WaybillStatus=Delivered RouteSegment=Leg2 EventTime=12/31/2026 1:00:26 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 KmDelivered=30 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+VehicleAndStaffPerformance report rows=70
+Point=A NextPoint=B RouteSegment=Leg1 OrderRef=Order 00000000002 dated 10/12/2026 9:00:00 AM AssignmentRef=Assignment 000000003 dated 10/12/2026 9:00:00 AM Quantity=1 WeightKg=100 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+GoodsAtTransshipmentPoints report rows=69
+--- variants ---
+cell Paid
+cell Paid
+cell 25,000
+cell 25,000
+cell 2,000,000
+cell 2,000,000
+cell 2,025,000
+cell 2,025,000
+cell 25,000
+cell 25,000
+cell 25,000
+cell 2,000,000
+cell 2,000,000
+cell 2,000,000
+cell 2,025,000
+cell 2,025,000
+cell 2,025,000

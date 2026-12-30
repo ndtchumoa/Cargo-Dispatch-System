@@ -1,15 +1,14 @@
-﻿// Generates a demo history (orders, assignments, waybills, invoices) by driving the
-// REAL object modules, so every business rule still runs.
-// Complexity: O(N * S) document writes for N orders with S segments each.
-Function Generate() Export
+﻿// Creates 8 or 64 demo orders in separate transactions. Returns counts and up to five errors.
+Function Generate(OrdersToCreate = 64) Export
 
 	SetPrivilegedMode(True);
 
 	FirstDay = Date(2026, 8, 3);
-	OrdersToCreate = 64;
+	If OrdersToCreate <> 8 And OrdersToCreate <> 64 Then
+		Return "Choose a sample of 8 or 64 orders.";
+	EndIf;
 	LastMoment = FirstDay + OrdersToCreate * 86400 - 1;
 
-	// Guard: never generate twice into the same period.
 	GuardQuery = New Query;
 	GuardQuery.Text =
 	"SELECT TOP 1
@@ -26,14 +25,14 @@ Function Generate() Export
 
 	Customers = GetRefs(
 	"SELECT Items.Ref AS Ref FROM Catalog.Customer AS Items
-	|WHERE Items.DeletionMark = FALSE ORDER BY Items.Description");
+	|WHERE Items.DeletionMark = FALSE ORDER BY Items.Description, Items.Code");
 	StaffList = GetRefs(
 	"SELECT Items.Ref AS Ref FROM Catalog.DeliveryStaff AS Items
-	|WHERE Items.DeletionMark = FALSE ORDER BY Items.Description");
+	|WHERE Items.DeletionMark = FALSE ORDER BY Items.Description, Items.Code");
 	RouteList = GetRefs(
 	"SELECT Items.Ref AS Ref FROM Catalog.Route AS Items
 	|WHERE Items.DeletionMark = FALSE
-	|	AND Items.Status = VALUE(Enum.RouteStatus.Active) ORDER BY Items.Description");
+	|	AND Items.Status = VALUE(Enum.RouteStatus.Active) ORDER BY Items.Description, Items.Code");
 
 	If Customers.Count() < 2 Or StaffList.Count() = 0 Or RouteList.Count() = 0 Then
 		Return "Not enough master data (customers, staff or active routes).";
@@ -44,9 +43,10 @@ Function Generate() Export
 		Weights.Add(Number(Value));
 	EndDo;
 
-	// C = complete, R = returned, W = waiting at a hub, P = left pending.
-	Pattern = "CCCCCCRWPC";
-	AllowReturns = Constants.AllowReturns.Get();
+	If Not Constants.AllowReturns.Get() Then
+		Return "Enable returns before generating the demo history.";
+	EndIf;
+	GroupSize = OrdersToCreate / 8;
 	Rng = New RandomNumberGenerator(20261014);
 
 	Created = 0;
@@ -54,9 +54,15 @@ Function Generate() Export
 	Problems = New Array;
 
 	For Index = 0 To OrdersToCreate - 1 Do
-		Mode = Mid(Pattern, Index % 10 + 1, 1);
-		If Mode = "R" And Not AllowReturns Then
-			Mode = "C";
+		// Start open trips last so their vehicles remain occupied at the cutoff.
+		If Index < 5 * GroupSize Then
+			Mode = "Completed";
+		ElsIf Index < 6 * GroupSize Then
+			Mode = "Returned";
+		ElsIf Index < 7 * GroupSize Then
+			Mode = "Waiting";
+		Else
+			Mode = "InTransit";
 		EndIf;
 
 		BeginTransaction();
@@ -82,8 +88,6 @@ Function Generate() Export
 
 EndFunction
 
-// Builds one order and drives it through its life cycle according to Mode.
-// Complexity: O(S) segments, each with an assignment and two waybill writes.
 Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList, Weights, Rng)
 
 	RouteRef = RouteList[Rng.RandomNumber(0, RouteList.Count() - 1)];
@@ -91,9 +95,8 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 	If Segments.Count() = 0 Then
 		Raise "The route has no segments.";
 	EndIf;
-	// A single-segment route cannot wait at a hub.
-	If Mode = "W" And Segments.Count() = 1 Then
-		Mode = "C";
+	If Mode = "Waiting" And Segments.Count() < 2 Then
+		Raise "Waiting at a hub requires at least two segments.";
 	EndIf;
 
 	SenderIndex = Rng.RandomNumber(0, Customers.Count() - 1);
@@ -102,7 +105,7 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 
 	OrderDate = DayStart + 6 * 3600;
 	OrderObject = Documents.Order.CreateDocument();
-	OrderObject.Date = OrderDate;     
+	OrderObject.Date = OrderDate;
 	OrderObject.Status = Enums.OrderStatus.PendingProcessing;
 	OrderObject.Sender = Customers[SenderIndex];
 	OrderObject.Recipient = Customers[RecipientIndex];
@@ -112,18 +115,19 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 	OrderObject.Write();
 	OrderRef = OrderObject.Ref;
 
-	If Mode = "P" Then
-		Return;
-	EndIf;
-
-	CurrentTime = OrderDate + 3600;
+CurrentTime = OrderDate + 3600;
 	LastSegment = Segments.Count() - 1;
+	TargetSegment = LastSegment;
+	If Mode = "Waiting" Then
+		TargetSegment = Rng.RandomNumber(0, LastSegment - 1);
+	ElsIf Mode <> "Completed" Then
+		TargetSegment = Rng.RandomNumber(0, LastSegment);
+	EndIf;
 
 	For SegmentIndex = 0 To LastSegment Do
 		SegmentRef = Segments[SegmentIndex].Ref;
 		TravelSeconds = Round(Segments[SegmentIndex].Length / 80 * 3600, 0);
 
-		// Assignment: staff rotates per segment; vehicle must be free and large enough.
 		AssignmentObject = Documents.Assignment.CreateDocument();
 		AssignmentObject.Date = CurrentTime;
 		AssignmentObject.RouteSegment = SegmentRef;
@@ -136,7 +140,6 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 		PickupTime = CurrentTime + 900;
 		DeliveryTime = PickupTime + TravelSeconds;
 
-		// Pickup: the first segment creates the waybill, later ones complete the waiting one.
 		If SegmentIndex = 0 Then
 			WaybillObject = Documents.WaybillDetail.CreateDocument();
 			WaybillObject.Order = OrderRef;
@@ -154,31 +157,36 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 		WaybillObject.PickupTime = PickupTime;
 		WaybillObject.Write(DocumentWriteMode.Posting);
 
-		// Incident on the first segment.
-		If Mode = "R" And SegmentIndex = 0 Then
+		If Mode = "InTransit" And SegmentIndex = TargetSegment Then
+			Return;
+		EndIf;
+
+		If Mode = "Returned" And SegmentIndex = TargetSegment Then
 			WaybillObject = WaybillObject.Ref.GetObject();
 			WaybillObject.Status = Enums.OrderStatus.Returned;
-			WaybillObject.DeliveryTime = DeliveryTime;
+			WaybillObject.ReturnTime = DeliveryTime;
 			WaybillObject.Comment = "Damaged goods returned to the sender.";
 			WaybillObject.Write(DocumentWriteMode.Posting);
 			Return;
 		EndIf;
 
-		// Handover at the end of the segment.
 		WaybillObject = WaybillObject.Ref.GetObject();
 		WaybillObject.Status = Enums.OrderStatus.Delivered;
 		WaybillObject.DeliveryTime = DeliveryTime;
 		WaybillObject.Write(DocumentWriteMode.Posting);
 
-		// Leave the goods waiting at the first hub.
-		If Mode = "W" And SegmentIndex = 0 Then
+		If Mode = "Waiting" And SegmentIndex = TargetSegment Then
+			// The cascade dates new waybills at session time. Keep simulated arrivals on the trip timeline.
+			WaitingRef = DispatchRules.FindWaybill(OrderRef, Segments[SegmentIndex + 1].Ref);
+			WaitingObject = WaitingRef.GetObject();
+			WaitingObject.Date = DeliveryTime;
+			WaitingObject.Write(DocumentWriteMode.Posting);
 			Return;
 		EndIf;
 
 		CurrentTime = DeliveryTime + 600;
 	EndDo;
 
-	// Invoice for about 75% of completed orders; 60% of those are paid.
 	If Rng.RandomNumber(1, 100) > 75 Then
 		Return;
 	EndIf;
@@ -200,7 +208,6 @@ Procedure CreateOneOrder(Index, Mode, DayStart, Customers, StaffList, RouteList,
 
 EndProcedure
 
-// Returns the references from a query that selects a single column named Ref.
 Function GetRefs(QueryText)
 
 	Query = New Query;
@@ -214,7 +221,6 @@ Function GetRefs(QueryText)
 
 EndFunction
 
-// Segments of a route in travelling order.
 Function GetSegments(RouteRef)
 
 	Query = New Query;
@@ -234,8 +240,6 @@ Function GetSegments(RouteRef)
 
 EndFunction
 
-// Active vehicle with enough capacity and no assignment dated later than OnDate
-// (a back-dated assignment on a busier vehicle would be rejected by HasNewerAssignment).
 Function PickVehicle(Weight, OnDate, Offset)
 
 	Query = New Query;
@@ -244,10 +248,13 @@ Function PickVehicle(Weight, OnDate, Offset)
 	|	Vehicles.Ref AS Ref
 	|FROM
 	|	Catalog.Vehicle AS Vehicles
+	|		LEFT JOIN InformationRegister.VehicleOperationalStatus AS Operations
+	|		ON Operations.Vehicle = Vehicles.Ref
 	|WHERE
 	|	Vehicles.Status = VALUE(Enum.VehicleStatus.Active)
 	|	AND Vehicles.DeletionMark = FALSE
 	|	AND Vehicles.LoadCapacity >= &Weight
+	|	AND (Operations.Vehicle IS NULL OR Operations.State = VALUE(Enum.VehicleStatus.Active))
 	|	AND Vehicles.Ref NOT IN
 	|			(SELECT
 	|				Assignments.Vehicle

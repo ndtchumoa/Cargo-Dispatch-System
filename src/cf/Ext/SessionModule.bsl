@@ -1,13 +1,9 @@
-﻿// Resolves the delivery staff record of the current infobase user.
-// RequiredParameters is Undefined at startup or an array of parameter names.
-// Complexity: O(1) query.
-Procedure SessionParametersSetting(RequiredParameters)
+﻿Procedure SessionParametersSetting(RequiredParameters)
 
 	If RequiredParameters <> Undefined And RequiredParameters.Find("CurrentStaff") = Undefined Then
 		Return;
 	EndIf;
 
-	// The catalog may be unreadable for the user; resolve under privileged mode.
 	SetPrivilegedMode(True);
 
 	Query = New Query;

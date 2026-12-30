@@ -1,18 +1,16 @@
-﻿// Single entry point for drivers and dispatchers to move an order through a segment
-// (pickup = InTransit, handover = Delivered, incident = Returned).
-// Role and ownership are checked with the CALLER's identity BEFORE privileged mode is
-// enabled, because IsInRole returns True for every role in privileged mode.
-// All state rules stay enforced by WaybillDetail.BeforeWrite.
-// Returns "" on success, otherwise the reason. Complexity: O(1) queries.
+﻿// Posts a pickup, delivery or return. Returns an empty string on success or a refusal reason.
 Function ChangeWaybillStatus(AssignmentRef, OrderRef, NewStatus, Reason = "") Export
 
+	// Privileged mode makes every role check succeed. Capture the caller roles first.
 	IsManager = IsInRole(Metadata.Roles.Dispatcher) Or IsInRole(Metadata.Roles.Director);
-	ActorStaff = SessionParameters.CurrentStaff;
+	If Not IsManager And Not IsInRole(Metadata.Roles.Driver) Then
+		Return "Only drivers, dispatchers and directors can update waybills.";
+	EndIf;
 
 	SetPrivilegedMode(True);
 
-	// Ownership: a driver may handle only his own assignments.
 	If Not IsManager Then
+		ActorStaff = SessionParameters.CurrentStaff;
 		If Not ValueIsFilled(ActorStaff) Or AssignmentRef.DeliveryStaff <> ActorStaff Then
 			Return "You can only handle your own assignments.";
 		EndIf;
@@ -30,7 +28,6 @@ Function ChangeWaybillStatus(AssignmentRef, OrderRef, NewStatus, Reason = "") Ex
 
 	Try
 		If Waybill = Undefined Then
-			// First segment: the pickup itself creates the waybill.
 			If NewStatus <> Enums.OrderStatus.InTransit Then
 				Return "The goods have not been picked up yet.";
 			EndIf;
@@ -39,7 +36,6 @@ Function ChangeWaybillStatus(AssignmentRef, OrderRef, NewStatus, Reason = "") Ex
 			WaybillObject.Order = OrderRef;
 			WaybillObject.RouteSegment = Segment;
 		Else
-			// Edge case: a started waybill belongs to the assignment that picked it up.
 			If Waybill.Status <> Enums.OrderStatus.PendingProcessing
 				And Waybill.Assignment <> AssignmentRef Then
 				Return "The waybill belongs to a different assignment.";

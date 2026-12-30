@@ -1,6 +1,4 @@
-﻿// Returns valid shift keys; Assignment.Shift is validated against this list.
-// The working hours are presentation only (see the choice list on the form).
-// Complexity: O(1) time and space.
+﻿// Returns shift keys used for assignment validation, independent of display hours.
 Function GetAllowedShifts() Export
 
 	Shifts = New Array;
@@ -10,9 +8,7 @@ Function GetAllowedShifts() Export
 
 EndFunction
 
-// Returns the adjacent segment of the same route (Offset = -1 previous, +1 next),
-// or Undefined when there is none.
-// Complexity: O(log S) with an index on (Owner, SequenceNumber), O(S) otherwise.
+// Use -1 for the previous segment or 1 for the next. Returns Undefined at a route boundary.
 Function FindAdjacentSegment(Segment, Offset) Export
 
 	Query = New Query;
@@ -37,8 +33,7 @@ Function FindAdjacentSegment(Segment, Offset) Export
 
 EndFunction
 
-// Returns the live waybill of (Order, Segment), or Undefined.
-// Complexity: O(1) with an index on (Order, RouteSegment).
+// Returns the live waybill for the order and segment, or Undefined.
 Function FindWaybill(OrderRef, Segment) Export
 
 	Query = New Query;
@@ -63,7 +58,7 @@ Function FindWaybill(OrderRef, Segment) Export
 
 EndFunction
 
-// Returns the status of the live waybill of (Order, Segment), or Undefined.
+// Returns Undefined when the segment has no live waybill for this order.
 Function GetWaybillStatus(OrderRef, Segment) Export
 
 	Waybill = FindWaybill(OrderRef, Segment);
@@ -75,24 +70,19 @@ Function GetWaybillStatus(OrderRef, Segment) Export
 
 EndFunction
 
-// Checks whether the order may enter the given segment (route match and sequence).
-// Returns an empty string when valid, otherwise the reason.
-// Complexity: O(1) queries.
+// Returns the reason a segment cannot start, or an empty string if it can.
 Function GetSequenceIssue(OrderRef, Segment) Export
 
-	// Rule: the segment must belong to the order's route.
 	If OrderRef.Route <> Segment.Owner Then
 		Return "The segment does not belong to the route of the order.";
 	EndIf;
 
 	PreviousSegment = FindAdjacentSegment(Segment, -1);
 	If PreviousSegment = Undefined Then
-		// First segment: the order must not have started yet.
 		If OrderRef.Status <> Enums.OrderStatus.PendingProcessing Then
 			Return "The first segment can only start for an order in status PendingProcessing.";
 		EndIf;
 	ElsIf GetWaybillStatus(OrderRef, PreviousSegment) <> Enums.OrderStatus.Delivered Then
-		// Later segments: the previous segment must be delivered first.
 		Return "The previous segment has not been delivered yet.";
 	EndIf;
 
@@ -100,7 +90,7 @@ Function GetSequenceIssue(OrderRef, Segment) Export
 
 EndFunction
 
-// Full check of one Assignment line. Returns "" when valid, otherwise the reason.
+// Returns a blocking reason or an empty string, excluding the assignment being edited.
 Function GetAssignmentLineIssue(OrderRef, Segment, ExcludeAssignment) Export
 
 	If OrderRef.DeletionMark Then
@@ -112,7 +102,6 @@ Function GetAssignmentLineIssue(OrderRef, Segment, ExcludeAssignment) Export
 		Return Issue;
 	EndIf;
 
-	// A waiting waybill is allowed; any other state means the segment was already handled.
 	CurrentStatus = GetWaybillStatus(OrderRef, Segment);
 	If CurrentStatus <> Undefined And CurrentStatus <> Enums.OrderStatus.PendingProcessing Then
 		Return "The order has already been handled on this segment.";
@@ -126,8 +115,7 @@ Function GetAssignmentLineIssue(OrderRef, Segment, ExcludeAssignment) Export
 
 EndFunction
 
-// Returns True if the staff member already has a posted assignment on the same day and shift.
-// Complexity: O(1) with an index on (DeliveryStaff, Date).
+// Checks posted assignments on the same calendar day and shift, except the current assignment.
 Function IsStaffBusy(Staff, WorkDate, Shift, ExcludeAssignment) Export
 
 	Query = New Query;
@@ -152,10 +140,7 @@ Function IsStaffBusy(Staff, WorkDate, Shift, ExcludeAssignment) Export
 
 EndFunction
 
-// An assignment is open while it holds its vehicle: posted, the vehicle is InTransit,
-// and no newer posted assignment exists for that vehicle. Closed assignments (completed
-// or released manually) no longer block the orders they never picked up.
-// Complexity: O(1) queries.
+// Checks whether a posted assignment still holds its vehicle.
 Function IsAssignmentOpen(AssignmentRef) Export
 
 	If Not AssignmentRef.Posted Then
@@ -167,7 +152,7 @@ Function IsAssignmentOpen(AssignmentRef) Export
 
 EndFunction
 
-// Returns True if the order is listed in the assignment.
+// Checks order membership without validating posting status.
 Function IsOrderInAssignment(AssignmentRef, OrderRef) Export
 
 	Query = New Query;
@@ -186,8 +171,7 @@ Function IsOrderInAssignment(AssignmentRef, OrderRef) Export
 
 EndFunction
 
-// Returns True if the order belongs to another OPEN assignment for the segment.
-// Complexity: O(K) queries for K posted assignments listing the order (normally <= 2).
+// Checks for another open assignment on this segment.
 Function IsOrderAssigned(OrderRef, Segment, ExcludeAssignment) Export
 
 	Query = New Query;
@@ -215,11 +199,9 @@ Function IsOrderAssigned(OrderRef, Segment, ExcludeAssignment) Export
 
 EndFunction
 
-// True if the order is listed in any OPEN assignment (used to block deletion).
-// Complexity: O(K) queries.
+// Checks whether an open assignment still prevents order deletion.
 Function IsOrderInPostedAssignment(OrderRef) Export
 
-	// System consistency check/update: must not depend on the caller's object rights.
 	SetPrivilegedMode(True);
 
 	Query = New Query;
@@ -243,9 +225,7 @@ Function IsOrderInPostedAssignment(OrderRef) Export
 
 EndFunction
 
-// Returns the OPEN posted assignments for the segment that list the order.
-// Used to pre-fill the pickup confirmation.
-// Complexity: O(K) queries.
+// Returns open assignments that can be selected for pickup on this segment.
 Function FindCandidateAssignments(OrderRef, Segment) Export
 
 	Query = New Query;
@@ -272,7 +252,7 @@ Function FindCandidateAssignments(OrderRef, Segment) Export
 
 EndFunction
 
-// Reads the current operational state of the vehicle (empty ref if never written).
+// Returns an empty reference if no operational state has been recorded.
 Function GetVehicleOperationalState(Vehicle) Export
 
 	Record = InformationRegisters.VehicleOperationalStatus.Get(New Structure("Vehicle", Vehicle));
@@ -280,10 +260,7 @@ Function GetVehicleOperationalState(Vehicle) Export
 
 EndFunction
 
-// True if another posted assignment of the same vehicle is later in the document sequence.
-// Ties on Date are resolved by PointInTime (date, then reference), so two assignments
-// with the same Date are never both treated as "newer" than each other.
-// Complexity: O(1) query.
+// Compares posted assignments for the same vehicle by point in time to break date ties.
 Function HasNewerAssignment(AssignmentRef) Export
 
 	Query = New Query;
@@ -305,10 +282,7 @@ Function HasNewerAssignment(AssignmentRef) Export
 
 EndFunction
 
-// Manual release for an assignment whose remaining orders will never be picked up.
-// Allowed only when a waybill exists, none is InTransit, and no newer assignment
-// holds the vehicle. Returns "" on success, otherwise the reason.
-// Complexity: O(1) queries.
+// Releases a vehicle after the last active waybill closes. Returns an empty string or a refusal reason.
 Function ReleaseVehicleManually(AssignmentRef) Export
 
 	If Not AssignmentRef.Posted Then
@@ -335,7 +309,6 @@ Function ReleaseVehicleManually(AssignmentRef) Export
 	Selection = Query.Execute().Select();
 	Selection.Next();
 
-	// Edge case: without any waybill the correct action is to undo the posting.
 	If Selection.WaybillCount = 0 Then
 		Return "No waybill exists: undo the posting of the assignment instead.";
 	EndIf;
@@ -348,10 +321,9 @@ Function ReleaseVehicleManually(AssignmentRef) Export
 
 EndFunction
 
-// Writes the current operational state of the vehicle (replaces the previous record).
+// Writes the operational register without changing the vehicle catalog.
 Procedure SetVehicleOperationalState(Vehicle, State) Export
 
-	// System consistency check/update: must not depend on the caller's object rights.
 	SetPrivilegedMode(True);
 
 	RecordSet = InformationRegisters.VehicleOperationalStatus.CreateRecordSet();
@@ -365,15 +337,13 @@ Procedure SetVehicleOperationalState(Vehicle, State) Export
 
 EndProcedure
 
-// Releases the vehicle when every order listed in the assignment has a terminal waybill.
-// Complexity: O(1) queries (two aggregates).
+// Releases the vehicle only when this assignment has finished and no newer one holds it.
 Procedure ReleaseVehicleIfAssignmentComplete(AssignmentRef) Export
 
 	If Not ValueIsFilled(AssignmentRef) Then
 		Return;
 	EndIf;       
 	
-	// The vehicle may already belong to a newer assignment; never free it from here.
 	If HasNewerAssignment(AssignmentRef) Then
 		Return;
 	EndIf;
@@ -382,7 +352,6 @@ Procedure ReleaseVehicleIfAssignmentComplete(AssignmentRef) Export
 	TerminalStatuses.Add(Enums.OrderStatus.Delivered);
 	TerminalStatuses.Add(Enums.OrderStatus.Returned);
 
-	// Two statements in one batch: planned orders, then orders with a terminal waybill
 	Query = New Query;
 	Query.Text =
 	"SELECT
@@ -407,15 +376,13 @@ Procedure ReleaseVehicleIfAssignmentComplete(AssignmentRef) Export
 	Total = Results[0].Unload()[0].Total;
 	Completed = Results[1].Unload()[0].Completed;
 
-	// Edge case: an assignment without lines never releases automatically.
 	If Total > 0 And Total = Completed Then
 		SetVehicleOperationalState(AssignmentRef.Vehicle, Enums.VehicleStatus.Active);
 	EndIf;
 
 EndProcedure
 
-// Returns the working-hours text of a shift key for printing; the key itself if unknown.
-// Complexity: O(1).
+// Returns display hours for a shift key, falling back to the key itself.
 Function GetShiftPresentation(Shift) Export
 
 	If Shift = "MorningShift" Then

@@ -54,7 +54,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Waybill flag</v8:content>
+					<v8:content>Closed waybills</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -90,7 +90,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Delivered flag</v8:content>
+					<v8:content>Deliveries</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -124,17 +124,17 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Returned flag</v8:content>
+					<v8:content>Returns</v8:content>
 				</v8:item>
 			</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>KmDelivered</dataPath>
-			<field>KmDelivered</field>
+			<dataPath>PlannedKm</dataPath>
+			<field>PlannedKm</field>
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Km delivered</v8:content>
+					<v8:content>Planned distance (km)</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -168,6 +168,16 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>AssignmentsCount</dataPath>
+			<field>AssignmentsCount</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Posted trips</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>DataSource1</dataSource>
 		<query>SELECT
 	Events.Vehicle AS Vehicle,
@@ -181,7 +191,8 @@
 	Events.WaybillFlag AS WaybillFlag,
 	Events.DeliveredFlag AS DeliveredFlag,
 	Events.ReturnedFlag AS ReturnedFlag,
-	Events.KmDelivered AS KmDelivered,
+	Events.PlannedKm AS PlannedKm,
+	Events.AssignmentsCount AS AssignmentsCount,
 	Events.WeightDelivered AS WeightDelivered,
 	Events.WeightReturned AS WeightReturned,
 	Events.TransitMinutes AS TransitMinutes
@@ -193,11 +204,10 @@ FROM
 		WaybillDoc.Ref AS WaybillRef,
 		WaybillDoc.Status AS WaybillStatus,
 		WaybillDoc.RouteSegment AS RouteSegment,
-		// A delivered segment is dated by its delivery time, a returned one by its document date.
 		CASE
 			WHEN WaybillDoc.Status = VALUE(Enum.OrderStatus.Delivered)
 				THEN WaybillDoc.DeliveryTime
-			ELSE WaybillDoc.Date
+			ELSE WaybillDoc.ReturnTime
 		END AS EventTime,
 		1 AS WaybillFlag,
 		CASE
@@ -210,11 +220,8 @@ FROM
 				THEN 1
 			ELSE 0
 		END AS ReturnedFlag,
-		CASE
-			WHEN WaybillDoc.Status = VALUE(Enum.OrderStatus.Delivered)
-				THEN WaybillDoc.RouteSegment.Length
-			ELSE 0
-		END AS KmDelivered,
+		0 AS PlannedKm,
+		0 AS AssignmentsCount,
 		CASE
 			WHEN WaybillDoc.Status = VALUE(Enum.OrderStatus.Delivered)
 				THEN WaybillDoc.Order.Weight
@@ -237,23 +244,37 @@ FROM
 	WHERE
 		WaybillDoc.Posted = TRUE
 		AND WaybillDoc.DeletionMark = FALSE
-		AND WaybillDoc.Status IN (VALUE(Enum.OrderStatus.Delivered), VALUE(Enum.OrderStatus.Returned))) AS Events
+		AND WaybillDoc.Status IN (VALUE(Enum.OrderStatus.Delivered), VALUE(Enum.OrderStatus.Returned))
+
+	UNION ALL
+
+	SELECT
+		Trips.Vehicle,
+		Trips.DeliveryStaff,
+		Trips.Ref,
+		VALUE(Document.WaybillDetail.EmptyRef),
+		VALUE(Enum.OrderStatus.EmptyRef),
+		Trips.RouteSegment,
+		Trips.Date,
+		0,
+		0,
+		0,
+		Trips.RouteSegment.Length,
+		1,
+		0,
+		0,
+		0
+	FROM
+		Document.Assignment AS Trips
+	WHERE
+		Trips.Posted = TRUE
+		AND Trips.DeletionMark = FALSE) AS Events
 WHERE
 	Events.EventTime BETWEEN &amp;StartDate AND &amp;EndDate</query>
 	</dataSet>
 	<calculatedField>
-		<dataPath>AssignmentsCount</dataPath>
-		<expression>AssignmentRef</expression>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>en</v8:lang>
-				<v8:content>Assignments count</v8:content>
-			</v8:item>
-		</title>
-	</calculatedField>
-	<calculatedField>
 		<dataPath>ReturnRate</dataPath>
-		<expression>CASE WHEN WaybillFlag = 0 THEN 0 ELSE ReturnedFlag * 100 / WaybillFlag END</expression>
+		<expression>CASE WHEN WaybillFlag = 0 THEN 0 ELSE Round(ReturnedFlag * 100 / WaybillFlag, 2) END</expression>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>en</v8:lang>
@@ -262,8 +283,18 @@ WHERE
 		</title>
 	</calculatedField>
 	<calculatedField>
+		<dataPath>SuccessRate</dataPath>
+		<expression>CASE WHEN WaybillFlag = 0 THEN 0 ELSE Round(DeliveredFlag * 100 / WaybillFlag, 2) END</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Successful deliveries (%)</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<calculatedField>
 		<dataPath>AvgTransitMinutes</dataPath>
-		<expression>CASE WHEN DeliveredFlag = 0 THEN 0 ELSE TransitMinutes / DeliveredFlag END</expression>
+		<expression>CASE WHEN DeliveredFlag = 0 THEN 0 ELSE Round(TransitMinutes / DeliveredFlag, 2) END</expression>
 		<title xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>en</v8:lang>
@@ -284,8 +315,8 @@ WHERE
 		<expression>Sum(ReturnedFlag)</expression>
 	</totalField>
 	<totalField>
-		<dataPath>KmDelivered</dataPath>
-		<expression>Sum(KmDelivered)</expression>
+		<dataPath>PlannedKm</dataPath>
+		<expression>Sum(PlannedKm)</expression>
 	</totalField>
 	<totalField>
 		<dataPath>WeightDelivered</dataPath>
@@ -301,15 +332,19 @@ WHERE
 	</totalField>
 	<totalField>
 		<dataPath>ReturnRate</dataPath>
-		<expression>CASE WHEN Sum(WaybillFlag) = 0 THEN 0 ELSE Sum(ReturnedFlag) * 100 / Sum(WaybillFlag) END</expression>
+		<expression>CASE WHEN Sum(WaybillFlag) = 0 THEN 0 ELSE Round(Sum(ReturnedFlag) * 100 / Sum(WaybillFlag), 2) END</expression>
+	</totalField>
+	<totalField>
+		<dataPath>SuccessRate</dataPath>
+		<expression>CASE WHEN Sum(WaybillFlag) = 0 THEN 0 ELSE Round(Sum(DeliveredFlag) * 100 / Sum(WaybillFlag), 2) END</expression>
 	</totalField>
 	<totalField>
 		<dataPath>AvgTransitMinutes</dataPath>
-		<expression>CASE WHEN Sum(DeliveredFlag) = 0 THEN 0 ELSE Sum(TransitMinutes) / Sum(DeliveredFlag) END</expression>
+		<expression>CASE WHEN Sum(DeliveredFlag) = 0 THEN 0 ELSE Round(Sum(TransitMinutes) / Sum(DeliveredFlag), 2) END</expression>
 	</totalField>
 	<totalField>
-		<dataPath>AssignmentRef</dataPath>
-		<expression>Count(AssignmentRef)</expression>
+		<dataPath>AssignmentsCount</dataPath>
+		<expression>Sum(AssignmentsCount)</expression>
 	</totalField>
 	<parameter>
 		<name>EndDate</name>
@@ -326,7 +361,7 @@ WHERE
 			</v8:DateQualifiers>
 		</valueType>
 		<value xsi:type="xs:dateTime">2099-12-31T00:00:00</value>
-		<useRestriction>true</useRestriction>
+		<useRestriction>false</useRestriction>
 		<use>Always</use>
 	</parameter>
 	<parameter>
@@ -344,12 +379,12 @@ WHERE
 			</v8:DateQualifiers>
 		</valueType>
 		<value xsi:type="xs:dateTime">2026-01-01T00:00:00</value>
-		<useRestriction>true</useRestriction>
+		<useRestriction>false</useRestriction>
 		<use>Always</use>
 	</parameter>
 	<settingsVariant>
-		<dcsset:name>Default</dcsset:name>
-		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
+		<dcsset:name>ByVehicle</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">By vehicle</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -368,7 +403,10 @@ WHERE
 					<dcsset:field>ReturnRate</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>KmDelivered</dcsset:field>
+					<dcsset:field>SuccessRate</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>PlannedKm</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>WeightDelivered</dcsset:field>
@@ -442,6 +480,9 @@ WHERE
 							<dcsset:field>Vehicle</dcsset:field>
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>AssignmentsCount</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
 							<dcsset:field>WaybillFlag</dcsset:field>
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
@@ -454,7 +495,10 @@ WHERE
 							<dcsset:field>ReturnRate</dcsset:field>
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
-							<dcsset:field>KmDelivered</dcsset:field>
+							<dcsset:field>SuccessRate</dcsset:field>
+						</dcsset:item>
+						<dcsset:item xsi:type="dcsset:SelectedItemField">
+							<dcsset:field>PlannedKm</dcsset:field>
 						</dcsset:item>
 						<dcsset:item xsi:type="dcsset:SelectedItemField">
 							<dcsset:field>WeightDelivered</dcsset:field>
@@ -485,7 +529,7 @@ WHERE
 				</dcsset:point>
 				<dcsset:selection>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>KmDelivered</dcsset:field>
+						<dcsset:field>PlannedKm</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
 			</dcsset:item>
@@ -523,7 +567,7 @@ WHERE
 		<dcsset:presentation xsi:type="v8:LocalStringType">
 			<v8:item>
 				<v8:lang>en</v8:lang>
-				<v8:content>ByStaff</v8:content>
+				<v8:content>By staff</v8:content>
 			</v8:item>
 		</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
@@ -533,6 +577,21 @@ WHERE
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
 					<dcsset:field>ReturnRate</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>WaybillFlag</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>DeliveredFlag</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>ReturnedFlag</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>SuccessRate</dcsset:field>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:SelectedItemField">
+					<dcsset:field>AssignmentsCount</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
 			<dcsset:dataParameters>
@@ -591,10 +650,28 @@ WHERE
 				</dcsset:point>
 				<dcsset:selection>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
-						<dcsset:field>KmDelivered</dcsset:field>
+						<dcsset:field>PlannedKm</dcsset:field>
 					</dcsset:item>
 					<dcsset:item xsi:type="dcsset:SelectedItemField">
 						<dcsset:field>WeightDelivered</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>WaybillFlag</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>DeliveredFlag</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ReturnedFlag</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>SuccessRate</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ReturnRate</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>AssignmentsCount</dcsset:field>
 					</dcsset:item>
 				</dcsset:selection>
 			</dcsset:item>

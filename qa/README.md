@@ -1,5 +1,7 @@
 # Kiểm thử Cargo Dispatch System
 
+[Bảng kiểm thử theo tình huống](test_cases.md) gồm ca hợp lệ, không hợp lệ, giá trị biên và ngoại lệ của 15 nhóm kiểm thử.
+
 [Thiết lập dữ liệu](../docs/guides/setup.md) · [Kịch bản](test_plan.md) · [Kết quả](test_results.md) · [Tiêu chí chất lượng](../rules.md#qa)
 
 ## Ghi nhận một ca

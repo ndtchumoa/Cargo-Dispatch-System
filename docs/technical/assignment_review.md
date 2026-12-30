@@ -1,0 +1,32 @@
+# Rà soát ghi sổ phân công
+
+Đối chiếu mã tại `b16869d` với [kết quả kiểm thử](../../qa/test_results.md). Đây là đề xuất, chưa sửa Assignment, DispatchRules, Order, vai trò hay metadata.
+
+## Điều kiện đã có
+
+[ValidateAssignment](../../src/cf/Documents/Assignment/Ext/ObjectModule.bsl) kiểm tra chặng, ca, dòng trống và đơn trùng ngay khi ghi. Bản nháp được phép thiếu tài nguyên. Khi ghi sổ, hàm kiểm tra tính sẵn sàng của từng đơn và cộng khối lượng dòng hợp lệ. Dòng lỗi đã đặt `Cancel = True` nên tổng tạm không được dùng để cho phép ghi sổ.
+
+[IsStaffBusy](../../src/cf/CommonModules/DispatchRules/Ext/Module.bsl) lọc phân công đã ghi sổ theo nhân viên, cùng ngày từ đầu đến cuối ngày và cùng ca, loại trừ tham chiếu hiện tại. TC-04 chứng minh hai tình huống tuần tự. Chưa có kết luận cho hai phiên ghi cùng lúc.
+
+## Ưu tiên theo rủi ro
+
+| Ưu tiên | Quan sát | Đề xuất và điều kiện thử lại |
+| --- | --- | --- |
+| P0 | Xe tải 1.000 kg nhận đúng tải. Đơn đang chờ vẫn sửa được khối lượng sau khi ghi sổ. | Khi đơn nằm trong phân công đã ghi sổ còn hiệu lực, khóa các trường ảnh hưởng tải và tuyến hoặc bắt buộc hủy phân công hợp lệ trước khi sửa. TC-03.F đã sửa 350 thành 450 kg trong lô 600 + 350, tổng thành 1.050 kg. Khi thử lại, yêu cầu giữ nguyên 950 kg. |
+| P0 | Kiểm tra ở BeforeWrite và cập nhật trạng thái xe ở Posting là hai bước. TC-11 bị chặn. | Trong giao dịch ghi sổ, khóa theo xe, nhân viên và các đơn theo thứ tự cố định. Đọc lại và kiểm tra sau khi lấy khóa. Dùng cùng thứ tự ở đường sửa đơn, hủy ghi sổ và giải phóng xe. Kiểm thử trên môi trường cho phép hai phiên. |
+| P1 | Xe hoặc nhân viên đánh dấu xóa vẫn được nhận qua API. Danh mục xe Maintenance bị chặn nhưng sổ Inactive hoặc Maintenance với danh mục Active được chấp nhận. | Kiểm tra DeletionMark của cả hai. Yêu cầu danh mục Active và sổ Active. Phân biệt xe chưa từng có bản ghi với bản ghi lỗi. Chốt chính sách cho xe mới trước khi áp dụng. |
+| P1 | So sánh tổng tải hiện đúng tại thời điểm ghi sổ. | Yêu cầu từng khối lượng và tải trọng dương, cộng đúng một lần mỗi đơn, không làm tròn kg trước so sánh. Khi quá tải, thông báo tổng, tải trọng và phần vượt. |
+| P2 | TC-12 ghi nhận 3N + 1 lần gọi Query.Execute trong DispatchRules với lô N đơn chặng đầu. | Truy vấn theo tập tham chiếu, đối chiếu đủ số dòng và trạng thái từng đơn, giữ thông báo theo số dòng. Đo lại cùng cỡ lô trước khi kết luận cải thiện. |
+
+## Trình tự đề xuất
+
+1. Kiểm tra dữ liệu bắt buộc và trùng trong bảng đơn. Nếu thiếu dữ liệu thì không đọc thuộc tính của tham chiếu rỗng.
+2. Ở thời điểm ghi sổ, lấy khóa theo tài nguyên chung. Khóa theo nhân viên có thể rộng hơn một ca. Nếu cần khóa theo ngày và ca, phải xác minh trường khóa được hỗ trợ trước khi thiết kế. Không chỉ khóa Ref của chứng từ mới.
+3. Đọc lại trạng thái, tổng tải và ca đang dùng. Kiểm tra `TotalWeight > Vehicle.LoadCapacity`, giữ trường hợp bằng tải. Chỉ ghi trạng thái InTransit khi toàn bộ điều kiện đạt.
+4. Khi hủy, kiểm tra vận đơn và phân công mới hơn trước khi chuyển xe về Active. Với lỗi, đối chiếu không có bản ghi dở dang.
+
+## Phạm vi bằng chứng
+
+[Kiểm tra tải trọng](../../qa/evidence/v0_9_0/tc_03/tc_03_assignment.txt) · [Xung đột ca](../../qa/evidence/v0_9_0/tc_04/tc_04_conflicts.txt) · [Hai phiên](../../qa/evidence/v0_9_0/tc_11/tc_11_sessions.txt) · [Hiệu năng](../../qa/evidence/v0_9_0/tc_12/tc_12_timings.txt)
+
+Các ca bổ sung dùng dữ liệu giả qua BSL. Khi đo số truy vấn, bản thử riêng đếm lời gọi tường minh trong DispatchRules. Con số này không bao gồm lượt đọc ngầm của nền tảng hoặc số câu SQL thực thi trong cơ sở dữ liệu.

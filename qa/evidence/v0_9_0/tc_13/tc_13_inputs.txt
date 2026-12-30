@@ -1,0 +1,36 @@
+extra weight 0 Enter a positive shipment weight in kilograms.
+extra weight -1 Enter a positive shipment weight in kilograms.
+extra weight ABC Enter a positive shipment weight in kilograms.
+extra no date Enter a valid freight rate date.
+extra bad route Select a route to calculate the shipping fee.
+TC-13 DeclaredValue=0 OK new=No Pending processing fee=25,000
+TC-13 Recipient=Q.S Sender and Recipient must be different customers.  new=Yes Pending processing fee=0
+TC-13 Sender=Catalogs.Customer.EmptyRef() Sender is required.  new=Yes Pending processing fee=0
+TC-13 Recipient=Catalogs.Customer.EmptyRef() Recipient is required.  new=Yes Pending processing fee=0
+TC-13 Weight=0 Weight must be greater than 0.  new=Yes Pending processing fee=0
+TC-13 Weight=-0.01 Weight must be greater than 0.  new=Yes Pending processing fee=0
+TC-13 DeclaredValue=-1 OK new=No Pending processing fee=25,000
+TC-13 Sender=Q.Z Sender is marked for deletion.  new=Yes Pending processing fee=0
+TC-13 Recipient=Q.Z Recipient is marked for deletion.  new=Yes Pending processing fee=0
+TC-13 F raw=-1 prewrite=0 stop before write
+extra normalization persisted=0
+extra empty route=Select a route to calculate the shipping fee.
+extra zero date=Enter a valid freight rate date.
+extra bad date=Enter a valid freight rate date.
+extra before first tier=No freight rate is defined for weight 100 kg and distance 50 km on 2026-10-10.
+extra invalid distance=Enter a positive route distance in kilometres.
+extra zero distance=Enter a positive route distance in kilometres.
+extra no segments=The route has zero total length.
+extra undefined weight=Enter a positive shipment weight in kilograms.
+--- variants ---
+clerk=Yes
+TC-13.A OK weight=100 declared=0 new=No count=1
+reload Pending processing fee=25,000 noInvoice=Yes
+TC-13.B Sender and Recipient must be different customers.  weight=100 declared=0 new=Yes count=1
+TC-13.C1 Sender is required.  weight=100 declared=0 new=Yes count=1
+TC-13.C2 Recipient is required.  weight=100 declared=0 new=Yes count=1
+TC-13.D Weight must be greater than 0.  weight=0 declared=0 new=Yes count=1
+TC-13.E stop weight=0 declared=0 new=Yes count=1
+TC-13.F stop weight=100 declared=0 new=Yes count=1
+TC-13.G1 Sender is marked for deletion.  weight=100 declared=0 new=Yes count=1
+TC-13.G2 Recipient is marked for deletion.  weight=100 declared=0 new=Yes count=1

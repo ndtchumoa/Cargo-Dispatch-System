@@ -6,6 +6,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Added
 
+- [Assignment review](docs/technical/assignment_review.md) and [test evidence](qa/test_results.md) for 15 scenario groups.
+
 - [TC-13 through TC-15](qa/test_plan.md#tc-13) for order inputs, route integrity and clean-clone reproducibility. All 16 proposed requirements now have a test mapping.
 - [Requirements](docs/project/requirements.md), [traceability](qa/traceability_matrix.md), [acceptance review](qa/acceptance_report.md), role-based guides and [decision records](docs/README.md).
 
@@ -15,6 +17,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 - Navigation for [project documentation](docs/README.md) and [quality assurance](qa/README.md).
 
 ### Changed
+
+- Validate freight inputs and reject missing, ambiguous or non-positive rates before saving an order.
 
 - Focus the Vietnamese project subtitle on freight dispatch and update the documentation indexes.
 

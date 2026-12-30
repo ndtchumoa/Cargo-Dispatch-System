@@ -8,12 +8,12 @@
 | --- | --- | --- |
 | Xuất và dựng cấu hình | Đã kiểm tra trong lần xuất đầu | [Biên bản kỹ thuật](test_results.md) ghi nhận nạp và cập nhật vào infobase trống |
 | Kiểm tra cấu hình | Không báo lỗi trong ba ngữ cảnh đã chọn ở lần kiểm tra trước | Server, ThinClient, ExternalConnection |
-| Nghiệp vụ và tái lập | 0/15 ca đã chạy, 15 ca Not Run | [Kế hoạch](test_plan.md) và [kết quả](test_results.md) |
+| Nghiệp vụ và tái lập | 11 Passed, 3 Failed, 1 Blocked | [Kế hoạch](test_plan.md) và [kết quả](test_results.md) |
 | Bao phủ yêu cầu | Chưa chốt phạm vi phát hành, chưa có tỷ lệ thực thi được nghiệm thu | [Ma trận truy vết](traceability_matrix.md) |
 | Tài chính | Chờ chủ nghiệp vụ xác nhận | [ADR-002](../docs/decisions/adr_002_invoice_amount_policy.md) |
 | Phục hồi dữ liệu và thử nhanh | Chưa có bằng chứng hoàn thành | [Phục hồi](../docs/guides/backup_recovery.md) và [thử nhanh](README.md) |
 
-Tỷ lệ đạt chưa xác định vì chưa có ca Passed hoặc Failed. Không dùng dữ liệu mẫu dự kiến hoặc số sự kiện lịch sử để thay kết quả thực hiện.
+Lượt 31/12/2026 trên nền `b16869d` đạt 11/14 nhóm có kết luận (78,57%). Cần xử lý hoàn trả, quyền tài xế và kiểm tra đồng thời trước khi đánh giá lại. Không dùng dữ liệu mẫu dự kiến hoặc số sự kiện lịch sử để thay kết quả thực hiện.
 
 ## Trình tự xét lại
 

@@ -8,7 +8,7 @@ Bắt đầu với [đề cương](project/proposal.md) để hiểu bài toán 
 | --- | --- |
 | Dự án giải quyết vấn đề gì, đã đến giai đoạn nào? | [Đề cương](project/proposal.md) · [Lộ trình](project/roadmap.md) |
 | Ai làm gì khi đơn đi qua nhiều chặng? | [Ca sử dụng](business/use_cases.md) · [Quy tắc nghiệp vụ](business/business_rules.md) |
-| Đơn được ghi vào đâu, ai được sửa? | [Kiến trúc](technical/architecture.md) · [Từ điển dữ liệu](technical/data_dictionary.md) · [Phân quyền](technical/permissions.md) |
+| Đơn được ghi vào đâu, ai được sửa? | [Kiến trúc](technical/architecture.md) · [Từ điển dữ liệu](technical/data_dictionary.md) · [Phân quyền](technical/permissions.md) · [Rà soát phân công](technical/assignment_review.md) |
 | Làm sao kiểm tra lại? | [Dựng môi trường](guides/setup.md) · [Kiểm thử](../qa/README.md) · [Lịch sử thay đổi](../changelog.md) |
 
 ## Từ đặc tả đến bàn giao

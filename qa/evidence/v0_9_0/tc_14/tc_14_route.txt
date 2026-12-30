@@ -1,0 +1,10 @@
+TC-14 valid 25,000
+TC-14 suspended order Only routes with status Active can be used.  new=Yes
+TC-14 empty order Route: The route has no segments.  new=Yes
+TC-14 broken segment Điểm bắt đầu phải trùng điểm kết thúc của chặng trước.
+TC-14 duplicate segment Số thứ tự chặng đã tồn tại trong tuyến này.
+TC-14 first2 order Route: SequenceNumber values must be consecutive, starting from 1.  new=Yes
+TC-14 gap order Route: SequenceNumber values must be consecutive, starting from 1.  new=Yes
+TC-14 zero segment Chiều dài chặng phải lớn hơn 0.
+TC-14 negative segment Chiều dài chặng phải lớn hơn 0.
+TC-14 loop segment Điểm bắt đầu và điểm kết thúc của chặng phải khác nhau.

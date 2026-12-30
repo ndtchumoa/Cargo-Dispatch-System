@@ -1,0 +1,6 @@
+TC-01/02 100 D-1 fee=15,000
+TC-02 D fee=25,000
+extra before first tier=No freight rate is defined for weight 100 kg and distance 50 km on 2026-10-10.
+--- variants ---
+TC-02.A 23:59:59=15,000 00:00:00=25,000
+TC-02.B No freight rate is defined for weight 100 kg and distance 50 km on 2026-10-10.  new=Yes

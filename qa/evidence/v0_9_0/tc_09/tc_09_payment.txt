@@ -1,0 +1,11 @@
+TC-09 edit A paid invoice cannot be changed or deleted.
+TC-09 Paid rows=1 fee=25,000 total=2,025,000
+TC-09 print rows=25
+cell Paid
+cell 25,000
+cell 2,000,000
+cell 2,025,000
+cell Total amount:
+Route=AC InvoiceRef=Invoice 000000001 dated 10/12/2026 9:00:00 AM InvoiceStatus=Paid InvoiceTime=12/31/2026 12:57:26 AM InvoiceMonth=12/1/2026 12:00:00 AM OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM OrderFlag=1 PaidFlag=1 ShippingRevenue=25,000 DeclaredValue=2,000,000 InvoicedAmount=2,025,000 PaidAmount=2,025,000 UnpaidAmount=0
+--- variants ---
+TC-09.C delete A paid invoice cannot be changed or deleted.  paid=Paid preserved=Yes

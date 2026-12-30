@@ -1,0 +1,17 @@
+TC-07 pickup
+TC-07 disabled Failed to post "Waybill detail 000000003 dated 12/31/2026 12:57:28 AM"! In transit
+The return flow is disabled (Constant AllowReturns).
+ReturnTime must not be earlier than PickupTime.
+TC-07 empty Failed to post "Waybill detail 000000003 dated 12/31/2026 12:57:28 AM"! In transit
+Comment (reason of return) is required.
+ReturnTime must not be earlier than PickupTime.
+TC-07 return Failed to post "Waybill detail 000000003 dated 12/31/2026 12:57:28 AM"!
+ReturnTime must not be earlier than PickupTime.
+TC-07 In transit  stamped=No balance=1 billing Row 1: the order is not fully delivered.
+TC-07 retry Failed to post "Waybill detail 000000003 dated 12/31/2026 12:57:28 AM"!
+ReturnTime must not be earlier than PickupTime.
+TC-07 In transit  stamped=No balance=1
+--- variants ---
+TC-07.A earlier pickup result= status=Returned time=12/31/2026 12:00:00 AM balance=0 next=Yes
+{4,"Shipment.OrderReturned",14},
+{0,0},2,1,2,1,14,W,"Order returned: Người nhận từ chối",8,

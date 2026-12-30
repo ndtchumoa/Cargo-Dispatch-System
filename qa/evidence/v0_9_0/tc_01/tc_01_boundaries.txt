@@ -1,0 +1,19 @@
+TC-01/02 99 D-1 fee=9,900
+TC-01/02 100 D-1 fee=15,000
+TC-01/02 200 D-1 fee=40,000
+extra weight 2,000 No freight rate is defined for weight 2,000 kg and distance 50 km on 2026-10-12.
+extra no tier No freight rate is defined for weight 2,000 kg and distance 50 km on 2026-10-12.
+price fixture tier 2 The matching freight rate must be positive. Check the rate table.
+price fixture tier 4 The freight rate table is ambiguous: several tiers match this order.
+--- variants ---
+TC-01.A 99 fee=9,900
+TC-01.A 99.99 fee=9,999
+TC-01.A 100 fee=15,000
+TC-01.A 199.99 fee=29,999
+TC-01.A 200 fee=40,000
+TC-01.B 99.99 OK fee=49,995
+TC-01.B 100 No freight rate is defined for weight 100 kg and distance 100 km on 2026-10-12.  fee=0
+TC-01.C 1999.99=399,998
+TC-01.D Tier 4 overlaps 2 other tier(s) in the same effective period.
+TC-01.D after=25,000
+TC-01.C No freight rate is defined for weight 2,000 kg and distance 50 km on 2026-10-12.  weight=2,000 declared=0 new=Yes count=1

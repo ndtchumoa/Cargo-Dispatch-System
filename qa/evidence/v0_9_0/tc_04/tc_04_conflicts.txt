@@ -1,0 +1,10 @@
+TC-04 same driver The staff member already has an assignment in this shift.
+TC-04 same truck The vehicle is already in transit on another assignment.
+TC-04 posted=1 V1=In transit V2=
+--- variants ---
+TC-04.A afternoon OK
+TC-04.A next day OK
+TC-04.D Maintenance The vehicle is not in status Active.
+TC-04.D Inactive The vehicle is not in status Active.
+TC-04.E before=Inactive OK
+TC-04.E after=In transit

@@ -1,0 +1,15 @@
+TC-05 pickup
+TC-05 delivered
+TC-05 repeat OK
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM AssignmentRef= Quantity=1 WeightKg=100 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=23 BacklogFlag=1
+GoodsAtTransshipmentPoints report rows=69
+TC-05 In transit next=Pending processing pending=Yes balance=1 count=1
+GoodsAtTransshipmentPoints report rows=69
+--- variants ---
+TC-05.C draft The assignment is not posted.
+TC-05.C outside The order is not listed in this assignment. balance=0
+TC-05.A 10/12/2026 8:00:00 AM In transit In transit linked=Yes balance=1
+TC-05.D Posting cannot be undone: waybills already reference this assignment.
+TC-05.D posted=Yes state=In transit
+TC-05.B OK
+TC-05.B wait=Pending processing blank=Yes X=Active balance=1

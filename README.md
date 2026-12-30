@@ -20,7 +20,7 @@ Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạ
 
 ## Kết quả kiểm thử
 
-Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. Cả 15 ca kiểm thử đang chờ chạy.
+Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. [Kiểm thử nghiệp vụ](qa/test_results.md) ghi nhận 11 nhóm đạt, 3 nhóm có sai lệch và 1 nhóm bị chặn.
 
 [Xem biên bản kiểm thử](qa/test_results.md) · [Kịch bản TC-01–15](qa/test_plan.md)
 

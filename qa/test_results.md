@@ -16,9 +16,110 @@ Nhật ký thô được giữ ngoài Git. Kiểm tra cấu hình chưa bao gồ
 
 ## Kiểm thử nghiệp vụ và khả năng tái lập
 
-**0/15 ca đã chạy.** Toàn bộ [TC-01 đến TC-15](test_plan.md) ở trạng thái `Not Run`. Không dùng dữ liệu lịch sử để đánh dấu đạt.
+**Ngày 31/12/2026 (UTC+7) · 11 Passed, 3 Failed, 1 Blocked.** Đã có kết luận cho 14/15 nhóm. Tỷ lệ đạt 11/14 = 78,57%. TC-11 chưa chạy được đồng thời. Chưa đủ điều kiện nghiệm thu.
 
-Khi chạy, thêm một dòng cho mỗi lần thử và liên kết đến ảnh đã ẩn dữ liệu nhạy cảm hoặc tệp số đo.
+### Phạm vi và cách đọc
 
-| Ca | Ngày và commit | Nền tảng, vai trò | Dữ liệu | Kết quả thực tế | Trạng thái | Bằng chứng | Ghi chú |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+- Windows, 1C:Enterprise Training 8.3.25.1560, infobase tệp riêng. TC-01 đến TC-14 dùng nền `b16869d` với [FreightRates](../src/cf/CommonModules/FreightRates/Ext/Module.bsl) chưa commit, SHA-256 `468FD96543FDEB28BF89F7E593B58577AB414D4D7BA01D007EF02C8E739E4F71`. Designer nạp, cập nhật và kiểm tra Server, ThinClient, ExternalConnection thành công. TC-15 dùng commit sạch, chưa có sửa đổi tính cước.
+- Dùng [dữ liệu và kỳ vọng](test_cases.md) ngày D = 12/10/2026, X = V1, Y = V2. Ngày chứng từ khác đồng hồ phiên. Log dùng định dạng en_US. Mỗi tệp gộp trích đoạn từ các lượt độc lập, mã chứng từ có thể lặp giữa các infobase.
+- Bản sao thử gọi BSL qua OnStart và DemoData tạm. Lượt kiểm tra đối tượng dùng cơ sở chưa phân người dùng hoặc SystemAdministrator kiêm Dispatcher. TC-10 dùng Driver, TC-13 chạy bổ sung bằng OrderIntakeClerk trên thin client. Không suy ra quyền giao diện từ các lượt quản trị. TC-14 kiểm tra quy tắc ghi bằng BSL, chưa xác minh riêng giao diện tiếp nhận và số bản ghi trước/sau từng lượt. TC-09 đọc ô mẫu in trong bộ nhớ.
+- Trạng thái phản ánh hành vi nghiệp vụ đã quan sát ở lớp BSL. TC-12 đánh giá thu thập số liệu. Trong 56 biến thể có 48 Passed, 5 Failed, 3 Blocked. Hai sai lệch TC-03.F và TC-04.E chỉ đối chiếu đề xuất, không quyết định kết quả nhóm theo [kế hoạch](test_plan.md). 54 biến thể chính gồm 48 Passed, 3 Failed, 3 Blocked.
+
+### Kết quả theo nhóm
+
+| Nhóm | Trạng thái | Biến thể và bằng chứng |
+| --- | --- | --- |
+| TC-01 | Passed | [A–D · log](evidence/v0_9_0/tc_01/tc_01_boundaries.txt) |
+| TC-02 | Passed | [A–B · log](evidence/v0_9_0/tc_02/tc_02_effective_date.txt) |
+| TC-03 | Passed | [A–F · log](evidence/v0_9_0/tc_03/tc_03_assignment.txt) |
+| TC-04 | Passed | [A–E · log](evidence/v0_9_0/tc_04/tc_04_conflicts.txt) |
+| TC-05 | Passed | [A–E · log](evidence/v0_9_0/tc_05/tc_05_transfer.txt) |
+| TC-06 | Passed | [A–D · log](evidence/v0_9_0/tc_06/tc_06_delivery.txt) |
+| TC-07 | Failed | [A–B · log](evidence/v0_9_0/tc_07/tc_07_return.txt) |
+| TC-08 | Passed | [A–C · log](evidence/v0_9_0/tc_08/tc_08_billing.txt) |
+| TC-09 | Passed | [A–C · log](evidence/v0_9_0/tc_09/tc_09_payment.txt) |
+| TC-10 | Failed | [A–B · log](evidence/v0_9_0/tc_10/tc_10_driver.txt) |
+| TC-11 | Blocked | [A–C · log](evidence/v0_9_0/tc_11/tc_11_sessions.txt) |
+| TC-12 | Passed | [A · log](evidence/v0_9_0/tc_12/tc_12_timings.txt) |
+| TC-13 | Passed | [A–G · log](evidence/v0_9_0/tc_13/tc_13_inputs.txt) |
+| TC-14 | Passed | [A–H · log](evidence/v0_9_0/tc_14/tc_14_route.txt) |
+| TC-15 | Failed | [A · log](evidence/v0_9_0/tc_15/tc_15_rebuild.txt) |
+
+### Nhật ký theo biến thể
+
+| Mã | Trạng thái | Quan sát |
+| --- | --- | --- |
+| TC-01.A | Passed | 99 / 99,99 / 100 / 199,99 / 200 kg cho 9.900 / 9.999 / 15.000 / 29.999 / 40.000 VND. |
+| TC-01.B | Passed | 99,99 km cho 49.995 VND. 100 km báo thiếu giá. |
+| TC-01.C | Passed | 1.999,99 kg cho 399.998 VND. 2.000 kg thiếu giá. |
+| TC-01.D | Passed | Bậc 4 trùng hai bậc bị từ chối, cước cũ vẫn 25.000. Mẫu giá lỗi độc lập cũng bị từ chối. |
+| TC-02.A | Passed | 23:59:59 ngày D−1 cho 15.000, 00:00:00 ngày D cho 25.000. |
+| TC-02.B | Passed | Ngày 10/10 trước kỳ đầu, đơn không lưu được. |
+| TC-03.A | Passed | 999,99 kg ghi sổ, xe đang đi. |
+| TC-03.B | Passed | 600 + 400 kg ghi sổ thành công. |
+| TC-03.C | Passed | 1.000,01 và 1.001 kg bị chặn. Kiểm tra ca sau lần đầu cho kết quả rảnh. |
+| TC-03.D | Passed | Từ chối đơn trùng ở dòng 2. |
+| TC-03.E | Passed | Báo thiếu xe, nhân viên, ca và dòng đơn ở bốn lần ghi riêng. |
+| TC-03.F | Failed | Đề xuất. Sửa 350 thành 450 kg thành công, phiếu vẫn ghi sổ ở 1.050 kg. |
+| TC-04.A | Passed | Cùng A1 khác ca hoặc ngày kế tiếp đều ghi được. |
+| TC-04.B | Passed | Cùng A1, ngày và ca bị chặn. |
+| TC-04.C | Passed | Xe đang đi bị chặn dù đổi tài xế. |
+| TC-04.D | Passed | Danh mục Maintenance và Inactive đều bị chặn. |
+| TC-04.E | Failed | Đề xuất. Danh mục Active, sổ Inactive. Ghi sổ thành công và đổi sổ thành InTransit. |
+| TC-05.A | Passed | Nhận 08:00, liên kết phiếu đúng, đơn và vận đơn đang đi, số dư 1. |
+| TC-05.B | Passed | B có một lượt chờ chưa phân công, X rảnh, đơn còn đang đi. |
+| TC-05.C | Passed | Phiếu nháp và đơn ngoài phiếu đều bị chặn, số dư 0. |
+| TC-05.D | Passed | Không hủy được phiếu đã có vận đơn, X vẫn bận. |
+| TC-05.E | Passed | Ghi lại vẫn chỉ một lượt chờ tại B, số dư 1. |
+| TC-06.A | Passed | Đã giao, Y rảnh, số dư 0, đủ điều kiện lập hóa đơn. |
+| TC-06.B | Passed | Xe bận sau đơn đầu và rảnh sau đơn cuối. |
+| TC-06.C | Passed | Bị chặn khi chặng trước chưa giao. |
+| TC-06.D | Passed | 07:59:59 bị chặn, 08:00 được chấp nhận. |
+| TC-07.A | Failed | Trả trong ngày bị từ chối cả khi thử lại. Đơn đang đi, số dư 1. Đối chứng nhận từ ngày trước trả được, số dư 0, không tạo chặng sau. |
+| TC-07.B | Passed | Tắt hoàn trả hoặc thiếu lý do đều bị chặn, kèm lỗi giờ. Chưa ghi giờ trả. |
+| TC-08.A | Passed | Hai đơn chung người gửi liên kết cùng hóa đơn Unpaid. |
+| TC-08.B | Passed | Từ chối đơn chờ, đang đi, đã trả và đã lập hóa đơn. |
+| TC-08.C | Passed | Từ chối khác người gửi và trùng đơn tại dòng 2. |
+| TC-09.A | Passed | Paid, cước 25.000, khai báo 2.000.000, tổng 2.025.000 VND khớp mẫu in và báo cáo. |
+| TC-09.B | Passed | Hai lượt giao, mỗi cặp xe và nhân viên một lượt, một dòng doanh thu. |
+| TC-09.C | Passed | Chặn sửa và đánh dấu xóa, giữ liên kết và giờ thanh toán. |
+| TC-10.A | Failed | Cả A2 lẫn A1 gặp lỗi đọc CurrentStaff. A1 không nhận được đơn của mình. |
+| TC-10.B | Passed | Tài khoản chưa gắn nhân viên bị từ chối tại CurrentStaff, đơn còn chờ, số dư 0. Lỗi quyền chưa được xử lý. |
+| TC-11.A | Blocked | Phiên thứ hai bị giới hạn kết nối, phiên đầu hết giờ, 0 phiếu ghi sổ. |
+| TC-11.B | Blocked | Thiếu điều kiện mở hai phiên cùng infobase, chưa thể thử tranh ca. |
+| TC-11.C | Blocked | Phiên thứ hai bị chặn, 0 hóa đơn, đơn chưa liên kết. |
+| TC-12.A | Passed | Đủ 60 mẫu và ba lần đếm riêng. Chỉ đánh giá việc thu số liệu. |
+| TC-13.A | Passed | Đơn hợp lệ ở trạng thái chờ, cước 25.000 VND. |
+| TC-13.B | Passed | Từ chối cùng người gửi và nhận. |
+| TC-13.C | Passed | Báo đúng từng bên còn thiếu. |
+| TC-13.D | Passed | Từ chối 0 kg. |
+| TC-13.E | Passed | −0,01 kg không giữ được giá trị âm. 0 kg bị chặn khi lưu. |
+| TC-13.F | Passed | −1 VND chuyển thành 0 trước khi ghi. Dừng tại đó. Đơn riêng 0 VND có cước 25.000. |
+| TC-13.G | Passed | Từ chối khách đã đánh dấu xóa ở cả hai vị trí. |
+| TC-14.A | Passed | Hai chặng 20 + 30 km cho cước 25.000 VND. |
+| TC-14.B | Passed | Chặn đơn trên tuyến Suspended. |
+| TC-14.C | Passed | Chặn đơn trên tuyến rỗng. |
+| TC-14.D | Passed | Chặn chặng không nối tiếp tại B. |
+| TC-14.E | Passed | Chặn số thứ tự trùng. |
+| TC-14.F | Passed | Chặn cả bắt đầu từ 2 và khuyết thứ tự. |
+| TC-14.G | Passed | Chặn chặng 0 và −1 km. |
+| TC-14.H | Passed | Chặn chặng có điểm đầu trùng điểm cuối. |
+| TC-15.A | Failed | Nạp sạch, kiểm tra cấu hình và giao thành công. Trả trong ngày thất bại, số dư còn 1. |
+
+### Sai lệch cần tái kiểm
+
+1. **TC-07 và TC-15 · Major.** Nhận hàng rồi trả có lý do trong cùng ngày. Kỳ vọng Returned và số dư 0. Thực tế ReturnTime chỉ giữ ngày, trở về 00:00 trước PickupTime nên ghi sổ thất bại. Mẫu nhận từ ngày trước ghi được sự kiện `Shipment.OrderReturned`. Cần đánh giá chuyển trường sang ngày giờ, xử lý dữ liệu cũ và thử lại cả hai mốc. TC-15 dựng từ clone sạch, chạy trên bản sao có mã thử bằng quản trị kiêm điều phối. Đơn 00000000001 đã giao, đơn 00000000002 còn trên đường. Chưa xác nhận đủ từng vai trò của bước 3.
+2. **TC-10 · Critical.** Giao cho A1 rồi thử A2, A1 và tài khoản chưa ánh xạ. Cả ba lỗi tại [TrackingServices](../src/cf/CommonModules/TrackingServices/Ext/Module.bsl) dòng 10. TC-10.B chỉ đạt điều kiện ngăn nhận thay. Cần kiểm tra quyền đọc tham số phiên CurrentStaff và ánh xạ người dùng, sau đó thử lại với quyền tối thiểu.
+3. **TC-11 · Blocked.** Hai lần thử tranh xe và hóa đơn đều gặp giới hạn kết nối của Training trước khi ghi. Chạy lại A–C với hai phiên độc lập cùng infobase hỗ trợ nhiều kết nối. Không dùng kiểm tra tuần tự để kết luận về khóa.
+4. **TC-03 và TC-04.** Xem [rà soát phân công](../docs/technical/assignment_review.md) về sửa tải, xung đột trạng thái, tài nguyên đã đánh dấu xóa và khóa khi ghi sổ.
+5. **TC-13.** Lượt Clerk dừng trước khi ghi giá trị đã chuẩn hóa. Lượt độc lập ép lưu giá trị khai báo đã đổi cho thấy lưu được 0. Nếu cần báo lỗi riêng cho số âm phải kiểm tra trước chuẩn hóa. TC-09 khớp mã hiện tại, [chính sách khoản thu](../docs/decisions/adr_002_invoice_amount_policy.md) vẫn chờ duyệt.
+
+### TC-12 · Chi phí ghi sổ
+
+| Số đơn 1 kg | Số mẫu | Trung vị (ms) | p95 (ms) | Lời gọi Query.Execute trong DispatchRules |
+| --- | --- | --- | --- | --- |
+| 10 | 20 | 110 | 120 | 31 |
+| 100 | 20 | 895 | 1.058 | 301 |
+| 500 | 20 | 6.675 | 11.548 | 1.501 |
+
+Đo thời gian ghi sổ, hủy ghi sổ giữa các lượt, loại phần chuẩn bị. Trung vị lấy trung bình mẫu thứ 10 và 11 sau sắp xếp, p95 lấy mẫu thứ 19. Đếm lời gọi tường minh ở bản sao riêng, chưa đo tổng SQL nền tảng. Máy có hoạt động thử khác, chưa có ngưỡng tốc độ được duyệt.

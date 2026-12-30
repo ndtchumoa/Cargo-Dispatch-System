@@ -1,0 +1,9 @@
+TC-08 incomplete Row 1: the order is not fully delivered.
+TC-08 other customer Row 1: the Sender differs from the invoice Customer.
+TC-08 duplicate Row 1: the order is already invoiced.  link=Yes
+--- variants ---
+TC-08.C mixed Row 2: the Sender differs from the invoice Customer.
+TC-08.C duplicate Row 2: duplicate order.
+TC-08.A Unpaid rows=2 links=Yes
+TC-08.B pending Row 1: the order is not fully delivered.
+TC-08.B returned Row 1: the order is not fully delivered.

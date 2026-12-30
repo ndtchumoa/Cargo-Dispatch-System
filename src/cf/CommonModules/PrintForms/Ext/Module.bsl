@@ -1,6 +1,4 @@
-﻿// Builds name/phone/address parameters of a customer under the given prefix.
-// Complexity: O(1).
-Function GetCustomerParameters(CustomerRef, Prefix)
+﻿Function GetCustomerParameters(CustomerRef, Prefix)
 
 	Parameters = New Structure;
 	Parameters.Insert(Prefix + "Name", String(CustomerRef));
@@ -10,8 +8,6 @@ Function GetCustomerParameters(CustomerRef, Prefix)
 
 EndFunction
 
-// Returns the live segments of a route ordered by sequence.
-// Complexity: O(S log S) in the database for S segments.
 Function GetRouteSegments(RouteRef)
 
 	Query = New Query;
@@ -33,11 +29,9 @@ Function GetRouteSegments(RouteRef)
 
 EndFunction
 
-// Goods Receipt Note of an order. The fee printed is the stored snapshot.
-// Complexity: O(S) for S route segments; one query.
+// Builds a receipt using the shipping fee stored on the order.
 Function GenerateGoodsReceiptNote(OrderRef) Export
 
-	// Edge case: nothing to print for an unsaved order.
 	If Not ValueIsFilled(OrderRef) Then
 		Raise "Save the order before printing.";
 	EndIf;
@@ -46,16 +40,13 @@ Function GenerateGoodsReceiptNote(OrderRef) Export
 	Result = New SpreadsheetDocument;
 	Result.PrintParametersKey = "PRINT_Order_GoodsReceiptNote";   
 	
-	// Title block (static text, no parameters).
 	Result.Put(Template.GetArea("Title"));
 
-	// Header.
 	Area = Template.GetArea("Header");
 	Area.Parameters.OrderNumber = OrderRef.Number;
 	Area.Parameters.OrderDate = OrderRef.Date;
 	Result.Put(Area);
 
-	// Sender and recipient blocks share one area.
 	Parameters = GetCustomerParameters(OrderRef.Sender, "Sender");
 	For Each Item In GetCustomerParameters(OrderRef.Recipient, "Recipient") Do
 		Parameters.Insert(Item.Key, Item.Value);
@@ -64,7 +55,6 @@ Function GenerateGoodsReceiptNote(OrderRef) Export
 	FillPropertyValues(Area.Parameters, Parameters);
 	Result.Put(Area);
 
-	// One row per route segment; the distance is derived, never stored.
 	Result.Put(Template.GetArea("SegmentsHeader"));
 	Distance = 0;
 	For Each Segment In GetRouteSegments(OrderRef.Route) Do
@@ -87,11 +77,9 @@ Function GenerateGoodsReceiptNote(OrderRef) Export
 
 EndFunction
 
-// Dispatch Order of a posted assignment.
-// Complexity: O(N) for N lines; one query.
+// Builds a spreadsheet for a posted assignment.
 Function GenerateDispatchOrder(AssignmentRef) Export
 
-	// Strict: a draft is not a dispatch instruction.
 	If Not ValueIsFilled(AssignmentRef) Or Not AssignmentRef.Posted Then
 		Raise "Only a posted assignment can be printed.";
 	EndIf;
@@ -160,11 +148,9 @@ Function GenerateDispatchOrder(AssignmentRef) Export
 
 EndFunction
 
-// Delivery Confirmation Note of a delivered waybill.
-// Complexity: O(1).
+// Builds a delivery confirmation from a waybill reference.
 Function GenerateDeliveryConfirmationNote(WaybillRef) Export
 
-	// Strict: the note confirms a completed handover only.
 	If Not ValueIsFilled(WaybillRef) Or WaybillRef.Status <> Enums.OrderStatus.Delivered Then
 		Raise "Only a delivered waybill can be printed.";
 	EndIf;
@@ -202,8 +188,7 @@ Function GenerateDeliveryConfirmationNote(WaybillRef) Export
 
 EndFunction
 
-// Shipping Invoice. Totals are summed from the printed rows, matching the form total.
-// Complexity: O(N) for N orders; one query.
+// Builds a spreadsheet showing freight and declared value separately.
 Function GenerateShippingInvoice(InvoiceRef) Export
 
 	If Not ValueIsFilled(InvoiceRef) Then
@@ -264,7 +249,6 @@ Function GenerateShippingInvoice(InvoiceRef) Export
 	Area.Parameters.TotalAmount = TotalFee + TotalDeclared;
 	Result.Put(Area);
 
-	// Payment status line.
 	Area = Template.GetArea("PaymentInfo");
 	If InvoiceRef.Status = Enums.InvoiceStatus.Paid Then
 		Area.Parameters.PaymentText = "PAID on " + Format(InvoiceRef.CompletedTime, "DLF=DT");

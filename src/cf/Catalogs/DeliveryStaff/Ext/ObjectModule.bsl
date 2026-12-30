@@ -1,16 +1,13 @@
-﻿// Enforce email uniqueness among non-deleted customers
-Procedure BeforeWrite(Cancel)
+﻿Procedure BeforeWrite(Cancel)
 
 	If DataExchange.Load Then
 		Return;
 	EndIf;
 
-	// Skip the check when the email is empty (field is optional)
 	If IsBlankString(Email) Then
 		Return;
 	EndIf;
 
-	// Query is index-friendly if Email is indexed: O(log n) per write
 	query = New Query;
 	query.Text =
 	"SELECT TOP 1
@@ -24,7 +21,6 @@ Procedure BeforeWrite(Cancel)
 	query.SetParameter("email", Email);
 	query.SetParameter("currentRef", Ref);
 
-	// Report a user-facing error and abort the write on duplicates
 	If Not query.Execute().IsEmpty() Then
 		errorMessage = New UserMessage;
 		errorMessage.Text = "Email đã tồn tại trong danh mục khách hàng.";

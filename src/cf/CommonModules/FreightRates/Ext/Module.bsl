@@ -1,5 +1,4 @@
-﻿// Returns the total length of all non-deleted segments of the route (0 if none).
-// Complexity: O(S) time over S segments of the route; O(1) extra space.
+﻿// Returns the total kilometres of undeleted segments, or zero for an empty route.
 Function GetRouteDistance(Route) Export
 
 	Query = New Query;
@@ -22,15 +21,11 @@ Function GetRouteDistance(Route) Export
 
 EndFunction
 
-// Returns an array of text descriptions of structural problems of the route.
-// An empty array means the route is structurally valid.
-// Complexity: O(S) for the aggregate query plus O(S) for the self-join on
-// (Owner, SequenceNumber) which is index-assisted; O(1) extra space besides Issues.
+// Returns structural errors in route sequence, continuity and segment lengths.
 Function GetRouteIntegrityIssues(Route) Export
 
 	Issues = New Array;
 
-	// Step 1: aggregate checks (count, contiguity of SequenceNumber, lengths, loops).
 	Query = New Query;
 	Query.Text =
 	"SELECT
@@ -50,7 +45,6 @@ Function GetRouteIntegrityIssues(Route) Export
 	Selection = Query.Execute().Select();
 	Selection.Next();
 
-	// Edge case: route without segments - no further checks are meaningful.
 	If Selection.SegmentCount = 0 Then
 		Issues.Add("The route has no segments.");
 		Return Issues;
@@ -72,7 +66,6 @@ Function GetRouteIntegrityIssues(Route) Export
 		Issues.Add("A segment must not start and end at the same transshipment point.");
 	EndIf;
 
-	// Step 2: continuity - EndPoint of segment i must equal StartPoint of segment i+1.
 	Query = New Query;
 	Query.Text =
 	"SELECT
@@ -98,7 +91,6 @@ Function GetRouteIntegrityIssues(Route) Export
 
 EndFunction
 
-// BR-03: validate shared tariff inputs before comparison or query execution.
 Function RateInputError(Weight, OnDate)
 
 	If TypeOf(Weight) <> Type("Number") Or Weight <= 0 Then
@@ -111,9 +103,7 @@ Function RateInputError(Weight, OnDate)
 
 EndFunction
 
-// Finds the unique tariff for positive Weight (kg) and Distance (km) at OnDate (Date).
-// Returns a Structure: Found (Boolean), UnitRate (Number), ErrorText (String).
-// One query returns at most two matches. The second match proves ambiguity.
+// Looks up one effective rate for kg and km. Check Found before using UnitRate.
 Function FindUnitRate(Weight, Distance, OnDate) Export
 
 	Result = New Structure("Found, UnitRate, ErrorText", False, 0, "");
@@ -128,6 +118,7 @@ Function FindUnitRate(Weight, Distance, OnDate) Export
 	EndIf;
 
 	Query = New Query;
+	// A second match means the rate is ambiguous.
 	Query.Text =
 	"SELECT TOP 2
 	|	Rates.UnitRate AS UnitRate
@@ -144,14 +135,12 @@ Function FindUnitRate(Weight, Distance, OnDate) Export
 
 	Selection = Query.Execute().Select();
 
-	// Edge case: no tier covers the point -> gap in the rate table.
 	If Not Selection.Next() Then
 		Result.ErrorText = "No freight rate is defined for weight " + Weight
 			+ " kg and distance " + Distance + " km on " + Format(OnDate, "DF=yyyy-MM-dd") + ".";
 		Return Result;
 	EndIf;
 
-	// Edge case: more than one tier matches -> overlapping tiers (data defect).
 	UnitRate = Selection.UnitRate;
 	If Selection.Next() Then
 		Result.ErrorText = "The freight rate table is ambiguous: several tiers match this order.";
@@ -168,10 +157,7 @@ Function FindUnitRate(Weight, Distance, OnDate) Export
 
 EndFunction
 
-// Computes the shipping fee: Round(Weight * Distance * UnitRate, 0).
-// Returns Structure: Success, Distance, UnitRate, Fee, ErrorText.
-// Route is a CatalogRef.Route, Weight is a Number in kg, OnDate is the effective Date.
-// BR-03: one distance aggregate and one tariff query. Order validates route continuity separately.
+// Returns the rounded fee for a route and weight in kg on the order date. Check Success and ErrorText before saving.
 Function CalculateShippingFee(Route, Weight, OnDate) Export
 
 	Result = New Structure("Success, Distance, UnitRate, Fee, ErrorText", False, 0, 0, 0, "");
@@ -204,10 +190,7 @@ Function CalculateShippingFee(Route, Weight, OnDate) Export
 
 EndFunction
 
-// Counts tiers (other than TierCode) whose rectangle overlaps the given one
-// among the rates effective on the given period.
-// Overlap of half-open rectangles: A.from < B.to AND B.from < A.to on both axes.
-// Complexity: O(T).
+// Counts overlapping weight and distance ranges in the same period, excluding the edited tier.
 Function CountOverlappingTiers(Period, TierCode, WeightFrom, WeightTo, DistanceFrom, DistanceTo) Export
 
 	Query = New Query;

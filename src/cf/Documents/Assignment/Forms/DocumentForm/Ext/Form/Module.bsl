@@ -1,5 +1,4 @@
-﻿// Command: release the vehicle manually (does not write the read-only document).
-&AtClient
+﻿&AtClient
 Procedure ReleaseVehicle(Command)
 
 	ShowMessageBox(, ReleaseVehicleAtServer());
@@ -18,7 +17,6 @@ Function ReleaseVehicleAtServer()
 
 EndFunction
 
-// Command: print the Goods Receipt Note of the saved order. 
 &AtClient
 Procedure PrintDispatchOrder(Command)
 
@@ -54,7 +52,6 @@ Procedure MarkDelivered(Command)
 	ChangeSelectedOrders(PredefinedValue("Enum.OrderStatus.Delivered"), "");
 EndProcedure
 
-// The return reason is mandatory (checked again by WaybillDetail.BeforeWrite).
 &AtClient
 Procedure ReportReturn(Command)
 
@@ -63,6 +60,7 @@ Procedure ReportReturn(Command)
 
 EndProcedure
 
+// Continues the selected returns after the driver enters a reason.
 &AtClient
 Procedure ReportReturnEnd(Reason, AdditionalParameters) Export
 
@@ -72,8 +70,6 @@ Procedure ReportReturnEnd(Reason, AdditionalParameters) Export
 
 EndProcedure
 
-// Applies the status to every selected row; each order is handled independently.
-// Complexity: O(K) server calls' worth of work for K selected rows.
 &AtClient
 Procedure ChangeSelectedOrders(NewStatus, Reason)
 

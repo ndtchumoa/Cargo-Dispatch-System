@@ -4,7 +4,6 @@
 		Return;
 	EndIf;
 
-	// Validate each record of the set (usually one record when written from the form).
 	For Each Record In ThisObject Do
 
 		If Record.WeightFrom < 0 Or Record.DistanceFrom < 0 Then

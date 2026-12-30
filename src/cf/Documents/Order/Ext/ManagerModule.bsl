@@ -1,4 +1,4 @@
-﻿
+﻿// Replaces the spreadsheet contents with one page per selected order.
 Procedure Print(Spreadsheet, Ref) Export
 	//{{_PRINT_WIZARD(Print)
 	Template = Documents.Order.GetTemplate("Print");

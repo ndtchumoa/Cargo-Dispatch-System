@@ -1,12 +1,9 @@
-﻿// Validate mandatory fields, numeric rules and continuity within the owning route
-Procedure BeforeWrite(Cancel)
+﻿Procedure BeforeWrite(Cancel)
 
-	// Skip checks during data exchange
 	If DataExchange.Load Then
 		Return;
 	EndIf;
 
-	// When the item is being marked for deletion, only the last segment of a route may be deleted
 	If DeletionMark Then
 		If Not IsNew() And Not Ref.DeletionMark Then
 			CheckDeletionAllowed(Cancel);
@@ -14,7 +11,6 @@ Procedure BeforeWrite(Cancel)
 		Return;
 	EndIf;
 
-	// Mandatory fields
 	If Not ValueIsFilled(Owner)
 		Or Not ValueIsFilled(StartPoint)
 		Or Not ValueIsFilled(EndPoint) Then
@@ -22,13 +18,11 @@ Procedure BeforeWrite(Cancel)
 		Return;
 	EndIf;
 
-	// A segment must connect two different points
 	If StartPoint = EndPoint Then
 		ReportError("Điểm bắt đầu và điểm kết thúc của chặng phải khác nhau.", Cancel);
 		Return;
 	EndIf;
 
-	// Numeric rules: positive sequence number and positive length
 	If SequenceNumber < 1 Then
 		ReportError("Số thứ tự chặng phải lớn hơn hoặc bằng 1.", Cancel);
 		Return;
@@ -38,7 +32,6 @@ Procedure BeforeWrite(Cancel)
 		Return;
 	EndIf;
 
-	// Fetch only neighbouring segments of the same route
 	Query = New Query;
 	Query.Text =
 	"SELECT
@@ -61,16 +54,13 @@ Procedure BeforeWrite(Cancel)
 	Selection = Query.Execute().Select();
 	While Selection.Next() Do
 
-		// Duplicate sequence number inside the same route
 		If Selection.SequenceNumber = SequenceNumber Then
 			ReportError("Số thứ tự chặng đã tồn tại trong tuyến này.", Cancel);
 
-		// Previous segment must end where this one starts
 		ElsIf Selection.SequenceNumber = SequenceNumber - 1
 			And Selection.EndPoint <> StartPoint Then
 			ReportError("Điểm bắt đầu phải trùng điểm kết thúc của chặng trước.", Cancel);
 
-		// Next segment must start where this one ends
 		ElsIf Selection.SequenceNumber = SequenceNumber + 1
 			And Selection.StartPoint <> EndPoint Then
 			ReportError("Điểm kết thúc phải trùng điểm bắt đầu của chặng sau.", Cancel);
@@ -80,7 +70,6 @@ Procedure BeforeWrite(Cancel)
 
 EndProcedure
 
-// Helper: emit a user message and cancel the write
 Procedure ReportError(ErrorText, Cancel)
 
 	ErrorMessage = New UserMessage;
@@ -90,7 +79,6 @@ Procedure ReportError(ErrorText, Cancel)
 
 EndProcedure
 
-// Block deletion of a segment that is followed by other active segments of the same route
 Procedure CheckDeletionAllowed(Cancel)
 
 	Query = New Query;

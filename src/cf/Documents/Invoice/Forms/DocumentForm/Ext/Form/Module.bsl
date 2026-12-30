@@ -1,5 +1,4 @@
-﻿// Derived attribute shown on the form; TotalAmount is a form attribute (Number(15,2)).
-&AtServer
+﻿&AtServer
 Procedure OnCreateAtServer(Cancel, StandardProcessing)
 
 	UpdateTotalAmount();
@@ -20,7 +19,6 @@ Procedure OrdersOnChange(Item)
 
 EndProcedure
 
-// Command: register the customer's payment (Status and CompletedTime are set by BeforeWrite).
 &AtClient
 Procedure RegisterPayment(Command)
 
@@ -38,7 +36,6 @@ Procedure RegisterPaymentAtServer()
 
 EndProcedure
 
-// Recalculate the derived total after a row is edited.
 &AtClient
 Procedure OrdersOnEditEnd(Item, NewRow, CancelEdit)
 
@@ -48,7 +45,6 @@ Procedure OrdersOnEditEnd(Item, NewRow, CancelEdit)
 
 EndProcedure
 
-// Recalculate the derived total after a row is deleted.
 &AtClient
 Procedure OrdersAfterDeleteRow(Item)
 
@@ -56,7 +52,6 @@ Procedure OrdersAfterDeleteRow(Item)
 
 EndProcedure
 
-// Command: print the Goods Receipt Note of the saved order.
 &AtClient
 Procedure PrintShippingInvoice(Command)
 

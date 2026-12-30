@@ -1,5 +1,4 @@
-﻿// Client-side validation of the pickup window (the server-side check is in the object module)
-&AtClient
+﻿&AtClient
 Procedure ValidatePickupWindow()
 
 	If ValueIsFilled(Object.PickupTimeStart)
@@ -10,13 +9,11 @@ Procedure ValidatePickupWindow()
 
 EndProcedure
 
-// Re-validate whenever the start bound changes
 &AtClient
 Procedure PickupTimeStartOnChange(Item)
 	ValidatePickupWindow();
 EndProcedure
 
-// Re-validate whenever the end bound changes
 &AtClient
 Procedure PickupTimeEndOnChange(Item)
 	ValidatePickupWindow();

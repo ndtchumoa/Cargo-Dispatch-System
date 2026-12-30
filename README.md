@@ -40,6 +40,12 @@ Kho mã chứa cấu hình xuất từ Designer. Dữ liệu giao dịch, tài k
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Đề cương](docs/proposal.md) | Bài toán, phạm vi, mô hình và chỉ tiêu đánh giá |
+| [Kiến trúc](docs/architecture.md) | Luồng ghi chứng từ, xử lý sự kiện và báo cáo |
+| [Quy tắc nghiệp vụ](docs/business-rules.md) | 12 nhóm điều kiện và cách kiểm tra |
+| [Từ điển dữ liệu](docs/data-dictionary.md) | Kiểu và ý nghĩa của 58 trường |
+| [Ma trận quyền](docs/permissions.md) | Quyền từng vai trò và giới hạn theo tài xế |
+| [Ca sử dụng](docs/use-cases.md) | 7 tình huống từ nhận đơn đến đối chiếu |
+| [Lịch sử thay đổi](CHANGELOG.md) | Các mốc thay đổi của kho mã |
 | [Dựng môi trường](docs/setup.md) | Phục hồi cấu hình và chuẩn bị dữ liệu |
 | [Lộ trình](docs/roadmap.md) | Thứ tự công việc và tiêu chí hoàn thành |
 | [Kịch bản](qa/test-plan.md) · [Kết quả](qa/test-results.md) | Dữ liệu đầu vào, điều kiện đạt và bằng chứng |

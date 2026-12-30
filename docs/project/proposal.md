@@ -17,7 +17,7 @@ Mục tiêu là truy vết được từng lần bàn giao, kiểm soát tải t
 
 ## Thực nghiệm và sản phẩm
 
-Dùng [bộ dữ liệu nhỏ](setup.md) để chạy [12 ca](../qa/test-plan.md). Đếm riêng số đơn, số vận đơn và số lượt ghi sổ. Một đơn qua hai chặng có thể đóng góp hai lượt giao trong VehicleAndStaffPerformance.
+Dùng [bộ dữ liệu nhỏ](../guides/setup.md) để chạy [12 ca](../../qa/test_plan.md). Đếm riêng số đơn, số vận đơn và số lượt ghi sổ. Một đơn qua hai chặng có thể đóng góp hai lượt giao trong VehicleAndStaffPerformance.
 
 Bàn giao cấu hình, biên bản kết quả và bằng chứng đã ẩn thông tin cá nhân. Điều kiện nghiệm thu đề xuất gồm không có vận đơn chờ trùng, không còn số dư của đơn đã giao xong và mỗi đơn chỉ thuộc tối đa một hóa đơn hợp lệ.
 

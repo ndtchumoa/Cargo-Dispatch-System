@@ -1,13 +1,13 @@
 # Dựng môi trường thử
 
-Dùng 1C:Enterprise Training 8.3.25.1560 trên Windows. Bản xuất XML và BSL nằm trong [src/cf](../src/cf). Không cần tệp sao lưu để dựng cấu trúc.
+Dùng 1C:Enterprise Training 8.3.25.1560 trên Windows. Bản xuất XML và BSL nằm trong [src/cf](../../src/cf). Không cần tệp sao lưu để dựng cấu trúc.
 
 ## Phục hồi từ Git
 
 Mở PowerShell tại thư mục gốc repo. Đoạn lệnh tạo thư mục mới có tên ngẫu nhiên. Đóng các phiên Designer đang dùng bản thử trước khi nạp lại.
 
 ```powershell
-$app = 'C:\Program Files (x86)\1cv8t\8.3.25.1560\bin\1cv8t.exe'
+$app = Join-Path ${env:ProgramFiles(x86)} '1cv8t\8.3.25.1560\bin\1cv8t.exe'
 $cf = (Resolve-Path .\src\cf).Path
 $root = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $ib = Join-Path $root 'ib'
@@ -34,4 +34,4 @@ Thêm đường dẫn in ra ở biến `$ib` vào danh sách infobase có sẵn 
 
 ## Dữ liệu mô phỏng tùy chọn
 
-[DemoData](../src/cf/CommonModules/DemoData/Ext/Module.bsl) dự kiến sinh 64 đơn từ 03/08/2026 với seed 20261014. Dùng một infobase riêng có đủ xe cho hàng đến 1.500 kg và biểu giá hiệu lực trong cả kỳ. Nếu kỳ đã có đơn, bộ sinh dừng. Ghi lại số thành công và lỗi trước khi thử lại. Chế độ đặc quyền của bộ sinh không kiểm chứng quyền người dùng.
+[DemoData](../../src/cf/CommonModules/DemoData/Ext/Module.bsl) dự kiến sinh 64 đơn từ 03/08/2026 với seed 20261014. Dùng một infobase riêng có đủ xe cho hàng đến 1.500 kg và biểu giá hiệu lực trong cả kỳ. Nếu kỳ đã có đơn, bộ sinh dừng. Ghi lại số thành công và lỗi trước khi thử lại. Chế độ đặc quyền của bộ sinh không kiểm chứng quyền người dùng.

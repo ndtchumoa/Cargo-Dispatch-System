@@ -16,9 +16,9 @@ Nhật ký thô được giữ ngoài Git. Kiểm tra cấu hình chưa bao gồ
 
 ## Kiểm thử nghiệp vụ
 
-**0/12 ca đã chạy.** Toàn bộ [TC-01 đến TC-12](test-plan.md) đang chờ thực hiện. Không dùng dữ liệu lịch sử để đánh dấu đạt.
+**0/12 ca đã chạy.** Toàn bộ [TC-01 đến TC-12](test_plan.md) ở trạng thái `Not Run`. Không dùng dữ liệu lịch sử để đánh dấu đạt.
 
 Khi chạy, thêm một dòng cho mỗi lần thử và liên kết đến ảnh đã ẩn dữ liệu nhạy cảm hoặc tệp số đo.
 
-| Ca | Ngày và commit | Nền tảng, vai trò | Dữ liệu | Kết quả thực tế | Đánh giá | Bằng chứng |
-| --- | --- | --- | --- | --- | --- | --- |
+| Ca | Ngày và commit | Nền tảng, vai trò | Dữ liệu | Kết quả thực tế | Trạng thái | Bằng chứng | Ghi chú |
+| --- | --- | --- | --- | --- | --- | --- | --- |

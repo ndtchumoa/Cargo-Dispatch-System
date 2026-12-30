@@ -2,7 +2,7 @@
 
 **Quản lý vận chuyển hàng hóa qua nhiều điểm trung chuyển trên nền tảng 1C:Enterprise**
 
-[Đề cương](docs/proposal.md) · [Chạy trên máy](#chạy-trên-máy) · [Kết quả kiểm thử](qa/test-results.md) · [Lộ trình](docs/roadmap.md)
+[Đề cương](docs/project/proposal.md) · [Kết quả](#kết-quả-kiểm-thử) · [Chạy trên máy](#chạy-trên-máy) · [Tài liệu](#tài-liệu-và-mã-nguồn)
 
 Cargo Dispatch System giúp nhân viên tiếp nhận tính cước, điều phối viên phân xe theo chặng và kế toán lập hóa đơn cho các đơn đã giao đủ.
 
@@ -20,13 +20,15 @@ Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạ
 
 ## Kết quả kiểm thử
 
-Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. [12 ca nghiệp vụ](qa/test-plan.md) đang chờ chạy.
+Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. Cả 12 ca nghiệp vụ đang chờ chạy.
+
+[Xem biên bản kiểm thử](qa/test_results.md) · [Kịch bản TC-01–12](qa/test_plan.md)
 
 ## Chạy trên máy
 
 1. Cài 1C:Enterprise Training 8.3.25.1560 và Git. Tải kho mã bằng lệnh dưới đây.
 2. Tạo một infobase trống, mở trong Designer rồi nạp cấu hình từ thư mục [src/cf](src/cf).
-3. Cập nhật cấu hình cơ sở dữ liệu bằng F7, sau đó chạy 1C:Enterprise. Làm theo [hướng dẫn tạo dữ liệu thử](docs/setup.md).
+3. Cập nhật cấu hình cơ sở dữ liệu bằng F7, sau đó chạy 1C:Enterprise. Làm theo [hướng dẫn tạo dữ liệu thử](docs/guides/setup.md).
 
 ```powershell
 git clone https://github.com/ndtchumoa/Cargo-Dispatch-System.git
@@ -39,17 +41,25 @@ Kho mã chứa cấu hình xuất từ Designer. Dữ liệu giao dịch, tài k
 
 | Tài liệu | Nội dung |
 | --- | --- |
-| [Đề cương](docs/proposal.md) | Bài toán, phạm vi, mô hình và chỉ tiêu đánh giá |
-| [Kiến trúc](docs/architecture.md) | Luồng ghi chứng từ, xử lý sự kiện và báo cáo |
-| [Quy tắc nghiệp vụ](docs/business-rules.md) | 12 nhóm điều kiện và cách kiểm tra |
-| [Từ điển dữ liệu](docs/data-dictionary.md) | Kiểu và ý nghĩa của 58 trường |
-| [Ma trận quyền](docs/permissions.md) | Quyền từng vai trò và giới hạn theo tài xế |
-| [Ca sử dụng](docs/use-cases.md) | 7 tình huống từ nhận đơn đến đối chiếu |
-| [Lịch sử thay đổi](CHANGELOG.md) | Các mốc thay đổi của kho mã |
-| [Dựng môi trường](docs/setup.md) | Phục hồi cấu hình và chuẩn bị dữ liệu |
-| [Lộ trình](docs/roadmap.md) | Thứ tự công việc và tiêu chí hoàn thành |
-| [Kịch bản](qa/test-plan.md) · [Kết quả](qa/test-results.md) | Dữ liệu đầu vào, điều kiện đạt và bằng chứng |
-| [Quy tắc](RULES.md) · [Hướng dẫn tác nhân](AGENTS.md) | Quản lý thay đổi và bảo vệ infobase |
+| [Đề cương](docs/project/proposal.md) | Bài toán, phạm vi, mô hình và chỉ tiêu đánh giá |
+| [Kiến trúc](docs/technical/architecture.md) | Luồng ghi chứng từ, xử lý sự kiện và báo cáo |
+| [Quy tắc nghiệp vụ](docs/business/business_rules.md) | 12 nhóm điều kiện và cách kiểm tra |
+| [Từ điển dữ liệu](docs/technical/data_dictionary.md) | Kiểu và ý nghĩa của 58 trường |
+| [Ma trận quyền](docs/technical/permissions.md) | Quyền từng vai trò và giới hạn theo tài xế |
+| [Ca sử dụng](docs/business/use_cases.md) | 7 tình huống từ nhận đơn đến đối chiếu |
+| [Lịch sử thay đổi](changelog.md) | Các mốc thay đổi của kho mã |
+| [Dựng môi trường](docs/guides/setup.md) | Phục hồi cấu hình và chuẩn bị dữ liệu |
+| [Lộ trình](docs/project/roadmap.md) | Thứ tự công việc và tiêu chí hoàn thành |
+| [Kịch bản](qa/test_plan.md) · [Kết quả](qa/test_results.md) | Dữ liệu đầu vào, điều kiện đạt và bằng chứng |
+| [Quy tắc](rules.md) · [Hướng dẫn AI](AGENTS.md) | Quản lý thay đổi và bảo vệ infobase |
 | [Mô-đun dùng chung](src/cf/CommonModules) · [Chứng từ](src/cf/Documents) · [Báo cáo](src/cf/Reports) | Cấu hình 1C gốc |
+
+### Cấu trúc lưu trữ
+
+| Thư mục | Nội dung |
+| --- | --- |
+| [src/cf](src/cf) | Cấu hình 1C xuất từ Designer, gồm XML, BSL và hình ảnh |
+| [docs](docs/README.md) | Đề cương, kiến trúc, nghiệp vụ và hướng dẫn triển khai |
+| [qa](qa/README.md) | Kế hoạch kiểm thử và biên bản thực hiện |
 
 [Bản web Cargo Management System](https://github.com/ndtchumoa/Cargo-Management-System) được phát triển trong kho riêng.

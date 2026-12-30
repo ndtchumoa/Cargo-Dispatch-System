@@ -2,21 +2,21 @@
 
 Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu danh mục, bốn chứng từ và ba sổ. Các bảng lược bỏ thuộc tính hệ thống như Ref, Date và Posted. Riêng RouteSegment thuộc Route qua Owner. Hai cột Orders[].Order nằm trong bảng con của Assignment và Invoice.
 
-`decimal(p,s)` có p chữ số, trong đó s chữ số sau dấu thập phân. `string(n)` dài tối đa n ký tự. Ref trỏ đến đối tượng cùng tên. Kiểu lưu trữ không thay thế [ràng buộc nghiệp vụ](business-rules.md).
+`decimal(p,s)` có p chữ số, trong đó s chữ số sau dấu thập phân. `string(n)` dài tối đa n ký tự. Ref trỏ đến đối tượng cùng tên. Kiểu lưu trữ không thay thế [ràng buộc nghiệp vụ](../business/business_rules.md).
 
 ## Giá trị và ngữ cảnh
 
-- [InvoiceStatus](../src/cf/Enums/InvoiceStatus.xml) gồm Unpaid, Paid.
-- [OrderStatus](../src/cf/Enums/OrderStatus.xml) gồm PendingProcessing, InTransit, Delivered, Returned.
-- [RouteStatus](../src/cf/Enums/RouteStatus.xml) gồm Active, Suspended.
-- [VehicleStatus](../src/cf/Enums/VehicleStatus.xml) gồm Active, Maintenance, Inactive, InTransit.
-- [VehicleType](../src/cf/Enums/VehicleType.xml) gồm Truck, Container.
-- [AllowReturns](../src/cf/Constants/AllowReturns.xml) là cờ bật xử lý trả hàng. [CurrentStaff](../src/cf/SessionParameters/CurrentStaff.xml) tham chiếu nhân viên của phiên hiện tại.
+- [InvoiceStatus](../../src/cf/Enums/InvoiceStatus.xml) gồm Unpaid, Paid.
+- [OrderStatus](../../src/cf/Enums/OrderStatus.xml) gồm PendingProcessing, InTransit, Delivered, Returned.
+- [RouteStatus](../../src/cf/Enums/RouteStatus.xml) gồm Active, Suspended.
+- [VehicleStatus](../../src/cf/Enums/VehicleStatus.xml) gồm Active, Maintenance, Inactive, InTransit.
+- [VehicleType](../../src/cf/Enums/VehicleType.xml) gồm Truck, Container.
+- [AllowReturns](../../src/cf/Constants/AllowReturns.xml) là cờ bật xử lý trả hàng. [CurrentStaff](../../src/cf/SessionParameters/CurrentStaff.xml) tham chiếu nhân viên của phiên hiện tại.
 - FreightRateTable có chu kỳ ngày. VehicleOperationalStatus lưu trạng thái theo xe, không có chu kỳ. Khi điều phối, cần kiểm tra cả trạng thái danh mục và trạng thái vận hành.
 
 ## Trường theo đối tượng
 
-### [Customer](../src/cf/Catalogs/Customer.xml)
+### [Customer](../../src/cf/Catalogs/Customer.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Phone` | string(20) | Số điện thoại |
 | `Address` | string(250) | Địa chỉ khách hàng |
 
-### [DeliveryStaff](../src/cf/Catalogs/DeliveryStaff.xml)
+### [DeliveryStaff](../../src/cf/Catalogs/DeliveryStaff.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -33,13 +33,13 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Address` | string(250) | Địa chỉ nhân viên |
 | `UserName` | string(100) | Tên đăng nhập để xác định CurrentStaff |
 
-### [Route](../src/cf/Catalogs/Route.xml)
+### [Route](../../src/cf/Catalogs/Route.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
 | `Status` | EnumRef.RouteStatus | Chỉ tuyến Active được nhận đơn mới |
 
-### [RouteSegment](../src/cf/Catalogs/RouteSegment.xml)
+### [RouteSegment](../../src/cf/Catalogs/RouteSegment.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `EndPoint` | CatalogRef.TransshipmentPoint | Điểm đến |
 | `Length` | decimal(10,2) | Chiều dài chặng (km) |
 
-### [TransshipmentPoint](../src/cf/Catalogs/TransshipmentPoint.xml)
+### [TransshipmentPoint](../../src/cf/Catalogs/TransshipmentPoint.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `PickupTimeStart` | dateTime | Mở cửa nhận hàng |
 | `PickupTimeEnd` | dateTime | Kết thúc nhận hàng |
 
-### [Vehicle](../src/cf/Catalogs/Vehicle.xml)
+### [Vehicle](../../src/cf/Catalogs/Vehicle.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Status` | EnumRef.VehicleStatus | Trạng thái danh mục |
 | `LoadCapacity` | decimal(10,0) | Tải trọng tối đa (kg) |
 
-### [Assignment](../src/cf/Documents/Assignment.xml)
+### [Assignment](../../src/cf/Documents/Assignment.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Comment` | string(250) | Ghi chú điều phối |
 | `Orders[].Order` | DocumentRef.Order | Đơn trong danh sách chuyên chở |
 
-### [Invoice](../src/cf/Documents/Invoice.xml)
+### [Invoice](../../src/cf/Documents/Invoice.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Status` | EnumRef.InvoiceStatus | Tình trạng thanh toán |
 | `Orders[].Order` | DocumentRef.Order | Đơn được tính tiền |
 
-### [Order](../src/cf/Documents/Order.xml)
+### [Order](../../src/cf/Documents/Order.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Comment` | string(250) | Ghi chú đơn |
 | `Invoice` | DocumentRef.Invoice | Hóa đơn liên kết nếu có |
 
-### [WaybillDetail](../src/cf/Documents/WaybillDetail.xml)
+### [WaybillDetail](../../src/cf/Documents/WaybillDetail.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `Comment` | string(250) | Lý do bắt buộc khi hoàn trả |
 | `ReturnTime` | dateTime | Thời điểm hoàn trả |
 
-### [FreightRateTable](../src/cf/InformationRegisters/FreightRateTable.xml)
+### [FreightRateTable](../../src/cf/InformationRegisters/FreightRateTable.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -123,14 +123,14 @@ Bản cấu hình `5b9176b` có 58 trường do dự án khai báo trong sáu da
 | `UnitRate` | decimal(10,2) | Tài nguyên · Đơn giá trên kg và km |
 | `TierCode` | decimal(3,0) | Chiều · Mã bậc giá |
 
-### [VehicleOperationalStatus](../src/cf/InformationRegisters/VehicleOperationalStatus.xml)
+### [VehicleOperationalStatus](../../src/cf/InformationRegisters/VehicleOperationalStatus.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |
 | `State` | EnumRef.VehicleStatus | Tài nguyên · Trạng thái vận hành |
 | `Vehicle` | CatalogRef.Vehicle | Chiều · Xe được theo dõi |
 
-### [ShipmentStatusByPoint](../src/cf/AccumulationRegisters/ShipmentStatusByPoint.xml)
+### [ShipmentStatusByPoint](../../src/cf/AccumulationRegisters/ShipmentStatusByPoint.xml)
 
 | Trường | Kiểu | Ý nghĩa |
 | --- | --- | --- |

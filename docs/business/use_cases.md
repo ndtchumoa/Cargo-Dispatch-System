@@ -1,6 +1,6 @@
 # Ca sử dụng
 
-Dùng [dữ liệu thử](setup.md) gồm người gửi S, người nhận R, xe X và Y, nhân viên A1 và A2, tuyến A → B → C. Mỗi mã BR tham chiếu [quy tắc nghiệp vụ](business-rules.md). Kiểm tra quyền bằng [tài khoản đúng vai trò](permissions.md).
+Dùng [dữ liệu thử](../guides/setup.md) gồm người gửi S, người nhận R, xe X và Y, nhân viên A1 và A2, tuyến A → B → C. Mỗi mã BR tham chiếu [quy tắc nghiệp vụ](business_rules.md). Kiểm tra quyền bằng [tài khoản đúng vai trò](../technical/permissions.md).
 
 ## UC-01 · Tiếp nhận đơn
 
@@ -30,4 +30,4 @@ Dùng một đơn riêng đã nhận hàng. **Driver** chọn báo trả và nh�
 
 **Director** xem hàng chờ tại B sau UC-03, rồi đối chiếu lại sau UC-04. Hai lượt giao trên hai xe tương ứng một đơn hoàn tất. Sau UC-06, so sánh phí, tổng hóa đơn và số đã thanh toán theo tuyến. Nếu chênh lệch, kiểm tra bộ lọc kỳ báo cáo và đơn vị đếm trước khi kết luận.
 
-[TC-12](../qa/test-plan.md) đo thêm hiệu năng của UC-02 theo kích thước lô. Ghi kết quả từng lần trong [biên bản](../qa/test-results.md).
+[TC-12](../../qa/test_plan.md) đo thêm hiệu năng của UC-02 theo kích thước lô. Ghi kết quả từng lần trong [biên bản](../../qa/test_results.md).

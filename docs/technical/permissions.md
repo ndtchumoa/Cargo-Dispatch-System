@@ -38,8 +38,8 @@ Mỗi cột mô tả một vai trò riêng trong [Rights.xml của từng vai tr
 
 1. [SessionModule](../../src/cf/Ext/SessionModule.bsl) tìm nhân viên chưa đánh dấu xóa theo UserName. Không tìm thấy thì CurrentStaff là tham chiếu rỗng.
 2. [Driver](../../src/cf/Roles/Driver/Ext/Rights.xml) giới hạn đọc phân công theo DeliveryStaff và vận đơn theo Assignment.DeliveryStaff. Quyền xem phân hệ không cấp quyền sửa chứng từ.
-3. [Biểu mẫu phân công](../../src/cf/Documents/Assignment/Forms/DocumentForm/Ext/Form/Module.bsl) gọi [TrackingServices.ChangeWaybillStatus](../../src/cf/CommonModules/TrackingServices/Ext/Module.bsl). Hàm lấy vai trò và nhân viên trước khi bật chế độ đặc quyền. Người không thuộc Dispatcher hoặc Director phải khớp nhân viên được giao.
+3. [Biểu mẫu phân công](../../src/cf/Documents/Assignment/Forms/DocumentForm/Ext/Form/Module.bsl) gọi [TrackingServices.ChangeWaybillStatus](../../src/cf/CommonModules/TrackingServices/Ext/Module.bsl). Hàm kiểm tra vai trò trước khi bật chế độ đặc quyền. Chỉ Dispatcher, Director và Driver được tiếp tục. Với tài xế không kiêm điều phối hoặc giám đốc, máy chủ đọc CurrentStaff sau khi bật đặc quyền và từ chối nếu chưa ánh xạ hoặc không khớp người được giao. Không cấp thêm quyền đọc hoặc ghi trực tiếp cho Driver.
 
 ## Kiểm tra đề xuất
 
-Chạy [TC-10](../../qa/test_plan.md) bằng hai tài khoản chỉ có Driver. Ghi riêng trường hợp vận đơn bị ẩn và trường hợp thao tác bị từ chối. Thử thêm tài khoản chưa gắn nhân viên. Với Accountant, kiểm tra quyền lập hóa đơn và thay đổi AllowReturns ở hai bước riêng. Các quyền trên được đọc từ cấu hình, chưa qua thử nghiệm phiên đăng nhập.
+Chạy [TC-10](../../qa/test_plan.md) bằng hai tài khoản chỉ có Driver. Ghi riêng trường hợp vận đơn bị ẩn và trường hợp thao tác bị từ chối. Thử thêm tài khoản chưa gắn nhân viên. Với Accountant, kiểm tra quyền lập hóa đơn và thay đổi AllowReturns ở hai bước riêng. [TC-10](../../qa/test_results.md) đã xác minh lệnh nhận hàng qua ba phiên Driver. Những quyền còn lại trong ma trận cần xác minh riêng.

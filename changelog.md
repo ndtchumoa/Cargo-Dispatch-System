@@ -6,6 +6,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Added
 
+- [Reproducible demo scenarios and report checks](qa/demo_experiments.md) for batches of 8 and 64 orders.
+
 - [Assignment review](docs/technical/assignment_review.md) and [test evidence](qa/test_results.md) for 15 scenario groups.
 
 - [TC-13 through TC-15](qa/test_plan.md#tc-13) for order inputs, route integrity and clean-clone reproducibility. All 16 proposed requirements now have a test mapping.
@@ -16,7 +18,15 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 - [Architecture, data dictionary, permissions, business rules and use cases](https://github.com/ndtchumoa/Cargo-Dispatch-System/commit/20ba436).
 - Navigation for [project documentation](docs/README.md) and [quality assurance](qa/README.md).
 
+### Fixed
+
+- Preserve same-day return timestamps and check driver ownership without granting direct session parameter access.
+- Count posted trips independently of waybills, report returns at their closing time and include movements in the cutoff second.
+
 ### Changed
+
+- Separate freight and declared value labels, expose waiting and transit weights, and calculate delivery success by vehicle and staff.
+- Simplify BSL comments and retain exported method contracts.
 
 - Validate freight inputs and reject missing, ambiguous or non-positive rates before saving an order.
 

@@ -1,0 +1,18 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560
+0d8d325 + src/cf patch SHA-256 805196C4D3AABCD67164B87E1FD25733AA7254E8E3A63A7579E4ABA3F82DC136
+inclusive cutoff=12/31/2026 1:29:31 AM
+TC-07 pickup
+TC-07 disabled Failed to post "Waybill detail 000000003 dated 12/31/2026 1:29:32 AM"! In transit
+The return flow is disabled (Constant AllowReturns).
+TC-07 disabled balance=1
+TC-07 empty Failed to post "Waybill detail 000000003 dated 12/31/2026 1:29:32 AM"! In transit
+Comment (reason of return) is required.
+TC-07 empty balance=1
+TC-07 return
+TC-07 order=Order 00000000002 dated 10/12/2026 9:00:00 AM fee=25,000 pickup=12/31/2026 1:29:32 AM return=12/31/2026 1:29:32 AM nextAbsent=Yes
+TC-07 Returned Người nhận từ chối stamped=Yes balance=0 billing Row 1: the order is not fully delivered.
+inclusive cutoff=12/31/2026 1:29:32 AM
+inclusive cutoff=12/31/2026 1:29:32 AM
+inclusive cutoff=12/31/2026 1:29:32 AM
+{4,"Shipment.OrderReturned",11}
+{0,0},2,1,2,1,11,W,"Order returned: Người nhận từ chối",8,

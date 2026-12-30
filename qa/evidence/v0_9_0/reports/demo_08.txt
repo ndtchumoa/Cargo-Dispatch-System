@@ -1,0 +1,76 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560
+0d8d325 + src/cf patch SHA-256 805196C4D3AABCD67164B87E1FD25733AA7254E8E3A63A7579E4ABA3F82DC136
+2026-10-31 23:59:59 | threshold 24h | 20261014
+derived totals
+n=8
+orders=8
+delivered=5
+returned=1
+open=2
+deliveredAll=5
+balance=2
+waiting=1
+transit=1
+backlog=1
+waitingKg=400
+transitKg=400
+busy=1
+overload=0
+trips=18
+km=1890
+legs=16
+returns=1
+bills=4
+fee=1772000
+declared=71400000
+total=73172000
+paid=0
+unpaid=73172000
+1C excerpts
+d7run8
+guard Enable returns before generating the demo history.
+generate ms=1,708
+Created 8 orders, failed 0.
+repeat Demo data already exists in this period. Nothing was created.
+order=Order 00000000001 dated 8/3/2026 6:00:00 AM state=Delivered kg=200 fee=160,000 balance=0 deliveredAll=Yes invoice=No
+order=Order 00000000002 dated 8/4/2026 6:00:00 AM state=Delivered kg=400 fee=320,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000003 dated 8/5/2026 6:00:00 AM state=Delivered kg=150 fee=72,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000004 dated 8/6/2026 6:00:00 AM state=Delivered kg=800 fee=480,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000005 dated 8/7/2026 6:00:00 AM state=Delivered kg=300 fee=900,000 balance=0 deliveredAll=Yes invoice=Yes
+order=Order 00000000006 dated 8/8/2026 6:00:00 AM state=Returned kg=150 fee=120,000 balance=0 deliveredAll=No invoice=No
+order=Order 00000000007 dated 8/9/2026 6:00:00 AM state=In transit kg=400 fee=192,000 balance=1 deliveredAll=No invoice=No
+order=Order 00000000008 dated 8/10/2026 6:00:00 AM state=In transit kg=400 fee=1,200,000 balance=1 deliveredAll=No invoice=No
+waybill=Order 00000000006 dated 8/8/2026 6:00:00 AM state=Returned truck=Truck2 picked=8/8/2026 8:02:30 AM returned=8/8/2026 10:10:00 AM overload=No
+vehicle=V1 catalog=Active operational=Active
+vehicle=V2 catalog=Active operational=Active
+vehicle=V3 catalog=Active operational=Active
+vehicle=V4 catalog=Active operational=Active
+vehicle=V5 catalog=Active operational=In transit
+vehicle=V6 catalog=Active operational=
+vehicle=V7 catalog=Active operational=
+vehicle=V8 catalog=Active operational=
+vehicle=V9 catalog=Active operational=
+vehicle=V10 catalog=Active operational=Active
+vehicle=V11 catalog=Active operational=Active
+vehicle=V12 catalog=Active operational=Active
+vehicle=V13 catalog=Active operational=Active
+vehicle=V14 catalog=Active operational=Active
+vehicle=V15 catalog=Maintenance operational=
+vehicle=V16 catalog=Inactive operational=
+GoodsAtTransshipmentPoints dataset rows=2
+Point=D NextPoint=E RouteSegment=Leg2 OrderRef=Order 00000000007 dated 8/9/2026 6:00:00 AM AssignmentRef= Quantity=1 WeightKg=400 WaitingWeight=400 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=2,008.124722 BacklogFlag=1
+Point=E NextPoint=G RouteSegment=Leg3 OrderRef=Order 00000000008 dated 8/10/2026 6:00:00 AM AssignmentRef=Assignment 000000018 dated 8/10/2026 10:35:00 AM Quantity=1 WeightKg=400 WaitingWeight=0 TransitWeight=400 StateText=In transit WaitingFlag=0 InTransitFlag=1 WaitingHours=0 BacklogFlag=0
+GoodsAtTransshipmentPoints report rows=71
+render  Total 2 1 1 1 800 400 400 3,449.61
+GoodsAtTransshipmentPoints ms=238
+VehicleAndStaffPerformance dataset rows=35
+Vehicle=Truck2 DeliveryStaff=Staff15 AssignmentRef=Assignment 000000014 dated 8/8/2026 7:47:30 AM WaybillRef=Waybill detail 000000014 dated 8/8/2026 8:02:30 AM WaybillStatus=Returned RouteSegment=Leg2 EventTime=8/8/2026 10:10:00 AM EventMonth=8/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=150 TransitMinutes=0
+VehicleAndStaffPerformance report rows=81
+render  Total 18 17 16 1 5.88 94.12 1,890 5,650 72.13
+ByStaff rows=97
+VehicleAndStaffPerformance ms=312
+RevenueByRoute dataset rows=4
+RevenueByRoute report rows=76
+render  Total Total 4 4 1,772,000.00 71,400,000.00 73,172,000 73,172,000
+RevenueByRoute ms=159
+done

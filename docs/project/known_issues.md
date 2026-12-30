@@ -5,8 +5,8 @@
 | Chủ đề | Ảnh hưởng | Cách xác minh hoặc đóng |
 | --- | --- | --- |
 | Khoản phải thu | Chưa có cơ sở chốt tổng tiền kỳ vọng cho FR-11 | Duyệt [ADR-002](../decisions/adr_002_invoice_amount_policy.md), đối chiếu TC-09 |
-| Quyền tài xế | Driver gặp lỗi đọc CurrentStaff kể cả trên phiếu của mình | Kiểm tra quyền tham số phiên và chạy lại TC-10 |
-| Hoàn trả | Trả trong ngày bị chặn do mất phần giờ | Đối chiếu ReturnTime và PickupTime, thử lại TC-07 và TC-15 |
+| Quyền tài xế | TC-10 đã đạt ở lớp dịch vụ, chưa kiểm tra đủ biểu mẫu | Xác minh danh sách và lệnh trên giao diện theo từng vai trò |
+| Hoàn trả | TC-07 đạt với dữ liệu mới. Ngày trả cũ có thể thiếu giờ | Sao lưu và kiểm tra dữ liệu lịch sử trước khi cập nhật. TC-15 đã đạt trên clone sạch |
 | Phân công | Sửa tải sau ghi sổ và xe có trạng thái mâu thuẫn | [Rà soát và kiểm tra lại](../technical/assignment_review.md) |
 | Cạnh tranh khi ghi | Kiểm tra tuần tự chưa chứng minh an toàn khi hai phiên tranh cùng tài nguyên | Chạy TC-11, bổ sung ca ghi lặp vận đơn theo [ADR-001](../decisions/adr_001_shipment_tracking_model.md) |
 | Dữ liệu mô phỏng | [DemoData](../../src/cf/CommonModules/DemoData/Ext/Module.bsl) dừng khi kỳ đã có đơn. Sau một lô thành công một phần, chạy lại có thể không tạo các đơn thiếu | Giữ kết quả lô, tái lập trên infobase thử mới với cùng dữ liệu nền |

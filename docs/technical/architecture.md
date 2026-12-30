@@ -30,7 +30,7 @@ flowchart TD
 | Báo cáo | Đơn vị quan sát | Lưu ý |
 | --- | --- | --- |
 | [GoodsAtTransshipmentPoints](../../src/cf/Reports/GoodsAtTransshipmentPoints.xml) | Vị trí đơn theo chặng | Phân công rỗng biểu thị hàng chờ. |
-| [VehicleAndStaffPerformance](../../src/cf/Reports/VehicleAndStaffPerformance.xml) | Lượt vận chuyển theo xe và nhân viên | Một đơn có thể đóng góp nhiều lượt. |
+| [VehicleAndStaffPerformance](../../src/cf/Reports/VehicleAndStaffPerformance.xml) | Chuyến và lượt theo xe hoặc nhân viên | Một phiếu tính một chuyến. Mỗi vận đơn đóng tính một lượt [theo cách đối soát](../../qa/demo_experiments.md). |
 | [RevenueByRoute](../../src/cf/Reports/RevenueByRoute.xml) | Đơn trên hóa đơn theo tuyến | Tách phí vận chuyển khỏi tổng lập hóa đơn. |
 
 Xem [ma trận quyền](permissions.md) để phân biệt quyền trực tiếp với lệnh xử lý qua mô-đun. Xem [hướng dẫn dựng bản thử](../guides/setup.md) trước khi tái hiện luồng.

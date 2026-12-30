@@ -14,7 +14,25 @@ Môi trường Windows, 1C:Enterprise Training 8.3.25.1560. Designer đọc bả
 
 Nhật ký thô được giữ ngoài Git. Kiểm tra cấu hình chưa bao gồm thao tác giao diện, quyền thực tế, in biểu mẫu hay chạy dữ liệu mô phỏng.
 
-## Kiểm thử nghiệp vụ và khả năng tái lập
+## Kiểm tra lại hoàn trả, tài xế và tái lập
+
+**31/12/2026 · Windows · 1C:Enterprise Training 8.3.25.1560 · UTC+7.** TC-07, TC-10 và TC-15 đều đạt khi chạy lại từ commit cục bộ `60c277a`. Lượt này chỉ đánh giá ba nhóm, không thay tỷ lệ của lần chạy đầu.
+
+Trước commit, dùng bản clone sạch tại `0d8d32553f9122fc6428952c999f4c6c7e07f03f`. Áp dụng riêng phần chênh lệch src/cf vào thư mục tạm ngoài clone. SHA-256 của bản vá từ `git diff --binary HEAD -- src/cf` là `805196C4D3AABCD67164B87E1FD25733AA7254E8E3A63A7579E4ABA3F82DC136`. Designer kiểm tra cấu hình chưa gắn công cụ thử. Bản thử khác dùng OnStart và thủ tục BSL tạm trong DemoData. Chứng từ và báo cáo chạy trên infobase tệp riêng, dữ liệu giả. Điều phối viên kiêm quản trị chuẩn bị và đối soát. Tài khoản Driver đăng nhập độc lập qua thin client. Kiểm tra lời gọi nghiệp vụ phía máy chủ, chưa thao tác toàn bộ giao diện.
+
+| Biến thể | Trạng thái | Đối chiếu khi chạy lại | Bằng chứng |
+| --- | --- | --- | --- |
+| TC-07.A | Passed | Nhận và trả cùng ngày, lưu giờ và lý do, phát sinh Shipment.OrderReturned, không tạo chặng sau, số dư 0. Hóa đơn bị từ chối. | [Hoàn trả](evidence/v0_9_0/tc_07/tc_07_retest.txt) |
+| TC-07.B | Passed | Tắt AllowReturns hoặc bỏ lý do đều chặn ghi, số dư vẫn 1. | [Kiểm tra từ chối](evidence/v0_9_0/tc_07/tc_07_retest.txt) |
+| TC-10.A | Passed | A2 bị từ chối, chưa có vận đơn. A1 nhận được đúng một vận đơn, số dư 1. | [Tài xế](evidence/v0_9_0/tc_10/tc_10_retest.txt) |
+| TC-10.B | Passed | Driver chưa gắn nhân viên nhận thông báo từ chối có kiểm soát. Đơn vẫn chờ, 0 vận đơn. | [Chưa ánh xạ](evidence/v0_9_0/tc_10/tc_10_retest.txt) |
+| TC-15.A | Passed | Hai chặng giao và một lượt trả, một hóa đơn 2.025.000 VND. Báo cáo hàng mở về 0 ngay tại giây hoàn trả. | [Clone sạch](evidence/v0_9_0/tc_15/tc_15_clean_clone.txt) · [Trước commit](evidence/v0_9_0/tc_15/tc_15_retest.txt) |
+
+Lần xác nhận cuối dùng `git clone --no-local` từ nhánh cục bộ tại `60c277a1634e631680b15cb545efb2c8281a5b15`. Nạp trực tiếp src/cf từ clone vào infobase rỗng, kiểm tra ba ngữ cảnh rồi gắn công cụ thử từ thư mục ngoài clone. Không áp dụng bản vá. [Nhật ký sáu bước](evidence/v0_9_0/tc_15/tc_15_clean_clone.txt) ghi hai đơn, các phiên Driver, bảng in, hai lượt giao, một lượt trả và ba báo cáo. Thư mục clone sạch trước và sau khi chạy.
+
+Xem [thiết kế và số liệu 8/64 đơn](demo_experiments.md) để kiểm tra báo cáo theo tuyến, xe, nhân viên và điểm trung chuyển. TC-11 vẫn bị giới hạn phiên ở lần chạy trước. Hai rủi ro đề xuất TC-03.F và TC-04.E chưa được xử lý.
+
+## Lịch sử kiểm thử trước sửa
 
 **Ngày 31/12/2026 (UTC+7) · 11 Passed, 3 Failed, 1 Blocked.** Đã có kết luận cho 14/15 nhóm. Tỷ lệ đạt 11/14 = 78,57%. TC-11 chưa chạy được đồng thời. Chưa đủ điều kiện nghiệm thu.
 

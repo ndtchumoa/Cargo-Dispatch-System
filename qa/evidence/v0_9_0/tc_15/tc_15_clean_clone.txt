@@ -1,0 +1,130 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560
+git clone --no-local | feat/freight-validation
+HEAD 60c277a1634e631680b15cb545efb2c8281a5b15
+git status --porcelain before and after: empty
+CREATEINFOBASE exit 0
+LoadConfigFromFiles + UpdateDBCfg exit 0
+Configuration successfully updated
+CheckConfig -Server -ThinClient -ExternalConnection exit 0
+No errors found
+test-only runner added after clean validation
+Configuration successfully updated
+No errors found
+q8seed
+TC-15 order=Order 00000000001 dated 10/12/2026 9:00:00 AM fee=25,000
+done
+q8other
+RP-12 driver reports=No/No/No
+TC-10 actor=A2 driver=Yes dispatcher=No
+TC-10 pickup=You can only handle your own assignments.
+done
+q8audit2
+TC-10 status=Pending processing count=0 balance=0
+done
+q8unmapped
+RP-12 driver reports=No/No/No
+TC-10 actor=NoStaff driver=Yes dispatcher=No
+TC-10 pickup=You can only handle your own assignments.
+done
+q8audit0
+TC-10 status=Pending processing count=0 balance=0
+done
+q8own
+RP-12 driver reports=No/No/No
+TC-10 actor=A1 driver=Yes dispatcher=No
+TC-10 pickup=OK
+done
+q8audit1
+TC-10 status=In transit count=1 balance=1
+done
+q8flow
+TC-05 delivered
+TC-05 repeat OK
+inclusive cutoff=12/31/2026 1:32:39 AM
+GoodsAtTransshipmentPoints dataset rows=1
+Point=B NextPoint=C RouteSegment=Leg2 OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM AssignmentRef= Quantity=1 WeightKg=100 WaitingWeight=100 TransitWeight=0 StateText=Waiting at point WaitingFlag=1 InTransitFlag=0 WaitingHours=0 BacklogFlag=0
+GoodsAtTransshipmentPoints report rows=70
+render  Data parameters: As of (blank for current time):
+render  Threshold hours: 24
+render  Point Total Total Total Total Total Total Total Total
+render  Point Quantity Waiting orders Orders in transit Overdue orders Weight kg Waiting weight (kg) In transit (kg) Total waiting hours
+render  B 1 1 100 100
+render  Total 1 1 100 100
+TC-05 In transit next=Pending processing pending=Yes balance=1 count=1
+TC-08 incomplete Row 1: the order is not fully delivered.
+TC-06 pickup
+TC-06 delivered
+TC-06 Delivered balance=0 eligible=Yes
+TC-08 other customer Row 1: the Sender differs from the invoice Customer.
+TC-08 duplicate Row 1: the order is already invoiced.  link=Yes
+TC-09 edit A paid invoice cannot be changed or deleted.
+TC-09 Paid rows=1 fee=25,000 total=2,025,000
+TC-09 print rows=25
+cell Paid
+cell Paid
+cell 25,000
+cell 25,000
+cell 2,000,000
+cell 2,000,000
+cell 2,025,000
+cell 2,025,000
+cell 25,000
+cell 25,000
+cell 25,000
+cell 2,000,000
+cell 2,000,000
+cell 2,000,000
+cell 2,025,000
+cell 2,025,000
+cell 2,025,000
+TC-07 pickup
+TC-07 disabled Failed to post "Waybill detail 000000003 dated 12/31/2026 1:32:40 AM"! In transit
+The return flow is disabled (Constant AllowReturns).
+TC-07 disabled balance=1
+TC-07 empty Failed to post "Waybill detail 000000003 dated 12/31/2026 1:32:40 AM"! In transit
+Comment (reason of return) is required.
+TC-07 empty balance=1
+TC-07 return
+TC-07 order=Order 00000000002 dated 10/12/2026 9:00:00 AM fee=25,000 pickup=12/31/2026 1:32:40 AM return=12/31/2026 1:32:40 AM nextAbsent=Yes
+TC-07 Returned Người nhận từ chối stamped=Yes balance=0 billing Row 1: the order is not fully delivered.
+inclusive cutoff=12/31/2026 1:32:40 AM
+RevenueByRoute dataset rows=1
+Route=AC InvoiceRef=Invoice 000000001 dated 10/12/2026 9:00:00 AM InvoiceStatus=Paid InvoiceTime=12/31/2026 1:32:40 AM InvoiceMonth=12/1/2026 12:00:00 AM OrderRef=Order 00000000001 dated 10/12/2026 9:00:00 AM OrderFlag=1 PaidFlag=1 ShippingRevenue=25,000 DeclaredValue=2,000,000 InvoicedAmount=2,025,000 PaidAmount=2,025,000 UnpaidAmount=0
+RevenueByRoute report rows=71
+render  Data parameters: End date: 12/31/2099 12:00:00 AM
+render  Start date: 1/1/2026 12:00:00 AM
+render  Route Route Total Total Total Total Total Total Total Total
+render  Invoice ref Invoice status Orders Invoices count Freight revenue (VND) Declared value (VND) Invoice total including declared value (VND) Paid amount Unpaid amount Collection rate
+render  AC AC 1 1 25,000.00 2,000,000.00 2,025,000 2,025,000 100
+render  Invoice 000000001 dated 10/12/2026 9:00:00 AM Paid 25,000.00 2,025,000
+render  Total Total 1 1 25,000.00 2,000,000.00 2,025,000 2,025,000 100
+inclusive cutoff=12/31/2026 1:32:40 AM
+VehicleAndStaffPerformance dataset rows=6
+Vehicle=V1 DeliveryStaff=A1 AssignmentRef=Assignment 000000001 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000001 dated 12/31/2026 1:32:35 AM WaybillStatus=Delivered RouteSegment=Leg1 EventTime=12/31/2026 1:32:39 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 PlannedKm=0 AssignmentsCount=0 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+Vehicle=V2 DeliveryStaff=A2 AssignmentRef=Assignment 000000002 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000002 dated 12/31/2026 1:32:39 AM WaybillStatus=Delivered RouteSegment=Leg2 EventTime=12/31/2026 1:32:40 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=1 ReturnedFlag=0 PlannedKm=0 AssignmentsCount=0 WeightDelivered=100 WeightReturned=0 TransitMinutes=0
+Vehicle=V3 DeliveryStaff=A3 AssignmentRef=Assignment 000000003 dated 10/12/2026 9:00:00 AM WaybillRef=Waybill detail 000000003 dated 12/31/2026 1:32:40 AM WaybillStatus=Returned RouteSegment=Leg1 EventTime=12/31/2026 1:32:40 AM EventMonth=12/1/2026 12:00:00 AM WaybillFlag=1 DeliveredFlag=0 ReturnedFlag=1 PlannedKm=0 AssignmentsCount=0 WeightDelivered=0 WeightReturned=100 TransitMinutes=0
+Vehicle=V1 DeliveryStaff=A1 AssignmentRef=Assignment 000000001 dated 10/12/2026 9:00:00 AM WaybillRef= WaybillStatus= RouteSegment=Leg1 EventTime=10/12/2026 9:00:00 AM EventMonth=10/1/2026 12:00:00 AM WaybillFlag=0 DeliveredFlag=0 ReturnedFlag=0 PlannedKm=20 AssignmentsCount=1 WeightDelivered=0 WeightReturned=0 TransitMinutes=0
+Vehicle=V2 DeliveryStaff=A2 AssignmentRef=Assignment 000000002 dated 10/12/2026 9:00:00 AM WaybillRef= WaybillStatus= RouteSegment=Leg2 EventTime=10/12/2026 9:00:00 AM EventMonth=10/1/2026 12:00:00 AM WaybillFlag=0 DeliveredFlag=0 ReturnedFlag=0 PlannedKm=30 AssignmentsCount=1 WeightDelivered=0 WeightReturned=0 TransitMinutes=0
+Vehicle=V3 DeliveryStaff=A3 AssignmentRef=Assignment 000000003 dated 10/12/2026 9:00:00 AM WaybillRef= WaybillStatus= RouteSegment=Leg1 EventTime=10/12/2026 9:00:00 AM EventMonth=10/1/2026 12:00:00 AM WaybillFlag=0 DeliveredFlag=0 ReturnedFlag=0 PlannedKm=20 AssignmentsCount=1 WeightDelivered=0 WeightReturned=0 TransitMinutes=0
+VehicleAndStaffPerformance report rows=74
+render  VEHICLE AND STAFF PERFORMANCE
+render  Data parameters: End date: 12/31/2099 12:00:00 AM
+render  Start date: 1/1/2026 12:00:00 AM
+render  Vehicle Total Total Total Total Total Total Total Total Total
+render  Vehicle Posted trips Closed waybills Deliveries Returns Return rate Successful deliveries (%) Planned distance (km) Weight delivered Avg transit minutes
+render  V3 1 1 1 100 20
+render  V2 1 1 1 100 30 100
+render  V1 1 1 1 100 20 100
+render  Total 3 3 2 1 33.33 66.67 70 200
+ByStaff rows=97
+inclusive cutoff=12/31/2026 1:32:40 AM
+GoodsAtTransshipmentPoints dataset rows=0
+GoodsAtTransshipmentPoints report rows=69
+render  Data parameters: As of (blank for current time):
+render  Threshold hours: 24
+render  Point Total Total Total Total Total Total Total Total
+render  Point Quantity Waiting orders Orders in transit Overdue orders Weight kg Waiting weight (kg) In transit (kg) Total waiting hours
+render  Total
+done
+{4,"Shipment.OrderReturned",15}
+{0,0},2,1,3,1,15,W,"Order returned: Người nhận từ chối",8,

@@ -6,6 +6,7 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Added
 
+- [TC-13 through TC-15](qa/test_plan.md#tc-13) for order inputs, route integrity and clean-clone reproducibility. All 16 proposed requirements now have a test mapping.
 - [Requirements](docs/project/requirements.md), [traceability](qa/traceability_matrix.md), [acceptance review](qa/acceptance_report.md), role-based guides and [decision records](docs/README.md).
 
 - [Initial configuration](https://github.com/ndtchumoa/Cargo-Dispatch-System/commit/5b9176b) with 124 XML files, 30 BSL modules and five PNG assets.

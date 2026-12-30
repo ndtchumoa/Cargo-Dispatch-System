@@ -4,8 +4,8 @@ Các quy tắc dưới đây mô tả mã tại `5b9176b`. Cột cuối dẫn đ
 
 | Mã | Điều kiện và hành vi | Kiểm tra |
 | --- | --- | --- |
-| BR-01 | [Order](../../src/cf/Documents/Order/Ext/ObjectModule.bsl) mới phải ở PendingProcessing. Người gửi và nhận khác nhau, còn hiệu lực. Khối lượng dương, giá trị khai báo không âm. | Thử cùng khách và khối lượng 0. |
-| BR-02 | [FreightRates](../../src/cf/CommonModules/FreightRates/Ext/Module.bsl) kiểm tra tuyến có chặng, số thứ tự liên tục từ 1, chiều dài dương, điểm đầu khác điểm cuối và nối đúng điểm giữa hai chặng. Đơn mới dùng tuyến Active. | Thử A → B rồi C → D. |
+| BR-01 | [Order](../../src/cf/Documents/Order/Ext/ObjectModule.bsl) mới phải ở PendingProcessing. Người gửi và nhận khác nhau, còn hiệu lực. Khối lượng dương, giá trị khai báo không âm. | [TC-13](../../qa/test_plan.md#tc-13) |
+| BR-02 | [FreightRates](../../src/cf/CommonModules/FreightRates/Ext/Module.bsl) kiểm tra tuyến có chặng, số thứ tự liên tục từ 1, chiều dài dương, điểm đầu khác điểm cuối và nối đúng điểm giữa hai chặng. Đơn mới dùng tuyến Active. | [TC-14](../../qa/test_plan.md#tc-14) |
 | BR-03 | Tra giá theo ngày trên cả hai khoảng khối lượng và cự ly, gồm cận dưới và loại cận trên. Phải khớp đúng một mức. Làm tròn khối lượng × tổng chiều dài × đơn giá tới số nguyên. | TC-01, TC-02 |
 | BR-04 | [Assignment](../../src/cf/Documents/Assignment/Ext/ObjectModule.bsl) không nhận dòng trùng đơn. Khi ghi sổ cần có xe, nhân viên, ca và ít nhất một đơn. Tổng tải được bằng sức chở, không được vượt. | TC-03 |
 | BR-05 | Xe phải Active và chưa bận vận chuyển. Nhân viên không được trùng ca. [DispatchRules](../../src/cf/CommonModules/DispatchRules/Ext/Module.bsl) nhận MorningShift hoặc AfternoonShift. | TC-04, TC-11 |

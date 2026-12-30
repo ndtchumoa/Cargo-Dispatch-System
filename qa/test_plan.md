@@ -20,6 +20,9 @@ Dựng [dữ liệu nền](../docs/guides/setup.md). Khôi phục trạng thái 
 | TC-10 | Giới hạn thao tác tài xế | UC-03, BR-07 | Critical | Phân quyền | Hai tài khoản Driver độc lập |
 | TC-11 | Ngăn ghi trùng | UC-02, UC-06, BR-05, BR-11 | Critical | Đồng thời | Hai phiên trên cùng bản thử |
 | TC-12 | Đo chi phí ghi sổ | UC-02, BR-04 | Medium | Hiệu năng | Lô đơn độc lập, đủ tải |
+| TC-13 | Kiểm tra đầu vào đơn | FR-01, UC-01, BR-01 | High | Biên, từ chối | Khách hàng và bảng giá mẫu ngày D |
+| TC-14 | Kiểm tra trạng thái và cấu trúc tuyến | FR-02, UC-01, BR-02 | High | Toàn vẹn, từ chối | Tuyến thử riêng cho mỗi biến thể |
+| TC-15 | Tái lập từ Git | NFR-04, UC-01 đến UC-07 | Critical | Tái lập, xuyên suốt | Commit xác định, môi trường thử mới |
 
 ## Thực hiện
 
@@ -37,5 +40,60 @@ Dựng [dữ liệu nền](../docs/guides/setup.md). Khôi phục trạng thái 
 | TC-10 | Đăng nhập A2 chỉ có vai trò Driver, sửa vận đơn của A1. Sau đó thử bằng A1 | A2 bị từ chối, A1 thực hiện được chuyển trạng thái hợp lệ. |
 | TC-11 | Hai phiên cùng ghi sổ phân công cho X. Lặp lại với hai hóa đơn cho cùng một đơn | Mỗi cặp chỉ có một lần thành công. Kiểm tra lại trạng thái xe, hai chứng từ và liên kết đơn. |
 | TC-12 | Thử 10, 100, 500 đơn khác nhau mỗi đơn 1 kg. Lặp 20 lần mỗi cỡ, đặt lại dữ liệu giữa lần chạy | Ghi số truy vấn, trung vị và p95 thời gian ghi. Chưa đặt ngưỡng đạt về tốc độ. |
+| [TC-13](#tc-13) | Thử đơn hợp lệ, khách hàng sai và các biên giá trị. | Chỉ đơn hợp lệ được lưu ở trạng thái chờ. |
+| [TC-14](#tc-14) | Thử tuyến chuẩn, ngừng hoạt động và sai cấu trúc. | Chỉ tuyến hợp lệ được dùng cho đơn mới. |
+| [TC-15](#tc-15) | Dựng bản thử từ Git và chạy hai luồng thử nhanh. | Cấu hình hợp lệ, giao và trả hàng đúng, bản clone sạch. |
 
 Lưu mã commit, phiên bản nền tảng, vai trò, dữ liệu, kết quả thực tế và bằng chứng vào [biên bản](test_results.md). Nếu môi trường giới hạn số phiên hoặc dung lượng, đánh dấu bị chặn và ghi rõ lý do.
+
+## Hướng dẫn chi tiết cho TC-13 đến TC-15
+
+Chỉ dùng infobase thử biệt lập được phép ghi. Mỗi biến thể của TC-13 và TC-14 bắt đầu từ dữ liệu nền sạch. Ghi số bản ghi trước và sau khi tải lại, giá trị thực tế của trường, điểm bị chặn và thông báo đã ẩn thông tin cá nhân. Chạy cả biến thể hợp lệ để loại trừ lỗi quyền hoặc thiếu bảng giá. Ghi từng biến thể trong phần ghi chú của [biên bản](test_results.md), không tính thành mã TC riêng.
+
+### TC-13
+
+**FR-01 · Tiếp nhận đơn.** Đăng nhập bằng `OrderIntakeClerk`. Dùng đơn mới ngày D, S gửi R, tuyến A → B → C hoạt động, 100 kg, giá trị khai báo 0 VND. Chỉ thay trường nêu trong mỗi dòng. Nhập dữ liệu, thử lưu nếu giao diện cho phép rồi mở lại danh sách đơn.
+
+| Biến thể | Thay đổi | Kết quả mong đợi |
+| --- | --- | --- |
+| A | Giữ dữ liệu nền | Thêm đúng một đơn `PendingProcessing`, cước 25.000 VND, chưa liên kết hóa đơn. |
+| B | Chọn S làm người nhận | Từ chối vì hai bên trùng nhau. |
+| C | Lần lượt bỏ trống người gửi, người nhận trong hai lượt riêng | Mỗi lượt chặn trường bắt buộc tương ứng. |
+| D | Đặt khối lượng bằng 0 kg | Từ chối vì khối lượng phải dương. |
+| E | Nhập −0,01 kg | Không chấp nhận khối lượng âm. |
+| F | Nhập giá trị khai báo −1 VND | Không chấp nhận giá trị âm. |
+| G | Dùng khách hàng đã đánh dấu xóa làm người gửi rồi người nhận, mỗi lượt một bên | Không cho chọn hoặc không cho lưu với khách hàng này. |
+
+Với B–G, số đơn không tăng và không phát sinh chứng từ liên quan. [Metadata Order](../src/cf/Documents/Order.xml) giới hạn hai trường số ở miền không âm. Nếu giao diện đổi dấu hoặc chuẩn hóa giá trị, ghi rõ giá trị thực sau nhập và dừng trước khi ghi giá trị đã đổi. Không suy ra rằng [kiểm tra khi lưu](../src/cf/Documents/Order/Ext/ObjectModule.bsl) đã chạy.
+
+### TC-14
+
+**FR-02 · Tính hợp lệ của tuyến.** Dùng tài khoản thử có quyền quản lý tuyến để chuẩn bị từng tuyến riêng. Mẫu chuẩn là `Active`, chặng 1 A → B dài 20 km, chặng 2 B → C dài 30 km. Thay đúng điều kiện cần thử. Nếu lưu được dữ liệu tuyến, dùng tài khoản tiếp nhận tạo đơn S → R ngày D, 100 kg, giá trị khai báo 0 VND trên tuyến vừa tạo.
+
+| Biến thể | Dữ liệu tuyến | Kết quả mong đợi |
+| --- | --- | --- |
+| A | Tuyến chuẩn | Lưu được đơn chờ, tổng cự ly 50 km và cước 25.000 VND. |
+| B | Tuyến chuẩn chuyển sang `Suspended` | Không thể chọn hoặc lưu đơn với tuyến ngừng hoạt động. |
+| C | Tuyến không có chặng | Không chấp nhận tuyến rỗng cho đơn mới. |
+| D | Chặng 2 bắt đầu ở điểm X1 khác B, kết thúc tại C | Từ chối vì đứt đoạn. Tạo trước điểm thử X1 khác B và C. |
+| E | Hai chặng cùng số 1 | Từ chối số thứ tự trùng trong cùng tuyến. |
+| F | Thử riêng dãy 2, 3 và dãy 1, 3 | Chặn tuyến không bắt đầu từ 1 hoặc bị khuyết số thứ tự. |
+| G | Lần lượt đặt chiều dài chặng 2 bằng 0 và −1 km | Chặn chiều dài không dương. |
+| H | Chặng 2 là B → B | Chặn chặng có điểm đầu trùng điểm cuối. |
+
+Với B–H, không phát sinh đơn trên tuyến sai. Khi [RouteSegment](../src/cf/Catalogs/RouteSegment/Ext/ObjectModule.bsl) từ chối, kiểm tra dữ liệu chặng cũ không đổi và kết thúc lượt đó. Không tiếp tục với tuyến cũ còn hợp lệ. Nếu tuyến sai lưu được, kiểm tra bước chọn tuyến và [kiểm tra tính liên tục khi ghi đơn](../src/cf/CommonModules/FreightRates/Ext/Module.bsl). Ghi rõ lớp đã kiểm tra, không bỏ qua ràng buộc để tạo dữ liệu sai.
+
+### TC-15
+
+**NFR-04 · Tái lập từ Git.** Chuẩn bị quyền đọc kho, commit được duyệt, 1C:Enterprise Training 8.3.25.1560 và thư mục thử mới. Không dùng lại infobase, dữ liệu sao lưu hoặc tài khoản của môi trường gốc.
+
+| Bước | Thực hiện | Điều kiện đạt và bằng chứng |
+| --- | --- | --- |
+| 1 | Theo [hướng dẫn triển khai](../docs/guides/deployment.md), clone vào nơi trống và chọn commit. | `git rev-parse HEAD` khớp commit dự kiến, `git status --porcelain` rỗng. Ghi mã commit và phiên bản nền tảng. |
+| 2 | Tạo infobase trống, nạp `src/cf`, cập nhật cấu trúc và chạy CheckConfig theo [setup](../docs/guides/setup.md). | Mỗi bước trả mã 0, cập nhật thành công, không có lỗi cấu hình ở Server, ThinClient và ExternalConnection. Lưu log đã lọc. |
+| 3 | Mở ứng dụng, cấu hình tài khoản thử theo [ma trận quyền](../docs/technical/permissions.md), gắn A1, A2 với đúng người dùng. Tạo danh mục và bảng giá mẫu. | Đăng nhập được theo vai trò. Tạo hai đơn riêng 100 kg ngày D, mỗi đơn có cước 25.000 VND. Ghi hai mã đơn. |
+| 4 | Với đơn thứ nhất, thực hiện [luồng giao thành công](../docs/guides/user_guide.md) trên X và Y, lập hóa đơn, thanh toán giả lập và xem bản in. | Tại B có một vận đơn chờ. Tại C đơn Delivered, số dư 0. Hóa đơn Paid, tổng khớp bản in và báo cáo theo công thức của commit. |
+| 5 | Với đơn thứ hai, dùng xe và ca còn trống, bật hoàn trả trên bản thử, ghi sổ phân công, nhận hàng, nhập lý do và trả hàng. Thử thêm đơn vào hóa đơn mới. | Đơn Returned có thời điểm và lý do, không còn số dư mở, không thể lập hóa đơn. Lưu bằng chứng của cả hai luồng. |
+| 6 | Tạo ba báo cáo theo cùng kỳ, đối chiếu số đơn, lượt giao, lượt trả và tiền. Kiểm tra lại trạng thái Git. | Hai đơn riêng, hai lượt giao thành công và một lượt trả trong bộ mẫu cô lập. Chỉ đơn giao đủ có hóa đơn. Không phát sinh thay đổi trong bản clone. |
+
+Chỉ ghi `Passed` khi cả sáu bước đạt trong cùng lần dựng mới. Nếu thiếu quyền, công cụ hoặc dữ liệu khiến không thể chạy, ghi `Blocked` kèm bước và lý do. Nếu kết quả thực tế sai, ghi `Failed` và giữ bằng chứng. Không dùng kết quả nạp cấu hình trước đây thay cho lần chạy này. TC-15 xác minh khả năng tái lập, không phê duyệt [chính sách tài chính](../docs/decisions/adr_002_invoice_amount_policy.md).

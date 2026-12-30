@@ -4,8 +4,8 @@
 
 | Yêu cầu | Ca sử dụng | Quy tắc | Kiểm thử | Điểm cần lưu ý |
 | --- | --- | --- | --- | --- |
-| FR-01 | UC-01 | BR-01 | — | Chưa có ca riêng cho dữ liệu sai. |
-| FR-02 | UC-01 | BR-02 | — | Cần thử tuyến đứt đoạn và số thứ tự trùng. |
+| FR-01 | UC-01 | BR-01 | TC-13 | [Đầu vào đơn](test_plan.md#tc-13), phân biệt chặn tại trường và khi lưu. |
+| FR-02 | UC-01 | BR-02 | TC-14 | [Tuyến và chặng](test_plan.md#tc-14), ghi lại bước từ chối. |
 | FR-03 | UC-01 | BR-03 | TC-01, TC-02 | Chưa thử khoảng trống hoặc chồng giá. |
 | FR-04 | UC-02 | BR-04, BR-05 | TC-03, TC-04 | Cần thêm dòng đơn trùng. |
 | FR-05 | UC-03, UC-04 | BR-06, BR-07, BR-08 | TC-05, TC-06, TC-10 | Chưa thử nhận chặng sau quá sớm. |
@@ -19,10 +19,10 @@
 | NFR-01 | UC-03 | BR-07 | TC-10 | Cần thêm tài khoản chưa ánh xạ. |
 | NFR-02 | UC-02, UC-06 | BR-05, BR-11 | TC-11 | Cần hai phiên độc lập. |
 | NFR-03 | UC-02 | BR-04 | TC-12 | Chưa có mốc đo ban đầu. |
-| NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07 | — | — | Kiểm tra kỹ thuật và thử nhanh nằm ngoài 12 ca. |
+| NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07 | — | TC-15 | [Tái lập từ Git](test_plan.md#tc-15) và hai luồng thử nhanh. Không có BR riêng cho quy trình dựng môi trường. |
 
 ## Cách sử dụng
 
 - Trước khi thay đổi, tìm các dòng chứa quy tắc liên quan và lấy hợp các mã TC để chọn ca hồi quy. Ví dụ thay đổi BR-12 cần xem FR-10, FR-11 và FR-12.
-- Với FR-01 và FR-02, bổ sung ca từ chối và kiểm tra chứng từ không được lưu trước khi tuyên bố bao phủ. NFR-04 cần [biên bản kỹ thuật](test_results.md) và [hai luồng thử nhanh](README.md).
-- Có 13/16 yêu cầu đề xuất liên kết ít nhất một mã TC. Đây là số liên kết thiết kế theo yêu cầu. Chỉ tính tỷ lệ bao phủ thực thi khi chốt phạm vi và có kết quả theo [quy tắc QA](README.md).
+- Với TC-13 và TC-14, đối chiếu từng biến thể trong [biên bản](test_results.md). Với TC-15, lưu kết quả dựng mới và [hai luồng thử nhanh](README.md) cùng mã commit.
+- Có 16/16 yêu cầu đề xuất liên kết ít nhất một mã TC. Đây là số liên kết thiết kế theo yêu cầu. Chỉ tính tỷ lệ bao phủ thực thi khi chốt phạm vi và có kết quả theo [quy tắc QA](README.md).

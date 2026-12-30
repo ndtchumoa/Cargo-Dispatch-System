@@ -14,9 +14,9 @@ Môi trường Windows, 1C:Enterprise Training 8.3.25.1560. Designer đọc bả
 
 Nhật ký thô được giữ ngoài Git. Kiểm tra cấu hình chưa bao gồm thao tác giao diện, quyền thực tế, in biểu mẫu hay chạy dữ liệu mô phỏng.
 
-## Kiểm thử nghiệp vụ
+## Kiểm thử nghiệp vụ và khả năng tái lập
 
-**0/12 ca đã chạy.** Toàn bộ [TC-01 đến TC-12](test_plan.md) ở trạng thái `Not Run`. Không dùng dữ liệu lịch sử để đánh dấu đạt.
+**0/15 ca đã chạy.** Toàn bộ [TC-01 đến TC-15](test_plan.md) ở trạng thái `Not Run`. Không dùng dữ liệu lịch sử để đánh dấu đạt.
 
 Khi chạy, thêm một dòng cho mỗi lần thử và liên kết đến ảnh đã ẩn dữ liệu nhạy cảm hoặc tệp số đo.
 

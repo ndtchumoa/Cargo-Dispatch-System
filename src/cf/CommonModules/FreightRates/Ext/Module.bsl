@@ -98,16 +98,38 @@ Function GetRouteIntegrityIssues(Route) Export
 
 EndFunction
 
-// Finds the unit rate applicable to (Weight, Distance) on OnDate.
+// BR-03: validate shared tariff inputs before comparison or query execution.
+Function RateInputError(Weight, OnDate)
+
+	If TypeOf(Weight) <> Type("Number") Or Weight <= 0 Then
+		Return "Enter a positive shipment weight in kilograms.";
+	EndIf;
+	If TypeOf(OnDate) <> Type("Date") Or Not ValueIsFilled(OnDate) Then
+		Return "Enter a valid freight rate date.";
+	EndIf;
+	Return "";
+
+EndFunction
+
+// Finds the unique tariff for positive Weight (kg) and Distance (km) at OnDate (Date).
 // Returns a Structure: Found (Boolean), UnitRate (Number), ErrorText (String).
-// Complexity: O(T) over T active tiers (T is small, typically < 50).
+// One query returns at most two matches. The second match proves ambiguity.
 Function FindUnitRate(Weight, Distance, OnDate) Export
 
 	Result = New Structure("Found, UnitRate, ErrorText", False, 0, "");
 
+	Result.ErrorText = RateInputError(Weight, OnDate);
+	If Result.ErrorText <> "" Then
+		Return Result;
+	EndIf;
+	If TypeOf(Distance) <> Type("Number") Or Distance <= 0 Then
+		Result.ErrorText = "Enter a positive route distance in kilometres.";
+		Return Result;
+	EndIf;
+
 	Query = New Query;
 	Query.Text =
-	"SELECT
+	"SELECT TOP 2
 	|	Rates.UnitRate AS UnitRate
 	|FROM
 	|	InformationRegister.FreightRateTable.SliceLast(&OnDate) AS Rates
@@ -123,34 +145,43 @@ Function FindUnitRate(Weight, Distance, OnDate) Export
 	Selection = Query.Execute().Select();
 
 	// Edge case: no tier covers the point -> gap in the rate table.
-	If Selection.Count() = 0 Then
+	If Not Selection.Next() Then
 		Result.ErrorText = "No freight rate is defined for weight " + Weight
-			+ " kg and distance " + Distance + " km on the document date.";
+			+ " kg and distance " + Distance + " km on " + Format(OnDate, "DF=yyyy-MM-dd") + ".";
 		Return Result;
 	EndIf;
 
 	// Edge case: more than one tier matches -> overlapping tiers (data defect).
-	If Selection.Count() > 1 Then
+	UnitRate = Selection.UnitRate;
+	If Selection.Next() Then
 		Result.ErrorText = "The freight rate table is ambiguous: several tiers match this order.";
 		Return Result;
 	EndIf;
 
-	Selection.Next();
+	If UnitRate <= 0 Then
+		Result.ErrorText = "The matching freight rate must be positive. Check the rate table.";
+		Return Result;
+	EndIf;
 	Result.Found = True;
-	Result.UnitRate = Selection.UnitRate;
+	Result.UnitRate = UnitRate;
 	Return Result;
 
 EndFunction
 
 // Computes the shipping fee: Round(Weight * Distance * UnitRate, 0).
 // Returns Structure: Success, Distance, UnitRate, Fee, ErrorText.
-// Complexity: O(S + T); no recursion.
+// Route is a CatalogRef.Route, Weight is a Number in kg, OnDate is the effective Date.
+// BR-03: one distance aggregate and one tariff query. Order validates route continuity separately.
 Function CalculateShippingFee(Route, Weight, OnDate) Export
 
 	Result = New Structure("Success, Distance, UnitRate, Fee, ErrorText", False, 0, 0, 0, "");
 
-	If Not ValueIsFilled(Route) Or Weight <= 0 Then
-		Result.ErrorText = "Route and a positive Weight are required to calculate the fee.";
+	If TypeOf(Route) <> Type("CatalogRef.Route") Or Not ValueIsFilled(Route) Then
+		Result.ErrorText = "Select a route to calculate the shipping fee.";
+		Return Result;
+	EndIf;
+	Result.ErrorText = RateInputError(Weight, OnDate);
+	If Result.ErrorText <> "" Then
 		Return Result;
 	EndIf;
 

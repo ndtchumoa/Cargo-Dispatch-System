@@ -1,0 +1,28 @@
+# Ma trận truy vết yêu cầu
+
+Đọc từ trái sang phải để đi từ [yêu cầu](../docs/project/requirements.md) đến [ca sử dụng](../docs/business/use_cases.md), [quy tắc](../docs/business/business_rules.md) và [kịch bản](test_plan.md). Dấu gạch dài biểu thị chưa gán mã tương ứng. Liên kết tới một ca chỉ phản ánh phạm vi thiết kế, có thể mới kiểm tra một phần.
+
+| Yêu cầu | Ca sử dụng | Quy tắc | Kiểm thử | Điểm cần lưu ý |
+| --- | --- | --- | --- | --- |
+| FR-01 | UC-01 | BR-01 | — | Chưa có ca riêng cho dữ liệu sai. |
+| FR-02 | UC-01 | BR-02 | — | Cần thử tuyến đứt đoạn và số thứ tự trùng. |
+| FR-03 | UC-01 | BR-03 | TC-01, TC-02 | Chưa thử khoảng trống hoặc chồng giá. |
+| FR-04 | UC-02 | BR-04, BR-05 | TC-03, TC-04 | Cần thêm dòng đơn trùng. |
+| FR-05 | UC-03, UC-04 | BR-06, BR-07, BR-08 | TC-05, TC-06, TC-10 | Chưa thử nhận chặng sau quá sớm. |
+| FR-06 | UC-03 | BR-08, BR-09 | TC-05 | Kiểm tra cả khi lặp thao tác. |
+| FR-07 | UC-04 | BR-09 | TC-06 | Chạy sau TC-05. |
+| FR-08 | UC-05 | BR-10 | TC-07 | Kiểm tra sự kiện hoàn trả. |
+| FR-09 | UC-06 | BR-11 | TC-08, TC-11 | Cần thêm hai dòng trùng trong cùng hóa đơn. |
+| FR-10 | UC-06 | BR-12 | TC-09 | Kiểm tra tính bất biến độc lập với công thức tiền. |
+| FR-11 | UC-06, UC-07 | BR-12 | TC-09 | Chờ quyết định theo ADR-002. |
+| FR-12 | UC-07 | BR-09, BR-12 | TC-05, TC-06, TC-09 | Chưa có ca đối chiếu riêng báo cáo năng suất. |
+| NFR-01 | UC-03 | BR-07 | TC-10 | Cần thêm tài khoản chưa ánh xạ. |
+| NFR-02 | UC-02, UC-06 | BR-05, BR-11 | TC-11 | Cần hai phiên độc lập. |
+| NFR-03 | UC-02 | BR-04 | TC-12 | Chưa có mốc đo ban đầu. |
+| NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07 | — | — | Kiểm tra kỹ thuật và thử nhanh nằm ngoài 12 ca. |
+
+## Cách sử dụng
+
+- Trước khi thay đổi, tìm các dòng chứa quy tắc liên quan và lấy hợp các mã TC để chọn ca hồi quy. Ví dụ thay đổi BR-12 cần xem FR-10, FR-11 và FR-12.
+- Với FR-01 và FR-02, bổ sung ca từ chối và kiểm tra chứng từ không được lưu trước khi tuyên bố bao phủ. NFR-04 cần [biên bản kỹ thuật](test_results.md) và [hai luồng thử nhanh](README.md).
+- Có 13/16 yêu cầu đề xuất liên kết ít nhất một mã TC. Đây là số liên kết thiết kế theo yêu cầu. Chỉ tính tỷ lệ bao phủ thực thi khi chốt phạm vi và có kết quả theo [quy tắc QA](README.md).

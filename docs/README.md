@@ -11,15 +11,20 @@ Bắt đầu với [đề cương](project/proposal.md) để hiểu bài toán 
 | Đơn được ghi vào đâu, ai được sửa? | [Kiến trúc](technical/architecture.md) · [Từ điển dữ liệu](technical/data_dictionary.md) · [Phân quyền](technical/permissions.md) |
 | Làm sao kiểm tra lại? | [Dựng môi trường](guides/setup.md) · [Kiểm thử](../qa/README.md) · [Lịch sử thay đổi](../changelog.md) |
 
-## Tài liệu cần bổ sung khi có đủ thông tin
+## Từ đặc tả đến bàn giao
 
-- `project/requirements.md` quản lý yêu cầu chức năng và phi chức năng. `business/glossary.md` giải thích thuật ngữ dùng chung.
-- `technical/developer_guide.md` mô tả quy trình phát triển. Trong `guides/`, bổ sung `user_guide.md`, `deployment.md` và `backup_recovery.md` sau khi xác minh các bước tương ứng.
-- `project/known_issues.md` chỉ tổng hợp ảnh hưởng và dẫn đến GitHub Issues. Thông tin truy vết và nghiệm thu thuộc [QA](../qa/README.md).
+- **Phân tích.** Tra [yêu cầu](project/requirements.md), [thuật ngữ](business/glossary.md) và [ma trận truy vết](../qa/traceability_matrix.md).
+- **Vận hành.** Xem [hướng dẫn người dùng](guides/user_guide.md), [triển khai bản thử](guides/deployment.md) và [sao lưu, phục hồi](guides/backup_recovery.md).
+- **Phát triển.** Tra [hướng dẫn lập trình viên](technical/developer_guide.md) để tìm mô-đun và kiểm tra ảnh hưởng.
+- **Bàn giao.** Đối chiếu [hạn chế](project/known_issues.md) với [biên bản đánh giá](../qa/acceptance_report.md).
 
 ## Quyết định kiến trúc
 
-Với quyết định quan trọng, khó đảo ngược hoặc có nhiều phương án, lập hồ sơ quyết định kiến trúc (Architecture Decision Record, ADR) trong `decisions/`. Ví dụ tên tệp là `adr_001_invoice_amount_policy.md`. Ghi bối cảnh, phương án, quyết định, lý do, hệ quả, trạng thái và nguồn tham khảo. Công thức hóa đơn hiện còn chờ xác nhận nghiệp vụ.
+- [ADR-001 · Theo dõi theo chặng](decisions/adr_001_shipment_tracking_model.md) mô tả thiết kế hiện tại.
+- [ADR-002 · Khoản phải thu](decisions/adr_002_invoice_amount_policy.md) ghi các phương án chờ quyết định.
+
+
+Với quyết định quan trọng, khó đảo ngược hoặc có nhiều phương án, lập hồ sơ quyết định kiến trúc (Architecture Decision Record, ADR) trong `decisions/`. Ghi bối cảnh, phương án, quyết định, lý do, hệ quả, trạng thái và nguồn tham khảo. Công thức hóa đơn hiện còn chờ xác nhận nghiệp vụ.
 
 ## Hồ sơ bàn giao
 

@@ -1,6 +1,6 @@
 # Cargo Dispatch System
 
-**Quản lý vận chuyển hàng hóa qua nhiều điểm trung chuyển trên nền tảng 1C:Enterprise**
+**Quản lý điều phối vận chuyển hàng hóa trên nền tảng 1C:Enterprise**
 
 [Đề cương](docs/project/proposal.md) · [Kết quả](#kết-quả-kiểm-thử) · [Chạy trên máy](#chạy-trên-máy) · [Tài liệu](#tài-liệu-và-mã-nguồn)
 
@@ -41,6 +41,10 @@ Kho mã chứa cấu hình xuất từ Designer. Dữ liệu giao dịch, tài k
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Yêu cầu](docs/project/requirements.md) · [Truy vết](qa/traceability_matrix.md) | Điều kiện kiểm tra và liên kết với từng ca |
+| [Hướng dẫn sử dụng](docs/guides/user_guide.md) · [Thuật ngữ](docs/business/glossary.md) | Thao tác theo vai trò |
+| [Phát triển](docs/technical/developer_guide.md) · [Triển khai](docs/guides/deployment.md) · [Phục hồi](docs/guides/backup_recovery.md) | Quy trình trên bản thử |
+| [Hạn chế](docs/project/known_issues.md) · [Nghiệm thu](qa/acceptance_report.md) | Bằng chứng và các điểm chờ xác nhận |
 | [Đề cương](docs/project/proposal.md) | Bài toán, phạm vi, mô hình và chỉ tiêu đánh giá |
 | [Kiến trúc](docs/technical/architecture.md) | Luồng ghi chứng từ, xử lý sự kiện và báo cáo |
 | [Quy tắc nghiệp vụ](docs/business/business_rules.md) | 12 nhóm điều kiện và cách kiểm tra |

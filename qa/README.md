@@ -7,7 +7,7 @@
 - **Thiết kế** trong `test_plan.md` gồm mã, tiêu đề, mục tiêu, liên kết quy tắc và ca sử dụng, ưu tiên, loại, điều kiện đầu, dữ liệu, bước thực hiện, kết quả mong đợi và trạng thái dữ liệu sau thử.
 - **Thực thi** trong `test_results.md` gồm kết quả thực tế, trạng thái, bằng chứng và ghi chú. Ghi ngày, commit, nền tảng và vai trò để tái lập.
 - **Ưu tiên** theo Critical, High, Medium, Low. Phân biệt mức ưu tiên chạy ca với mức nghiêm trọng của lỗi.
-- **Truy vết** từ yêu cầu đến ca sử dụng, quy tắc và kiểm thử. Khi có yêu cầu được đánh mã, bổ sung `traceability_matrix.md`. Ví dụ hiện có là `UC-02 → BR-04 → TC-03`. Chỉ dùng mã yêu cầu thực tế.
+- **Truy vết** từ yêu cầu đến ca sử dụng, quy tắc và kiểm thử. Tra [ma trận truy vết](traceability_matrix.md) theo mã yêu cầu. Ví dụ hiện có là `UC-02 → BR-04 → TC-03`. Chỉ dùng mã yêu cầu thực tế.
 
 | Trạng thái | Khi sử dụng |
 | --- | --- |
@@ -33,4 +33,4 @@ Sau khi dựng từ bản clone sạch, khởi động ứng dụng, đăng nh�
 1. **Giao thành công.** Tạo đơn, tính cước, ghi sổ phân công, nhận hàng, giao qua B và kết thúc tại C. Kiểm tra hóa đơn, thanh toán, tạo báo cáo và xem bản in.
 2. **Hoàn trả.** Dùng đơn riêng đã nhận hàng, nhập lý do, xác nhận trả. Đối chiếu trạng thái, số dư và việc ngăn lập hóa đơn.
 
-Đây là hướng dẫn thực thi. Khi có kết quả và quyết định nghiệm thu, tổng hợp trong `acceptance_report.md`.
+Đây là hướng dẫn thực thi. Khi có kết quả và quyết định nghiệm thu, tổng hợp trong [biên bản nghiệm thu](acceptance_report.md).

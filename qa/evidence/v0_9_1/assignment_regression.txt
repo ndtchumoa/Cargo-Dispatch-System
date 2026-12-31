@@ -1,0 +1,24 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560 | file mode
+baseline 9693a6f9afb723223634756f8ed0cc0ac6cd9fa3
+candidate fix/assignment-validation | module SHA-256
+Order 3784b08aa633bc532c65931e8a40a81867bdc2bfcc65555a84f64592eff428f8
+Assignment 38fb76733b522998d5f02191b9fa30d498900e7f31c57ea8ed846d84d7273002
+LoadConfigFromFiles + UpdateDBCfg | no test module
+Configuration successfully updated
+CheckConfig -Server -ThinClient -ExternalConnection
+No errors found
+candidate | separate infobase | demo generator
+Created 64 orders, failed 0.
+repeat Demo data already exists in this period. Nothing was created.
+GoodsAtTransshipmentPoints dataset rows=16
+GoodsAtTransshipmentPoints report rows=74
+render  Total 16 8 8 8 8,400 4,600 3,800 18,921.39
+VehicleAndStaffPerformance dataset rows=252
+VehicleAndStaffPerformance report rows=85
+render  Total 130 122 114 8 6.56 93.44 11,220 59,900 65.3
+ByStaff rows=97
+RevenueByRoute dataset rows=32
+RevenueByRoute report rows=106
+render  Total Total 32 32 20,556,000.00 663,950,000.00 684,506,000 282,381,500 402,124,500 41.25
+done
+Sorted rows compared to v0.9.0 (order, waybill, vehicle and three report datasets): 518, mismatches: 0

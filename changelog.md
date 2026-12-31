@@ -20,6 +20,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Fixed
 
+- Prevent weight changes on open assignments and reject conflicting or empty vehicle state records before posting.
+
 - Preserve same-day return timestamps and check driver ownership without granting direct session parameter access.
 - Count posted trips independently of waybills, report returns at their closing time and include movements in the cutoff second.
 

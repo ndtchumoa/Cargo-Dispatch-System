@@ -1,6 +1,6 @@
 # Rà soát ghi sổ phân công
 
-Đối chiếu mã tại `b16869d` với [kết quả kiểm thử](../../qa/test_results.md). Đây là đề xuất, chưa sửa Assignment, DispatchRules, Order, vai trò hay metadata.
+Bản vá sau `9693a6f` sửa TC-03.F và TC-04.E trong Order và Assignment. Xem [kiểm thử đối chứng](../../qa/test_results.md). Không đổi metadata, phân quyền hoặc biểu mẫu.
 
 ## Điều kiện đã có
 
@@ -8,7 +8,13 @@
 
 [IsStaffBusy](../../src/cf/CommonModules/DispatchRules/Ext/Module.bsl) lọc phân công đã ghi sổ theo nhân viên, cùng ngày từ đầu đến cuối ngày và cùng ca, loại trừ tham chiếu hiện tại. TC-04 chứng minh hai tình huống tuần tự. Chưa có kết luận cho hai phiên ghi cùng lúc.
 
-## Ưu tiên theo rủi ro
+## Kiểm soát khi ghi
+
+[Order](../../src/cf/Documents/Order/Ext/ObjectModule.bsl) chỉ lấy khóa riêng khi khối lượng của đơn đã lưu thay đổi. Sau khi khóa, IsOrderInPostedAssignment kiểm tra phiếu đã ghi sổ còn giữ xe theo IsAssignmentOpen. Chỉ cần một phiếu đang mở để từ chối thay đổi. Quy tắc đóng băng sau nhận hàng vẫn áp dụng.
+
+Assignment khóa tập đơn theo Ref, lấy khóa chia sẻ trên danh mục xe và khóa độc quyền theo xe trên sổ vận hành trước khi cộng tải và kiểm tra điều kiện. Phân biệt xe chưa có bản ghi với bản ghi có trạng thái rỗng bằng Selected(). Chỉ ghi InTransit sau khi kiểm tra thành công. Thao tác này không khóa lịch nhân viên hoặc thay đổi luồng giải phóng xe.
+
+## Rủi ro ghi nhận trước bản vá
 
 | Ưu tiên | Quan sát | Đề xuất và điều kiện thử lại |
 | --- | --- | --- |
@@ -18,7 +24,7 @@
 | P1 | So sánh tổng tải hiện đúng tại thời điểm ghi sổ. | Yêu cầu từng khối lượng và tải trọng dương, cộng đúng một lần mỗi đơn, không làm tròn kg trước so sánh. Khi quá tải, thông báo tổng, tải trọng và phần vượt. |
 | P2 | TC-12 ghi nhận 3N + 1 lần gọi Query.Execute trong DispatchRules với lô N đơn chặng đầu. | Truy vấn theo tập tham chiếu, đối chiếu đủ số dòng và trạng thái từng đơn, giữ thông báo theo số dòng. Đo lại cùng cỡ lô trước khi kết luận cải thiện. |
 
-## Trình tự đề xuất
+## Trình tự đề xuất cho phần còn lại
 
 1. Kiểm tra dữ liệu bắt buộc và trùng trong bảng đơn. Nếu thiếu dữ liệu thì không đọc thuộc tính của tham chiếu rỗng.
 2. Ở thời điểm ghi sổ, lấy khóa theo tài nguyên chung. Khóa theo nhân viên có thể rộng hơn một ca. Nếu cần khóa theo ngày và ca, phải xác minh trường khóa được hỗ trợ trước khi thiết kế. Không chỉ khóa Ref của chứng từ mới.

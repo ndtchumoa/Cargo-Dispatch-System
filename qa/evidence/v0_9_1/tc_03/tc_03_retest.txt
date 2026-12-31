@@ -1,0 +1,46 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560 | file mode
+baseline 9693a6f9afb723223634756f8ed0cc0ac6cd9fa3
+candidate fix/assignment-validation | module SHA-256
+Order 3784b08aa633bc532c65931e8a40a81867bdc2bfcc65555a84f64592eff428f8
+Assignment 38fb76733b522998d5f02191b9fa30d498900e7f31c57ea8ed846d84d7273002
+D=2026-10-12 | vehicle capacity=1000 kg | en_US
+baseline | SystemAdministrator + Dispatcher
+TC-03.D Row 2: the order is listed more than once.
+TC-03.E Vehicle is required.
+TC-03.E DeliveryStaff is required.
+TC-03.E Shift is required.
+TC-03.E At least one order is required.
+TC-03.C 1000.01 Planned weight 1,000.01 kg exceeds the vehicle capacity 1,000 kg.  busy=No
+TC-03.C 1001 Planned weight 1,001 kg exceeds the vehicle capacity 1,000 kg.
+TC-03.B 1000 fresh vehicle OK posted=Yes
+TC-03.A 999.99 posted=Yes state=In transit
+TC-03.F attempted=450 OK stored=450 total=1,050 fee=90,000 posted=Yes open=Yes
+TC-03.F decrease OK stored=300
+TC-03.F comment OK stored=test
+TC-03.F after undo OK stored=450 fee=90,000
+TC-03.F repost Planned weight 1,050 kg exceeds the vehicle capacity 1,000 kg.  posted=No
+candidate | SystemAdministrator + Dispatcher
+TC-03.D Row 2: the order is listed more than once.
+TC-03.E Vehicle is required.
+TC-03.E DeliveryStaff is required.
+TC-03.E Shift is required.
+TC-03.E At least one order is required.
+TC-03.C 1000.01 Planned weight 1,000.01 kg exceeds the vehicle capacity 1,000 kg.  busy=No
+TC-03.C 1001 Planned weight 1,001 kg exceeds the vehicle capacity 1,000 kg.
+TC-03.B 1000 fresh vehicle OK posted=Yes
+TC-03.A 999.99 posted=Yes state=In transit
+TC-03.F attempted=450 Undo the open assignment before changing the order weight.  stored=350 total=950 fee=70,000 posted=Yes open=Yes
+TC-03.F decrease Undo the open assignment before changing the order weight.  stored=350
+TC-03.F comment OK stored=test
+TC-03.F after undo OK stored=450 fee=90,000
+TC-03.F repost Planned weight 1,050 kg exceeds the vehicle capacity 1,000 kg.  posted=No
+candidate | thin client | separate roles
+Dispatcher=Yes admin=No
+TC-03.F fresh OK posted=Yes
+OrderIntakeClerk=Yes admin=No
+TC-03.F edit Undo the open assignment before changing the order weight.  stored=350 fee=70,000
+undo
+TC-03.F total=950 posted=Yes
+TC-03.F undo state=Active
+OrderIntakeClerk=Yes admin=No
+TC-03.F edit OK stored=450 fee=90,000

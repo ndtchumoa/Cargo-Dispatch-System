@@ -7,7 +7,7 @@
 | FR-01 | UC-01 | BR-01 | TC-13 | [Đầu vào đơn](test_plan.md#tc-13), phân biệt chặn tại trường và khi lưu. |
 | FR-02 | UC-01 | BR-02 | TC-14 | [Tuyến và chặng](test_plan.md#tc-14), ghi lại bước từ chối. |
 | FR-03 | UC-01 | BR-03 | TC-01, TC-02 | [TC-01.B–D và TC-02.B kiểm tra thiếu giá và chồng bậc.](test_cases.md) |
-| FR-04 | UC-02 | BR-04, BR-05 | TC-03, TC-04, TC-11 | [TC-03.D kiểm tra dòng trùng, TC-11.B kiểm tra trùng ca đồng thời.](test_cases.md) |
+| FR-04 | UC-02 | BR-04, BR-05 | TC-03, TC-04, TC-11 | [TC-03.D kiểm tra dòng trùng, TC-03.F giữ tải, TC-04.E đối chiếu trạng thái xe, TC-11.B kiểm tra trùng ca đồng thời.](test_cases.md) |
 | FR-05 | UC-03, UC-04 | BR-06, BR-07, BR-08 | TC-05, TC-06, TC-10 | [TC-06.C kiểm tra nhận chặng sau quá sớm.](test_cases.md) |
 | FR-06 | UC-03 | BR-08, BR-09 | TC-05 | Kiểm tra cả khi lặp thao tác. |
 | FR-07 | UC-04 | BR-09 | TC-06 | Chạy sau TC-05. |

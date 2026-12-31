@@ -18,3 +18,24 @@ logs/
 *.pfx
 .DS_Store
 Thumbs.db
+
+# LaTeX sources and intermediate files
+*.tex
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.run.xml
+*.synctex
+*.synctex.gz
+*.synctex.gz(busy)
+*.toc
+*.xdv
+/reports/**/*.out

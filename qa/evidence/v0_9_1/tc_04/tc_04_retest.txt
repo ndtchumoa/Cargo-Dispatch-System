@@ -1,0 +1,31 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560 | file mode
+baseline 9693a6f9afb723223634756f8ed0cc0ac6cd9fa3
+candidate fix/assignment-validation | module SHA-256
+Order 3784b08aa633bc532c65931e8a40a81867bdc2bfcc65555a84f64592eff428f8
+Assignment 38fb76733b522998d5f02191b9fa30d498900e7f31c57ea8ed846d84d7273002
+D=2026-10-12 | vehicle capacity=1000 kg | en_US
+baseline | SystemAdministrator + Dispatcher
+TC-04.B The staff member already has an assignment in this shift.
+TC-04.C The vehicle is already in transit on another assignment.
+TC-04.A afternoon OK
+TC-04.A next day OK
+TC-04.D Maintenance The vehicle is not in status Active.
+TC-04.D Inactive The vehicle is not in status Active.
+TC-04.E before=Inactive result=OK catalog=Active after=In transit new=No busy=Yes
+TC-04.E before=Maintenance result=OK catalog=Active after=In transit new=No busy=Yes
+TC-04.E before=Active result=OK catalog=Active after=In transit new=No busy=Yes
+TC-04.E blank record OK
+candidate | SystemAdministrator + Dispatcher
+TC-04.B The staff member already has an assignment in this shift.
+TC-04.C The vehicle is already in transit on another assignment.
+TC-04.A afternoon OK
+TC-04.A next day OK
+TC-04.D Maintenance The vehicle is not in status Active.
+TC-04.D Inactive The vehicle is not in status Active.
+TC-04.E before=Inactive result=The operational status of the vehicle must be Active.  catalog=Active after=Inactive new=Yes busy=No
+TC-04.E before=Maintenance result=The operational status of the vehicle must be Active.  catalog=Active after=Maintenance new=Yes busy=No
+TC-04.E before=Active result=OK catalog=Active after=In transit new=No busy=Yes
+TC-04.E blank record The operational status of the vehicle must be Active.
+candidate | thin client | separate roles
+Dispatcher=Yes admin=No
+TC-04.E inactive The operational status of the vehicle must be Active.  new=Yes state=Inactive

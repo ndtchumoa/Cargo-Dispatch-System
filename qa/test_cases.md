@@ -8,7 +8,7 @@ Mỗi dòng là một biến thể của [15 nhóm kiểm thử](test_plan.md). 
 - Đơn chuẩn ngày D do S gửi R, 100 kg, khai báo 0 VND, tuyến hoạt động A → B (20 km) → C (30 km). Trước D−1 chưa có giá. Từ D−1, với cự ly [0, 100) km, ba khoảng [0, 100), [100, 200), [200, 2.000) kg có giá lần lượt 2, 3, 4 VND/kg/km. Từ D, cập nhật cùng mã bậc thứ hai thành 5. Tính cước bằng kg × km × đơn giá rồi làm tròn đến VND.
 - X và Y là xe hoạt động, rảnh, tải trọng 1.000 kg mỗi xe. A1 và A2 là hai nhân viên có tài khoản riêng. Phiếu chuẩn dùng X, A1, ca sáng ngày D và một đơn chờ đi A → B. Mỗi phiếu cạnh tranh dùng đơn khác trừ khi nêu rõ.
 - Sau mỗi lần thử, tải lại và kiểm tra chứng từ, liên kết, trạng thái xe và số dư theo đơn trong `ShipmentStatusByPoint`. Khi bị từ chối, dữ liệu đã lưu phải giữ nguyên. Ghi rõ lỗi xảy ra ở bước nhập, lưu hay ghi sổ. Nếu giao diện đổi dấu số âm, dừng trước khi lưu giá trị đã đổi.
-- Với ca đồng thời, chuẩn bị hai phiên độc lập trên cùng bản thử, nhập xong ở cả hai rồi cùng xác nhận. Đối chiếu từ cả hai phiên. Ghi `Blocked` nếu thiếu điều kiện chạy. Các dòng ghi “đề xuất” kiểm tra rủi ro cần xác nhận trước khi đưa vào tiêu chí nghiệm thu.
+- Với ca đồng thời, chuẩn bị hai phiên độc lập trên cùng bản thử, nhập xong ở cả hai rồi cùng xác nhận. Đối chiếu từ cả hai phiên. Ghi `Blocked` nếu thiếu điều kiện chạy.
 
 ## Trường hợp hợp lệ
 
@@ -76,8 +76,8 @@ Mỗi dòng là một biến thể của [15 nhóm kiểm thử](test_plan.md). 
 | Mã kiểm thử | Mục tiêu | Điều kiện đầu vào | Các bước thực hiện | Kết quả mong đợi |
 | --- | --- | --- | --- | --- |
 | TC-02.B | Thiếu giá hiệu lực | Không có giá trước D−1 | Tạo đơn chuẩn ngày D−2, tính cước và thử lưu | Báo không tìm thấy giá, không dùng giá tương lai hoặc lưu cước 0. |
-| TC-03.F | Giữ tải sau phân công (đề xuất) | Phiếu 600 + 350 kg đã ghi sổ, chưa nhận | Sửa đơn 350 thành 450 kg, lưu rồi tính lại tổng trên phiếu | Chặn sửa khi phiếu đang mở, tổng vẫn 950 kg. Nếu lưu được 1.050 kg, ghi nhận rủi ro quá tải. |
-| TC-04.E | Xử lý trạng thái xe mâu thuẫn (đề xuất) | Bản thử có X `Active` trong danh mục nhưng `Inactive` trong sổ | Ghi sổ phiếu chuẩn, đọc lại hai nguồn | Từ chối phân công, không ghi đè trạng thái. Nếu không có dữ liệu phù hợp, ghi `Blocked`. |
+| TC-03.F | Giữ tải sau phân công | Phiếu 600 + 350 kg đã ghi sổ, chưa nhận | Sửa đơn 350 thành 450 kg, lưu rồi tính lại tổng trên phiếu | Chặn sửa khi phiếu đang mở, tổng vẫn 950 kg và cước không đổi. Sau khi hủy ghi sổ hợp lệ, cho sửa đơn và chặn ghi sổ lại nếu tổng vượt tải. |
+| TC-04.E | Xử lý trạng thái xe mâu thuẫn | Bản thử có X `Active` trong danh mục nhưng `Inactive` trong sổ | Ghi sổ phiếu chuẩn, đọc lại cả hai nguồn và kiểm tra ca. Thử thêm Maintenance và bản ghi trống | Từ chối, giữ nguyên trạng thái và không chiếm ca. Đối chứng với xe chưa có bản ghi hoặc sổ Active phải thành công nếu các điều kiện khác hợp lệ. |
 | TC-05.E | Chống lặp bàn giao | Tiếp TC-05.B | Thử xác nhận lại cùng lượt giao tại B, tải lại vận đơn và báo cáo | Dù thao tác bị chặn hay được xử lý lại, vẫn chỉ có một vận đơn chờ và số dư 1 tại B. |
 | TC-10.B | Tài khoản chưa ánh xạ | Tài khoản chỉ có `Driver`, chưa gắn nhân viên | Đăng nhập, tìm phiếu A1 và thử nhận hàng | Không thể nhận thay A1, không có vận đơn mới. Ghi rõ phiếu bị ẩn hay lệnh bị từ chối. |
 | TC-11.A | Hai phiên tranh một xe | Hai phiếu dùng X, khác nhân viên và đơn | Cùng ghi sổ, mở lại cả hai phiếu và trạng thái X | Đúng một phiếu đã ghi sổ, X bận với phiếu đó, phiếu còn lại không chiếm tài nguyên. |

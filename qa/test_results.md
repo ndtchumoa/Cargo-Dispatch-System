@@ -1,5 +1,22 @@
 # Biên bản kiểm thử
 
+## Kiểm thử lại phân công sau v0.9.0
+
+**31/12/2026 (UTC+7) · TC-03.F và TC-04.E đạt.** Đã chạy 11 biến thể TC-03.A–F và TC-04.A–E trên Windows, 1C:Enterprise Training 8.3.25.1560. Mốc đối chứng là `9693a6f`, bản sửa ở nhánh `fix/assignment-validation`. Nhật ký ghi SHA-256 của hai mô-đun sửa. Thư mục `v0_9_1` dùng cho bản vá dự kiến, chưa phát hành.
+
+Mỗi lượt dùng infobase tệp riêng. Dữ liệu ngày 12/10/2026 theo [kịch bản](test_cases.md). Chạy cùng thủ tục BSL qua mô-đun tạm trên bản sao, với tài khoản quản trị kiêm điều phối. Chạy thêm các phiên thin client tuần tự chỉ có quyền Dispatcher hoặc OrderIntakeClerk. Đọc lại đối tượng sau lệnh ghi để đối chiếu.
+
+| Biến thể | Trước sửa | Sau sửa | Bằng chứng |
+| --- | --- | --- | --- |
+| TC-03.F | Phiếu đang mở cho xe 1.000 kg vẫn nhận sửa 350 thành 450 kg, tổng 1.050 kg. | Từ chối cả tăng lên 450 và giảm xuống 300. Đơn giữ 350 kg, cước 70.000 VND, tổng phiếu 950 kg. Sửa ghi chú vẫn được. | [Tải sau phân công](evidence/v0_9_1/tc_03/tc_03_retest.txt) |
+| TC-03.F sau hủy | Đơn được sửa sau hủy. | Xe về Active. Sửa thành 450 kg được, cước 90.000 VND. Ghi sổ lại bị chặn vì tổng 1.050 kg. | [Hủy và ghi lại](evidence/v0_9_1/tc_03/tc_03_retest.txt) |
+| TC-04.E | Xe Active trong danh mục nhưng sổ Inactive hoặc Maintenance đều bị chuyển sang InTransit. | Từ chối, giữ nguyên hai nguồn, phiếu vẫn mới và ca chưa bị chiếm. Bản ghi trống bị chặn. Xe chưa có bản ghi hoặc sổ Active vẫn ghi sổ được. | [Trạng thái xe](evidence/v0_9_1/tc_04/tc_04_retest.txt) |
+
+- TC-03.A–E đạt. 999,99 và 1.000 kg được nhận, 1.000,01 và 1.001 kg bị chặn. Dòng trùng và các trường bắt buộc bị bỏ trống đều có thông báo.
+- TC-04.A–D đạt. Khác ca hoặc khác ngày được nhận. Trùng nhân viên cùng ca, xe đang đi hoặc danh mục không hoạt động đều bị chặn.
+- [Kiểm tra cấu hình và lô 64 đơn](evidence/v0_9_1/assignment_regression.txt) đạt. Designer nạp bản sửa không kèm mã thử và kiểm tra Server, ThinClient, ExternalConnection. Lô thử riêng tạo đủ 64 đơn, không có lỗi. Đối chiếu 518 dòng đã sắp xếp của đơn, vận đơn, xe và ba tập dữ liệu báo cáo với lô v0.9.0 tại cùng mốc chốt, không có sai lệch. Giờ chờ hiển thị theo thời điểm chạy có thể thay đổi.
+- Chưa thử lại TC-11. Giới hạn phiên của Training chưa cho phép kết luận về ghi đồng thời. Không suy ra kết quả của toàn bộ 56 biến thể từ lượt này.
+
 ## Kiểm tra kỹ thuật lần xuất đầu
 
 Môi trường Windows, 1C:Enterprise Training 8.3.25.1560. Designer đọc bản sao riêng của infobase. Cấu hình được nạp vào một infobase trống khác.
@@ -30,7 +47,7 @@ Trước commit, dùng bản clone sạch tại `0d8d32553f9122fc6428952c999f4c6
 
 Lần xác nhận cuối dùng `git clone --no-local` từ nhánh cục bộ tại `60c277a1634e631680b15cb545efb2c8281a5b15`. Nạp trực tiếp src/cf từ clone vào infobase rỗng, kiểm tra ba ngữ cảnh rồi gắn công cụ thử từ thư mục ngoài clone. Không áp dụng bản vá. [Nhật ký sáu bước](evidence/v0_9_0/tc_15/tc_15_clean_clone.txt) ghi hai đơn, các phiên Driver, bảng in, hai lượt giao, một lượt trả và ba báo cáo. Thư mục clone sạch trước và sau khi chạy.
 
-Xem [thiết kế và số liệu 8/64 đơn](demo_experiments.md) để kiểm tra báo cáo theo tuyến, xe, nhân viên và điểm trung chuyển. TC-11 vẫn bị giới hạn phiên ở lần chạy trước. Hai rủi ro đề xuất TC-03.F và TC-04.E chưa được xử lý.
+Xem [thiết kế và số liệu 8/64 đơn](demo_experiments.md) để kiểm tra báo cáo theo tuyến, xe, nhân viên và điểm trung chuyển. TC-11 vẫn bị giới hạn phiên ở lần chạy trước. TC-03.F và TC-04.E chưa được xử lý ở bản này. Xem lượt kiểm thử sau v0.9.0 ở đầu biên bản.
 
 ## Lịch sử kiểm thử trước sửa
 

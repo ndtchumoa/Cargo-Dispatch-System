@@ -32,8 +32,8 @@ Dựng [dữ liệu nền](../docs/guides/setup.md). Khôi phục trạng thái 
 | --- | --- | --- |
 | TC-01 | Ngày D−1 nhập 99, 100, 200 kg trên tuyến 50 km | Cước lần lượt 9.900, 15.000, 40.000. |
 | TC-02 | Tính lại đơn 100 kg vào D−1 và D | Cước lần lượt 15.000 và 25.000. |
-| TC-03 | Ghi sổ hai lô độc lập 600 + 400 và 600 + 401 kg trên X | Lô đầu được chấp nhận. Lô sau bị từ chối, xe vẫn rảnh trong bản thử thứ hai. |
-| TC-04 | Sau khi phân X cho A1, thử Y với A1 cùng ca và X với A2 khi X đang đi | Cả hai phân công xung đột đều bị chặn. |
+| TC-03 | Ghi sổ hai lô độc lập 600 + 400 và 600 + 401 kg trên X. Thử sửa đơn trên phiếu đang mở theo TC-03.F | Lô đầu được chấp nhận. Lô sau bị từ chối, xe vẫn rảnh trong bản thử thứ hai. Không đổi được khối lượng trên phiếu mở. |
+| TC-04 | Sau khi phân X cho A1, thử Y với A1 cùng ca và X với A2 khi X đang đi. Thử thêm xe rảnh trong danh mục nhưng sổ Inactive theo TC-04.E | Chặn xung đột và giữ nguyên trạng thái vận hành không hợp lệ. |
 | TC-05 | Phân X, A1 cho A → B. Nhận và giao tại B. Thử ghi lại | Chỉ một vận đơn chờ B → C, đơn tổng InTransit, báo cáo ghi nhận hàng chờ tại B. |
 | TC-06 | Dùng Y, A2 đi B → C. Nhận và giao tại C | Đơn Delivered, số dư về 0, đủ điều kiện lập hóa đơn. |
 | TC-07 | Trả đơn đang đi khi tắt AllowReturns, bật nhưng thiếu lý do, rồi thêm lý do | Chặn hai lần đầu. Lần cuối lưu Returned và thời gian hoàn trả. |

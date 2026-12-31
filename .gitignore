@@ -39,3 +39,11 @@ Thumbs.db
 *.toc
 *.xdv
 /reports/**/*.out
+/reports/**/*.listing
+/reports/**/*.synctex(busy)
+/reports/**/*.nav
+/reports/**/*.snm
+/reports/**/*.vrb
+/reports/**/*.dvi
+/reports/**/*.bak
+/reports/compile_report.cmd

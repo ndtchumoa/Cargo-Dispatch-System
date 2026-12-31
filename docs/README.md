@@ -1,4 +1,4 @@
-# Tài liệu Cargo Dispatch System
+# Tài liệu Cargo Transportation Management System
 
 Bắt đầu với [đề cương](project/proposal.md) để hiểu bài toán hoặc [hướng dẫn dựng môi trường](guides/setup.md) để chạy trên bản thử. [Quy chuẩn phát triển](../rules.md) và [hướng dẫn AI](../AGENTS.md) áp dụng cho toàn kho.
 

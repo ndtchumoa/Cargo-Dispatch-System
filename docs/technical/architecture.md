@@ -1,4 +1,4 @@
-# Kiến trúc Cargo Dispatch System
+# Kiến trúc Cargo Transportation Management System
 
 Ứng dụng dùng một cấu hình 1C với năm phân hệ giao diện. Các biểu mẫu nhận thao tác, mô-đun dùng chung xử lý quy tắc, mô-đun chứng từ kiểm tra lúc ghi và cập nhật sổ. [Từ điển dữ liệu](data_dictionary.md) mô tả các trường liên kết.
 

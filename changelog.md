@@ -13,9 +13,9 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 - [TC-13 through TC-15](qa/test_plan.md#tc-13) for order inputs, route integrity and clean-clone reproducibility. All 16 proposed requirements now have a test mapping.
 - [Requirements](docs/project/requirements.md), [traceability](qa/traceability_matrix.md), [acceptance review](qa/acceptance_report.md), role-based guides and [decision records](docs/README.md).
 
-- [Initial configuration](https://github.com/ndtchumoa/Cargo-Dispatch-System/commit/5b9176b) with 124 XML files, 30 BSL modules and five PNG assets.
-- [Project setup, proposal, roadmap and 12 test scenarios](https://github.com/ndtchumoa/Cargo-Dispatch-System/commit/54ba664).
-- [Architecture, data dictionary, permissions, business rules and use cases](https://github.com/ndtchumoa/Cargo-Dispatch-System/commit/20ba436).
+- [Initial configuration](https://github.com/ndtchumoa/Cargo-Transportation-Management/commit/5b9176b) with 124 XML files, 30 BSL modules and five PNG assets.
+- [Project setup, proposal, roadmap and 12 test scenarios](https://github.com/ndtchumoa/Cargo-Transportation-Management/commit/54ba664).
+- [Architecture, data dictionary, permissions, business rules and use cases](https://github.com/ndtchumoa/Cargo-Transportation-Management/commit/20ba436).
 - Navigation for [project documentation](docs/README.md) and [quality assurance](qa/README.md).
 
 ### Fixed
@@ -28,6 +28,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 - Count posted trips independently of waybills, report returns at their closing time and include movements in the cutoff second.
 
 ### Changed
+
+- Rename the project to Cargo Transportation Management System (CTMS) and update repository links and the MI4800 report title.
 
 - Separate freight and declared value labels, expose waiting and transit weights, and calculate delivery success by vehicle and staff.
 - Simplify BSL comments and retain exported method contracts.

@@ -1,4 +1,4 @@
-# Cargo Dispatch System · Agent instructions / Hướng dẫn cho AI
+# Cargo Transportation Management System · Agent instructions / Hướng dẫn cho AI
 
 Applies only to this repository. [Development rules](rules.md) define engineering standards and the meaning of MUST, MUST NOT, SHOULD, SHOULD NOT and MAY. This file governs agent conduct.
 

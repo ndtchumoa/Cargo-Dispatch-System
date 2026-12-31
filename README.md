@@ -1,10 +1,10 @@
-# Cargo Dispatch System
+# Cargo Transportation Management System
 
-**Quản lý điều phối vận chuyển hàng hóa trên nền tảng 1C:Enterprise**
+**Xây dựng hệ thống quản lý vận chuyển hàng hóa trên nền tảng 1C:Enterprise**
 
 [Đề cương](docs/project/proposal.md) · [Kết quả](#kết-quả-kiểm-thử) · [Chạy trên máy](#chạy-trên-máy) · [Tài liệu](#tài-liệu-và-mã-nguồn)
 
-Cargo Dispatch System giúp nhân viên tiếp nhận tính cước, điều phối viên phân xe theo chặng và kế toán lập hóa đơn cho các đơn đã giao đủ.
+Cargo Transportation Management System (CTMS) giúp nhân viên tiếp nhận tính cước, điều phối viên phân xe theo chặng và kế toán lập hóa đơn cho các đơn đã giao đủ.
 
 Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạo vận đơn chờ cho chặng B → C. Điều phối viên có thể đổi xe và nhân viên ở B. Đơn hàng chỉ hoàn tất khi tất cả các chặng đã giao thành công.
 
@@ -31,8 +31,8 @@ Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạ
 3. Cập nhật cấu hình cơ sở dữ liệu bằng F7, sau đó chạy 1C:Enterprise. Làm theo [hướng dẫn tạo dữ liệu thử](docs/guides/setup.md).
 
 ```powershell
-git clone https://github.com/ndtchumoa/Cargo-Dispatch-System.git
-cd Cargo-Dispatch-System
+git clone https://github.com/ndtchumoa/Cargo-Transportation-Management.git
+cd Cargo-Transportation-Management
 ```
 
 Kho mã chứa cấu hình xuất từ Designer. Dữ liệu giao dịch, tài khoản và nhật ký máy cục bộ được giữ riêng.

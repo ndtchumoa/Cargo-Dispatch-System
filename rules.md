@@ -1,6 +1,6 @@
 # Development rules / Quy chuẩn phát triển
 
-Cargo Dispatch System · [Agent conduct / Hành vi AI](AGENTS.md) · [Git](#git) · [Naming / Đặt tên](#naming) · [BSL](#bsl) · [QA](#qa) · [Documentation / Tài liệu](#documentation) · [Release / Phát hành](#release)
+Cargo Transportation Management System · [Agent conduct / Hành vi AI](AGENTS.md) · [Git](#git) · [Naming / Đặt tên](#naming) · [BSL](#bsl) · [QA](#qa) · [Documentation / Tài liệu](#documentation) · [Release / Phát hành](#release)
 
 ## Authority / Phạm vi
 

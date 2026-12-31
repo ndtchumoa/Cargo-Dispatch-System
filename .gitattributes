@@ -1,3 +1,4 @@
 *.md text eol=lf
 src/cf/** -text
 *.png binary
+*.tex linguist-detectable=false linguist-documentation

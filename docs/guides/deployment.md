@@ -13,8 +13,8 @@
 1. Từ thư mục cha trống, lấy bản mã nguồn được duyệt. Thay `<COMMIT>` bằng mã thực tế.
 
 ```powershell
-git clone https://github.com/ndtchumoa/Cargo-Dispatch-System.git
-Set-Location Cargo-Dispatch-System
+git clone https://github.com/ndtchumoa/Cargo-Transportation-Management.git
+Set-Location Cargo-Transportation-Management
 git switch --detach <COMMIT>
 git rev-parse HEAD
 git status -sb

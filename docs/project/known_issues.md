@@ -1,6 +1,6 @@
 # Hạn chế và vấn đề cần xác minh
 
-[GitHub Issues](https://github.com/ndtchumoa/Cargo-Dispatch-System/issues) là nơi theo dõi lỗi chính thức. Các quan sát dưới đây dựa trên [lượt kiểm thử](../../qa/test_results.md) và đánh giá mã nguồn.
+[GitHub Issues](https://github.com/ndtchumoa/Cargo-Transportation-Management/issues) là nơi theo dõi lỗi chính thức. Các quan sát dưới đây dựa trên [lượt kiểm thử](../../qa/test_results.md) và đánh giá mã nguồn.
 
 | Chủ đề | Ảnh hưởng | Cách xác minh hoặc đóng |
 | --- | --- | --- |

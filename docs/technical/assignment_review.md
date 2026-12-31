@@ -12,7 +12,9 @@ Bản vá sau `9693a6f` sửa TC-03.F và TC-04.E trong Order và Assignment. Xe
 
 [Order](../../src/cf/Documents/Order/Ext/ObjectModule.bsl) chỉ lấy khóa riêng khi khối lượng của đơn đã lưu thay đổi. Sau khi khóa, IsOrderInPostedAssignment kiểm tra phiếu đã ghi sổ còn giữ xe theo IsAssignmentOpen. Chỉ cần một phiếu đang mở để từ chối thay đổi. Quy tắc đóng băng sau nhận hàng vẫn áp dụng.
 
-Assignment khóa tập đơn theo Ref, lấy khóa chia sẻ trên danh mục xe và khóa độc quyền theo xe trên sổ vận hành trước khi cộng tải và kiểm tra điều kiện. Phân biệt xe chưa có bản ghi với bản ghi có trạng thái rỗng bằng Selected(). Chỉ ghi InTransit sau khi kiểm tra thành công. Thao tác này không khóa lịch nhân viên hoặc thay đổi luồng giải phóng xe.
+Assignment khóa tập đơn theo Ref, lấy khóa chia sẻ trên danh mục xe và khóa độc quyền theo xe trên sổ vận hành trước khi cộng tải và kiểm tra điều kiện. Phân biệt xe chưa có bản ghi với bản ghi có trạng thái rỗng bằng Selected(). Chỉ ghi InTransit sau khi kiểm tra thành công. Luồng giải phóng xe giữ nguyên.
+
+Sau v0.9.1, `LockPostingResources` thêm khóa độc quyền trên `Catalog.DeliveryStaff` theo `Ref` trong cùng lần lấy khóa. Hai phiếu cùng nhân viên dùng chung khóa ngay cả khi lịch còn trống. Sau khi lấy khóa, `IsStaffBusy` mới xét ngày và ca. Hai ca khác nhau của cùng người có thể phải chờ nhau đến khi giao dịch trước kết thúc. [Kết quả kiểm thử](../../qa/test_results.md) mới xác nhận hành vi tuần tự.
 
 ## Rủi ro ghi nhận trước bản vá
 

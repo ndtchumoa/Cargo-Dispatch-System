@@ -107,6 +107,12 @@ Procedure LockPostingResources()
 	StateLock = Locks.Add("InformationRegister.VehicleOperationalStatus");
 	StateLock.SetValue("Vehicle", Vehicle);
 	StateLock.Mode = DataLockMode.Exclusive;
+
+	// BR-05: serialize postings for this employee even when no assignment exists yet.
+	// IsStaffBusy checks the workday and shift after the lock is acquired.
+	StaffLock = Locks.Add("Catalog.DeliveryStaff");
+	StaffLock.SetValue("Ref", DeliveryStaff);
+	StaffLock.Mode = DataLockMode.Exclusive;
 	Locks.Lock();
 
 EndProcedure

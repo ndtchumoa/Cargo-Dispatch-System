@@ -40,7 +40,7 @@ Dựng [dữ liệu nền](../docs/guides/setup.md). Khôi phục trạng thái 
 | TC-08 | Thử lập hóa đơn cho đơn chưa giao đủ, khác người gửi và đã có hóa đơn | Từ chối từng trường hợp, liên kết cũ giữ nguyên. |
 | TC-09 | Đơn giao đủ có cước 25.000, khai báo 2.000.000. Lập hóa đơn, thanh toán, thử sửa | Theo mã hiện tại tổng là 2.025.000. Kiểm tra bản in và báo cáo, chặn sửa danh sách sau thanh toán. Ghi riêng quyết định nghiệp vụ về tổng tiền. |
 | TC-10 | Đăng nhập A2 chỉ có vai trò Driver, sửa vận đơn của A1. Sau đó thử bằng A1 | A2 bị từ chối, A1 thực hiện được chuyển trạng thái hợp lệ. |
-| TC-11 | Hai phiên cùng ghi sổ phân công cho X. Lặp lại với hai hóa đơn cho cùng một đơn | Mỗi cặp chỉ có một lần thành công. Kiểm tra lại trạng thái xe, hai chứng từ và liên kết đơn. |
+| TC-11 | Đồng bộ hai phiên ngay trước khi ghi. Thử riêng cùng xe, cùng nhân viên trong một ngày và ca với hai xe khác nhau, rồi hai hóa đơn cùng đơn | Mỗi cặp chỉ có một lần thành công. Kiểm tra lại trạng thái xe, hai chứng từ và liên kết đơn. |
 | TC-12 | Thử 10, 100, 500 đơn khác nhau mỗi đơn 1 kg. Lặp 20 lần mỗi cỡ, đặt lại dữ liệu giữa lần chạy | Ghi số truy vấn, trung vị và p95 thời gian ghi. Chưa đặt ngưỡng đạt về tốc độ. |
 | [TC-13](#tc-13) | Thử đơn hợp lệ, khách hàng sai và các biên giá trị. | Chỉ đơn hợp lệ được lưu ở trạng thái chờ. |
 | [TC-14](#tc-14) | Thử tuyến chuẩn, ngừng hoạt động và sai cấu trúc. | Chỉ tuyến hợp lệ được dùng cho đơn mới. |

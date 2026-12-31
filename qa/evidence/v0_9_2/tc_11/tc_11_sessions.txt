@@ -1,0 +1,23 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560 | file mode
+Base 75ffd90 + fix/staff-shift-lock | Assignment ObjectModule.bsl SHA-256
+CFED4E63E21D6A647AA52A24F97C73555CEE30DF15E0A3A5C814E2E8806C3EDC
+TC-11.B | same infobase | two thin clients | separate orders and vehicles
+Dispatcher | 20 s barrier before posting
+first
+ready 12/31/2026 10:10:46 AM
+timeout before write
+done
+Administrator + Dispatcher | second client
+Training version limitation reached
+Infobase connections limitation reached
+Blocked before concurrent writes. TC-11.A and C share this prerequisite and were not started.
+
+Single-session control only | A1 MorningShift 2026-10-12
+serial
+Dispatcher=Yes admin=No
+first 09:00 OK
+same staff 10:00 second vehicle The staff member already has an assignment in this shift.
+posted=1 first=Yes second new=Yes v1=In transit v2=Active
+after undo busy=No
+retry OK posted=Yes v1=Active v2=In transit
+done

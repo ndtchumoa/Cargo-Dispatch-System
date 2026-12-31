@@ -17,7 +17,7 @@
 | FR-11 | UC-06, UC-07 | BR-12 | TC-09 | Chờ quyết định theo ADR-002. |
 | FR-12 | UC-07 | BR-09, BR-12 | TC-05, TC-06, TC-09 | [TC-09.B đối chiếu lượt giao và số đơn tính tiền.](test_cases.md) |
 | NFR-01 | UC-03 | BR-07 | TC-10 | [TC-10.B kiểm tra tài khoản chưa gắn nhân viên.](test_cases.md) |
-| NFR-02 | UC-02, UC-06 | BR-05, BR-11 | TC-11 | Cần hai phiên độc lập. |
+| NFR-02 | UC-02, UC-06 | BR-05, BR-11 | TC-11 | [Blocked trên Training](test_results.md). Cần hai phiên độc lập trên cùng infobase. |
 | NFR-03 | UC-02 | BR-04 | TC-12 | Chưa có mốc đo ban đầu. |
 | NFR-04 | UC-01, UC-02, UC-03, UC-04, UC-05, UC-06, UC-07 | — | TC-15 | [Tái lập từ Git](test_plan.md#tc-15) và hai luồng thử nhanh. Không có BR riêng cho quy trình dựng môi trường. |
 

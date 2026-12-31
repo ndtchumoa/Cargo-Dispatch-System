@@ -68,6 +68,7 @@ Procedure ValidateAssignment(Cancel, IsPosting)
 		Return;
 	EndIf;
 
+	LockPostingResources();
 	TotalWeight = 0;
 	For Each Line In Orders Do
 		Issue = DispatchRules.GetAssignmentLineIssue(Line.Order, RouteSegment, Ref);
@@ -78,12 +79,7 @@ Procedure ValidateAssignment(Cancel, IsPosting)
 		EndIf;
 	EndDo;
 
-	If Vehicle.Status <> Enums.VehicleStatus.Active Then
-		ReportError("The vehicle is not in status Active.", "Vehicle", Cancel);
-	EndIf;
-	If DispatchRules.GetVehicleOperationalState(Vehicle) = Enums.VehicleStatus.InTransit Then
-		ReportError("The vehicle is already in transit on another assignment.", "Vehicle", Cancel);
-	EndIf;
+	ValidateVehicleState(Cancel);
 
 	If Vehicle.LoadCapacity < TotalWeight Then
 		ReportError("Planned weight " + TotalWeight + " kg exceeds the vehicle capacity "
@@ -92,6 +88,48 @@ Procedure ValidateAssignment(Cancel, IsPosting)
 
 	If DispatchRules.IsStaffBusy(DeliveryStaff, Date, Shift, Ref) Then
 		ReportError("The staff member already has an assignment in this shift.", "DeliveryStaff", Cancel);
+	EndIf;
+
+EndProcedure
+
+Procedure LockPostingResources()
+
+	Locks = New DataLock;
+	OrderLock = Locks.Add("Document.Order");
+	OrderLock.DataSource = Orders;
+	OrderLock.UseFromDataSource("Ref", "Order");
+	OrderLock.Mode = DataLockMode.Exclusive;
+
+	VehicleLock = Locks.Add("Catalog.Vehicle");
+	VehicleLock.SetValue("Ref", Vehicle);
+	VehicleLock.Mode = DataLockMode.Shared;
+
+	StateLock = Locks.Add("InformationRegister.VehicleOperationalStatus");
+	StateLock.SetValue("Vehicle", Vehicle);
+	StateLock.Mode = DataLockMode.Exclusive;
+	Locks.Lock();
+
+EndProcedure
+
+Procedure ValidateVehicleState(Cancel)
+
+	If Vehicle.Status <> Enums.VehicleStatus.Active Then
+		ReportError("The vehicle is not in status Active.", "Vehicle", Cancel);
+		Return;
+	EndIf;
+
+	// A new vehicle has no record. An existing record must explicitly allow dispatch.
+	Operational = InformationRegisters.VehicleOperationalStatus.CreateRecordManager();
+	Operational.Vehicle = Vehicle;
+	Operational.Read();
+	If Not Operational.Selected() Then
+		Return;
+	EndIf;
+
+	If Operational.State = Enums.VehicleStatus.InTransit Then
+		ReportError("The vehicle is already in transit on another assignment.", "Vehicle", Cancel);
+	ElsIf Operational.State <> Enums.VehicleStatus.Active Then
+		ReportError("The operational status of the vehicle must be Active.", "Vehicle", Cancel);
 	EndIf;
 
 EndProcedure

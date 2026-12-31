@@ -19,6 +19,12 @@ Procedure BeforeWrite(Cancel, WriteMode, PostingMode)
 	StoredStatus = Undefined;
 	If Not IsNew() Then
 		StoredStatus = Ref.Status;
+		If Weight <> Ref.Weight Then
+			ValidateWeightChange(Cancel);
+			If Cancel Then
+				Return;
+			EndIf;
+		EndIf;
 	EndIf;
 
 	If DeletionMark Then
@@ -49,6 +55,21 @@ Procedure BeforeWrite(Cancel, WriteMode, PostingMode)
 		EndIf;
 	Else
 		ValidateFrozenOrder(StoredStatus, Cancel);
+	EndIf;
+
+EndProcedure
+
+Procedure ValidateWeightChange(Cancel)
+
+	// Posting locks the same orders before checking the vehicle load.
+	Locks = New DataLock;
+	OrderLock = Locks.Add("Document.Order");
+	OrderLock.SetValue("Ref", Ref);
+	OrderLock.Mode = DataLockMode.Exclusive;
+	Locks.Lock();
+
+	If DispatchRules.IsOrderInPostedAssignment(Ref) Then
+		ReportError("Undo the open assignment before changing the order weight.", "Weight", Cancel);
 	EndIf;
 
 EndProcedure

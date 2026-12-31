@@ -1,0 +1,34 @@
+2026-12-31 UTC+7 | Windows | 1C:Enterprise Training 8.3.25.1560 | file mode
+Base 75ffd90 + fix/staff-shift-lock | Assignment ObjectModule.bsl SHA-256
+CFED4E63E21D6A647AA52A24F97C73555CEE30DF15E0A3A5C814E2E8806C3EDC
+Empty infobase | LoadConfigFromFiles + UpdateDBCfg | no test module
+Configuration successfully updated
+CheckConfig -Server -ThinClient -ExternalConnection
+No errors found
+Separate infobase | Administrator + Dispatcher | sequential
+regression
+TC-03.D Row 2: the order is listed more than once.
+TC-03.E Vehicle is required.
+TC-03.E DeliveryStaff is required.
+TC-03.E Shift is required.
+TC-03.E At least one order is required.
+TC-03.C 1000.01 Planned weight 1,000.01 kg exceeds the vehicle capacity 1,000 kg.  busy=No
+TC-03.C 1001 Planned weight 1,001 kg exceeds the vehicle capacity 1,000 kg.
+TC-03.B 1000 fresh vehicle OK posted=Yes
+TC-03.A 999.99 posted=Yes state=In transit
+TC-04.B The staff member already has an assignment in this shift.
+TC-04.C The vehicle is already in transit on another assignment.
+TC-04.A afternoon OK
+TC-04.A next day OK
+TC-04.D Maintenance The vehicle is not in status Active.
+TC-04.D Inactive The vehicle is not in status Active.
+TC-03.F attempted=450 Undo the open assignment before changing the order weight.  stored=350 total=950 fee=70,000 posted=Yes open=Yes
+TC-03.F decrease Undo the open assignment before changing the order weight.  stored=350
+TC-03.F comment OK stored=test
+TC-03.F after undo OK stored=450 fee=90,000
+TC-03.F repost Planned weight 1,050 kg exceeds the vehicle capacity 1,000 kg.  posted=No
+TC-04.E before=Inactive result=The operational status of the vehicle must be Active.  catalog=Active after=Inactive new=Yes busy=No
+TC-04.E before=Maintenance result=The operational status of the vehicle must be Active.  catalog=Active after=Maintenance new=Yes busy=No
+TC-04.E before=Active result=OK catalog=Active after=In transit new=No busy=Yes
+TC-04.E blank record The operational status of the vehicle must be Active.
+done

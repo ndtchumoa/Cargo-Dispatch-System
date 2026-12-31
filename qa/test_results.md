@@ -1,5 +1,18 @@
 # Biên bản kiểm thử
 
+## Kiểm tra trùng ca sau v0.9.1
+
+**31/12/2026 (UTC+7) · TC-11 vẫn Blocked.** Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Bản thử từ `75ffd90` trên nhánh `fix/staff-shift-lock`. Thư mục `v0_9_2` là mốc thử dự kiến. Ba infobase mới dùng cùng mã Assignment, gồm một bản nguyên cấu hình và hai bản có thủ tục thử tạm.
+
+| Ca | Kết quả | Quan sát |
+| --- | --- | --- |
+| TC-11.B | Blocked | Dispatcher chờ trước khi ghi. Training từ chối kết nối của phiên quản trị kiêm điều phối. Hết 20 giây, phiên đầu thoát trước lệnh ghi. |
+| TC-11.A và TC-11.C | Blocked | Chưa khởi chạy tranh xe và hóa đơn do thiếu cùng điều kiện hai phiên. |
+| Đối chứng tuần tự | Passed | Dispatcher không có quyền quản trị ghi A1 lúc 09:00. Lúc 10:00 cùng ca sáng ngày 12/10/2026, đơn khác và xe khác bị từ chối. Còn một phiếu ghi sổ, xe thứ hai vẫn Active. Sau hủy ghi sổ, ca trống và phiếu thứ hai ghi được. |
+| TC-03.A–F và TC-04.A–E | Passed | 11/11 biến thể hồi quy tuần tự đạt, gồm khác ca và khác ngày. CheckConfig không báo lỗi trên bản không gắn mã thử. |
+
+[Nhật ký hai phiên và đối chứng](evidence/v0_9_2/tc_11/tc_11_sessions.txt) · [Kiểm tra cấu hình và hồi quy](evidence/v0_9_2/tc_11/assignment_regression.txt). Chưa xác minh được tác dụng của khóa khi có tranh chấp. Chạy lại [TC-11.A–C](test_cases.md) trên cùng infobase hỗ trợ hai phiên, đối chiếu dữ liệu sau khi cả hai giao dịch kết thúc.
+
 ## Kiểm thử lại phân công sau v0.9.0
 
 **31/12/2026 (UTC+7) · TC-03.F và TC-04.E đạt.** Đã chạy 11 biến thể TC-03.A–F và TC-04.A–E trên Windows, 1C:Enterprise Training 8.3.25.1560. Mốc đối chứng là `9693a6f`, bản sửa ở nhánh `fix/assignment-validation`. Nhật ký ghi SHA-256 của hai mô-đun sửa. Thư mục `v0_9_1` dùng cho bản vá dự kiến, chưa phát hành.

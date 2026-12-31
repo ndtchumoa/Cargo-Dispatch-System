@@ -20,6 +20,8 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Fixed
 
+- Lock the staff record before checking shift availability during assignment posting. Concurrent verification remains blocked on Training.
+
 - Prevent weight changes on open assignments and reject conflicting or empty vehicle state records before posting.
 
 - Preserve same-day return timestamps and check driver ownership without granting direct session parameter access.

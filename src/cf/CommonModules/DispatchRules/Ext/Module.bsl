@@ -282,42 +282,18 @@ Function HasNewerAssignment(AssignmentRef) Export
 
 EndFunction
 
-// Releases a vehicle after the last active waybill closes. Returns an empty string or a refusal reason.
+// The form calls this outside the waybill posting transaction.
 Function ReleaseVehicleManually(AssignmentRef) Export
 
-	If Not AssignmentRef.Posted Then
-		Return "Only a posted assignment can release its vehicle.";
-	EndIf;
-	If HasNewerAssignment(AssignmentRef) Then
-		Return "A newer assignment exists for this vehicle.";
-	EndIf;
-
-	Query = New Query;
-	Query.Text =
-	"SELECT
-	|	COUNT(*) AS WaybillCount,
-	|	ISNULL(SUM(CASE WHEN Waybills.Status = &InTransit THEN 1 ELSE 0 END), 0) AS InTransitCount
-	|FROM
-	|	Document.WaybillDetail AS Waybills
-	|WHERE
-	|	Waybills.Assignment = &Assignment
-	|	AND Waybills.Posted = TRUE
-	|	AND Waybills.DeletionMark = FALSE";
-	Query.SetParameter("Assignment", AssignmentRef);
-	Query.SetParameter("InTransit", Enums.OrderStatus.InTransit);
-
-	Selection = Query.Execute().Select();
-	Selection.Next();
-
-	If Selection.WaybillCount = 0 Then
-		Return "No waybill exists: undo the posting of the assignment instead.";
-	EndIf;
-	If Selection.InTransitCount > 0 Then
-		Return "Some goods are still in transit on this assignment.";
-	EndIf;
-
-	SetVehicleOperationalState(AssignmentRef.Vehicle, Enums.VehicleStatus.Active);
-	Return "";
+	BeginTransaction();
+	Try
+		Issue = TryReleaseVehicle(AssignmentRef);
+		CommitTransaction();
+	Except
+		RollbackTransaction();
+		Raise;
+	EndTry;
+	Return Issue;
 
 EndFunction
 
@@ -344,8 +320,21 @@ Procedure ReleaseVehicleIfAssignmentComplete(AssignmentRef) Export
 		Return;
 	EndIf;       
 	
-	If HasNewerAssignment(AssignmentRef) Then
-		Return;
+	Issue = TryReleaseVehicle(AssignmentRef);
+
+EndProcedure
+
+// A missing pickup is unfinished work, even if no waybill remains in transit.
+Function TryReleaseVehicle(AssignmentRef)
+
+	Locks = New DataLock;
+	StateLock = Locks.Add("InformationRegister.VehicleOperationalStatus");
+	StateLock.SetValue("Vehicle", AssignmentRef.Vehicle);
+	StateLock.Mode = DataLockMode.Exclusive;
+	Locks.Lock();
+
+	If Not IsAssignmentOpen(AssignmentRef) Then
+		Return "This assignment no longer holds the vehicle.";
 	EndIf;
 
 	TerminalStatuses = New Array;
@@ -355,32 +344,32 @@ Procedure ReleaseVehicleIfAssignmentComplete(AssignmentRef) Export
 	Query = New Query;
 	Query.Text =
 	"SELECT
-	|	COUNT(DISTINCT Lines.Order) AS Total
+	|	COUNT(Lines.Order) AS Total,
+	|	COUNT(Waybills.Ref) AS Completed
 	|FROM
 	|	Document.Assignment.Orders AS Lines
+	|		LEFT JOIN Document.WaybillDetail AS Waybills
+	|		ON Waybills.Assignment = Lines.Ref
+	|			AND Waybills.Order = Lines.Order
+	|			AND Waybills.RouteSegment = Lines.Ref.RouteSegment
+	|			AND Waybills.Posted = TRUE
+	|			AND Waybills.DeletionMark = FALSE
+	|			AND Waybills.Status IN (&TerminalStatuses)
 	|WHERE
-	|	Lines.Ref = &Assignment
-	|;
-	|SELECT
-	|	COUNT(DISTINCT Waybills.Order) AS Completed
-	|FROM
-	|	Document.WaybillDetail AS Waybills
-	|WHERE
-	|	Waybills.Assignment = &Assignment
-	|	AND Waybills.Posted = TRUE
-	|	AND Waybills.Status IN (&TerminalStatuses)";	
+	|	Lines.Ref = &Assignment";
 	Query.SetParameter("Assignment", AssignmentRef);
 	Query.SetParameter("TerminalStatuses", TerminalStatuses);
 
-	Results = Query.ExecuteBatch();
-	Total = Results[0].Unload()[0].Total;
-	Completed = Results[1].Unload()[0].Completed;
-
-	If Total > 0 And Total = Completed Then
-		SetVehicleOperationalState(AssignmentRef.Vehicle, Enums.VehicleStatus.Active);
+	Selection = Query.Execute().Select();
+	Selection.Next();
+	If Selection.Total = 0 Or Selection.Total <> Selection.Completed Then
+		Return "Every order must be delivered or returned before releasing the vehicle.";
 	EndIf;
 
-EndProcedure
+	SetVehicleOperationalState(AssignmentRef.Vehicle, Enums.VehicleStatus.Active);
+	Return "";
+
+EndFunction
 
 // Returns display hours for a shift key, falling back to the key itself.
 Function GetShiftPresentation(Shift) Export

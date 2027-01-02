@@ -4,6 +4,15 @@
 		Return;
 	EndIf;
 
+	If IsNew() Or Owner <> Ref.Owner Or StartPoint <> Ref.StartPoint
+		Or EndPoint <> Ref.EndPoint Or SequenceNumber <> Ref.SequenceNumber
+		Or Length <> Ref.Length Or DeletionMark <> Ref.DeletionMark Then
+		CheckAssignedRoutes(Cancel);
+		If Cancel Then
+			Return;
+		EndIf;
+	EndIf;
+
 	If DeletionMark Then
 		If Not IsNew() And Not Ref.DeletionMark Then
 			CheckDeletionAllowed(Cancel);
@@ -101,3 +110,67 @@ Procedure CheckDeletionAllowed(Cancel)
 	EndIf;
 
 EndProcedure
+// An owner change affects both routes. Posting takes a shared lock on the same route.
+Procedure CheckAssignedRoutes(Cancel)
+
+	Routes = New Array;
+	If ValueIsFilled(Owner) Then
+		Routes.Add(Owner);
+	EndIf;
+	If Not IsNew() And Owner <> Ref.Owner Then
+		Routes.Add(Ref.Owner);
+	EndIf;
+	If Routes.Count() = 0 Then
+		Return;
+	EndIf;
+
+	Locks = New DataLock;
+	For Each RouteRef In Routes Do
+		RouteLock = Locks.Add("Catalog.Route");
+		RouteLock.SetValue("Ref", RouteRef);
+		RouteLock.Mode = DataLockMode.Exclusive;
+	EndDo;
+	Locks.Lock();
+
+	If HasOpenAssignments(Routes) Then
+		ReportError("Không thể sửa chặng khi tuyến còn phiếu phân công đang mở.", Cancel);
+	EndIf;
+
+EndProcedure
+
+// Catalog editors need only a yes/no answer, even without access to dispatch records.
+Function HasOpenAssignments(Routes)
+
+	PreviousMode = PrivilegedMode();
+	SetPrivilegedMode(True);
+	Try
+		Query = New Query;
+		Query.Text =
+		"SELECT
+		|	Assignments.Ref AS Ref
+		|FROM
+		|	Document.Assignment AS Assignments
+		|WHERE
+		|	Assignments.Posted = TRUE
+		|	AND Assignments.RouteSegment.Owner IN (&Routes)
+		|	AND Assignments.Vehicle IN
+		|		(SELECT States.Vehicle FROM InformationRegister.VehicleOperationalStatus AS States
+		|		WHERE States.State = &InTransit)";
+		Query.SetParameter("Routes", Routes);
+		Query.SetParameter("InTransit", Enums.VehicleStatus.InTransit);
+		Selection = Query.Execute().Select();
+		Found = False;
+		While Selection.Next() Do
+			If DispatchRules.IsAssignmentOpen(Selection.Ref) Then
+				Found = True;
+				Break;
+			EndIf;
+		EndDo;
+	Except
+		SetPrivilegedMode(PreviousMode);
+		Raise;
+	EndTry;
+	SetPrivilegedMode(PreviousMode);
+	Return Found;
+
+EndFunction

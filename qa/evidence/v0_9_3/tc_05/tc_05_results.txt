@@ -1,0 +1,10 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: qa_disp (SystemAdministrator + Dispatcher)
+
+CASE|TC-05.A|PASS|pickup=10/12/2026 8:00:00 AM order=In transit balance=1
+CASE|TC-05.D|PASS|Posting cannot be undone: waybills already reference this assignment. / Failed to save "Assignment 000000001 dated 10/12/2026 7:00:00 AM"!
+CASE|TC-05.B|PASS|waybills=2 balance=1 X=Active reportRows=1
+CASE|TC-05.E|PASS|repeat=[] waybills=2 balance=1
+CASE|TC-05.C|PASS|draft=[The assignment is not posted.] not listed=[The order is not listed in this assignment.]

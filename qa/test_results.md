@@ -1,5 +1,128 @@
 # Biên bản kiểm thử
 
+## Kết quả v0.9.3
+
+Ứng viên `39392dd` có 60 `Passed`, 6 `Blocked` (TC-11.A–F), 0 `Not Run`. Đã chạy 60/66 ca (90,9%), đạt 60/60 ca đã chạy. Tám ca thuộc [các mốc sau](traceability_matrix.md) nằm ngoài mẫu số.
+
+**Cách chạy ngày 2027-01-03 (UTC+7).** Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Riêng [TC-15.A](evidence/v0_9_3/tc_15/tc_15_clean_clone.md) chạy từ clone sạch tại `39392dd`. Nguồn của 59 ca trước là `ac772bd` cộng working tree chưa commit, xem [blob các module](#kiểm-tra-cấu-hình-v093). Bản sao `src/cf` được gắn mã thử tạm ngoài Git, gọi đối tượng và dịch vụ phía máy chủ trên infobase thử với dữ liệu giả ngày D = 12/10/2026 theo [kịch bản](test_cases.md).
+
+Giới hạn của kết quả:
+
+- Chưa thao tác qua giao diện, kể cả nhập liệu của TC-13.
+- TC-13.B–G chạy bằng quyền đầy đủ, không phải `OrderIntakeClerk` như [kế hoạch](test_plan.md#tc-13).
+- Chủ dự án đã [duyệt sáu quy tắc](acceptance_report.md#sáu-quy-tắc-đã-duyệt) của TC-03.G–H và TC-04.F–I ngày 2027-01-03.
+
+| Mã | Vai trò | Trạng thái | Thực tế | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| TC-01.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 99 / 99,99 / 100 / 199,99 / 200 kg cho 9.900 / 9.999 / 15.000 / 29.999 / 40.000 | [log](evidence/v0_9_3/tc_01/tc_01_results.txt) |
+| TC-01.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 99,99 km cho 49.995, 100 km báo thiếu giá | [log](evidence/v0_9_3/tc_01/tc_01_results.txt) |
+| TC-01.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 1.999,99 kg cho 399.998, 2.000 kg thiếu giá | [log](evidence/v0_9_3/tc_01/tc_01_results.txt) |
+| TC-01.D | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Bậc chồng lấn bị từ chối, cước giữ 25.000 | [log](evidence/v0_9_3/tc_01/tc_01_results.txt) |
+| TC-02.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | D−1 23:59:59 cho 15.000, D 00:00 cho 25.000 | [log](evidence/v0_9_3/tc_02/tc_02_results.txt) |
+| TC-02.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Ngày trước kỳ giá đầu, đơn không lưu được | [log](evidence/v0_9_3/tc_02/tc_02_results.txt) |
+| TC-03.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 999,99 kg ghi sổ được | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 1.000 kg ghi sổ được | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 1.000,01 và 1.001 kg bị chặn | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.D | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Đơn trùng dòng bị chặn | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.E | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Bốn trường thiếu đều bị chặn | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.F | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Chặn sửa tải khi phiếu mở, sau hủy ghi lại 1.050 kg bị chặn | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.G | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Chặn đổi tuyến khi phiếu mở, sau hủy đổi được, cước 25.000 | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-03.H | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Chặn đổi điểm và độ dài chặng khi phiếu mở, tuyến không dùng vẫn sửa được | [log](evidence/v0_9_3/tc_03/tc_03_results.txt) |
+| TC-04.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Khác ca và ngày kế tiếp ghi được | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Trùng nhân viên cùng ca bị chặn | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Xe đang đi bị chặn | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.D | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Danh mục Maintenance, Inactive bị chặn | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.E | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Sổ Inactive, Maintenance, trống bị chặn, đối chứng ghi được | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.F | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Xe còn giữ sau đơn đầu, chặn trả tay và phân lại, Active sau đơn cuối | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.G | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Hủy giữ Maintenance hoặc Inactive, đối chứng thường về Active. Trạng thái tiền đề đặt bằng mã máy chủ | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.H | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Xe đánh dấu xóa bị chặn, bỏ dấu ghi được | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-04.I | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Nhân viên đánh dấu xóa bị chặn, thay người ghi được | [log](evidence/v0_9_3/tc_04/tc_04_results.txt) |
+| TC-05.A | SystemAdministrator + Dispatcher | Passed | Nhận hàng, đơn đang đi, số dư 1 | [log](evidence/v0_9_3/tc_05/tc_05_results.txt) |
+| TC-05.B | SystemAdministrator + Dispatcher | Passed | Một vận đơn chờ tại B, X rảnh | [log](evidence/v0_9_3/tc_05/tc_05_results.txt) |
+| TC-05.C | SystemAdministrator + Dispatcher | Passed | Phiếu nháp và đơn ngoài phiếu bị chặn | [log](evidence/v0_9_3/tc_05/tc_05_results.txt) |
+| TC-05.D | SystemAdministrator + Dispatcher | Passed | Không hủy được phiếu đã có vận đơn | [log](evidence/v0_9_3/tc_05/tc_05_results.txt) |
+| TC-05.E | SystemAdministrator + Dispatcher | Passed | Ghi lại không sinh vận đơn mới | [log](evidence/v0_9_3/tc_05/tc_05_results.txt) |
+| TC-06.A | SystemAdministrator + Dispatcher | Passed | Delivered, số dư 0, Y rảnh | [log](evidence/v0_9_3/tc_06/tc_06_results.txt) |
+| TC-06.B | SystemAdministrator + Dispatcher | Passed | Xe chỉ rảnh sau đơn cuối | [log](evidence/v0_9_3/tc_06/tc_06_results.txt) |
+| TC-06.C | SystemAdministrator + Dispatcher | Passed | Chặn khi chặng trước chưa giao | [log](evidence/v0_9_3/tc_06/tc_06_results.txt) |
+| TC-06.D | SystemAdministrator + Dispatcher | Passed | Giờ giao sớm hơn 1 giây bị chặn, cùng giờ được nhận | [log](evidence/v0_9_3/tc_06/tc_06_results.txt) |
+| TC-07.A | SystemAdministrator + Dispatcher | Passed | Returned, một sự kiện hoàn trả, số dư 0 | [log](evidence/v0_9_3/tc_07/tc_07_results.txt) |
+| TC-07.B | SystemAdministrator + Dispatcher | Passed | Tắt hoàn trả hoặc thiếu lý do đều bị chặn | [log](evidence/v0_9_3/tc_07/tc_07_results.txt) |
+| TC-08.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Hóa đơn gồm hai đơn | [log](evidence/v0_9_3/tc_08/tc_08_results.txt) |
+| TC-08.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Đơn chưa giao hoặc đã có hóa đơn bị chặn | [log](evidence/v0_9_3/tc_08/tc_08_results.txt) |
+| TC-08.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Khác người gửi và đơn trùng bị chặn | [log](evidence/v0_9_3/tc_08/tc_08_results.txt) |
+| TC-09.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Tổng 2.025.000 khớp bản in, báo cáo ghi cước 25.000. Chính sách FR-11 vẫn chờ ADR-002 | [log](evidence/v0_9_3/tc_09/tc_09_results.txt) |
+| TC-09.B | SystemAdministrator + Dispatcher | Passed | Hai lượt giao, một đơn có hóa đơn, cước 25.000 | [log](evidence/v0_9_3/tc_09/tc_09_results.txt) |
+| TC-09.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Hóa đơn đã trả tiền không sửa hoặc đánh dấu xóa được | [log](evidence/v0_9_3/tc_09/tc_09_results.txt) |
+| TC-10.A | Driver (thin client) | Passed | A1 nhận đúng một lần, A2 không thấy và bị từ chối | [log](evidence/v0_9_3/tc_10/tc_10_results.txt) |
+| TC-10.B | Driver (thin client) | Passed | Tài khoản chưa gắn nhân viên bị từ chối | [log](evidence/v0_9_3/tc_10/tc_10_results.txt) |
+| TC-11.A | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-11.B | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-11.C | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-11.D | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-11.E | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-11.F | — | Blocked | Training không cho hai phiên, chưa chạy | [lý do](#tc-11-chưa-đạt-ở-v093) |
+| TC-12.A | SystemAdministrator + Dispatcher | Passed | 60 mẫu hợp lệ, xem bảng dưới. Không đánh giá ngưỡng tốc độ | [log](evidence/v0_9_3/tc_12/tc_12_timings.txt) |
+| TC-13.A | OrderIntakeClerk (thin client) và quản trị | Passed | Đơn chờ, cước 25.000 | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Trùng người gửi và nhận bị chặn | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Thiếu từng bên bị chặn | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.D | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | 0 kg bị chặn | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.E | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | −0,01 thành 0 ở lớp đối tượng rồi bị chặn | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.F | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | −1 thành 0 ở lớp đối tượng, không lưu giá trị âm. Đơn khai báo 0 lưu được | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-13.G | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Khách đã đánh dấu xóa bị chặn | [log](evidence/v0_9_3/tc_13/tc_13_results.txt) |
+| TC-14.A | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Tuyến 50 km cho cước 25.000 | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.B | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Tuyến Suspended bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.C | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Tuyến không có chặng bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.D | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Chặng không nối tiếp bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.E | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Số thứ tự trùng bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.F | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Thứ tự không bắt đầu từ 1 hoặc bị khuyết bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.G | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Độ dài 0 và −1 bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-14.H | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Điểm đầu trùng điểm cuối bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
+| TC-15.A | SystemAdministrator + Dispatcher, kiểm tra đăng nhập theo vai trò | Passed | Clone sạch trước và sau. CheckConfig đạt, 2 lượt giao, 1 lượt trả, 1 hóa đơn Paid 25.000 VND khớp bản in và báo cáo | [Log](evidence/v0_9_3/tc_15/tc_15_clean_clone.md) |
+| TC-16.A | SystemAdministrator + Dispatcher | Passed | Bản phục hồi khớp nguồn, hai luồng thử nhanh đạt, nguồn không đổi | [log](evidence/v0_9_3/tc_16/tc_16_restore.txt) |
+
+### TC-12.A ở v0.9.3
+
+| Số đơn 1 kg | Số mẫu | Trung vị (ms) | p95 (ms) | Lời gọi Query.Execute trong DispatchRules |
+| --- | --- | --- | --- | --- |
+| 10 | 20 | 54,5 | 78 | 31 |
+| 100 | 20 | 413,5 | 566 | 301 |
+| 500 | 20 | 10.872,5 | 12.460 | 1.501 |
+
+p95 là mẫu thứ 19 sau sắp xếp. Ở cỡ 500, năm lượt đầu mất 5,4–6,2 giây, phần lớn lượt sau mất 8–14 giây, chưa xác định nguyên nhân. Không so trực tiếp với số đo ở lượt trước vì điều kiện máy không được kiểm soát.
+
+### TC-16.A ở v0.9.3
+
+Sao lưu `.dt` 359.229 byte, SHA-256 `9DA039B5813B22576B48EF50AB87E041299E5792AB3B5C9FE014E756CA797B7D`, không đưa lên Git. Phục hồi vào infobase trống. Bảng đối soát gồm đơn đủ bốn trạng thái, phiếu, vận đơn với giờ nhận, giao, trả, hóa đơn đã trả tiền, số dư theo điểm và trạng thái xe. Tổng tiền hóa đơn đối chiếu qua cước, giá trị khai báo và liên kết đơn, không đọc thành một số riêng. Chưa ghi thời gian phục hồi.
+
+### Kiểm tra cấu hình v0.9.3
+
+Ngày 2027-01-02 trên Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Dùng Designer trên infobase tạm mới, không nạp dữ liệu nghiệp vụ. Nguồn là working tree tại `ac772bd` với bốn module BSL dưới đây. Đối chiếu bằng `git hash-object <đường_dẫn>` từ gốc kho.
+
+| Module trong `src/cf` | Git blob |
+| --- | --- |
+| `Catalogs/RouteSegment/Ext/ObjectModule.bsl` | `ece4d719fc800b513855119736b60c9d3598b2ec` |
+| `CommonModules/DispatchRules/Ext/Module.bsl` | `f3164f77088ab4a2c4064452f5d17bf0e110f0f3` |
+| `Documents/Assignment/Ext/ObjectModule.bsl` | `2a7ca583f07ff05a5a9c5699ee5592e7c9983bc6` |
+| `Documents/Order/Ext/ObjectModule.bsl` | `536abfc8544096c322b6435e14a333d3f7ee6076` |
+
+| Thao tác Designer | Mã thoát | Trích log |
+| --- | --- | --- |
+| `/LoadConfigFromFiles <PROJECT_ROOT>/src/cf /UpdateDBCfg` | 0 | `Configuration successfully updated` |
+| `/CheckConfig -Server -ThinClient -ExternalConnection` | 0 | `No errors found` |
+
+Ngày 2027-01-03 chạy lại trên infobase mới với cùng bốn blob: nạp, cập nhật và CheckConfig đều mã 0, `No errors found`. CheckConfig chỉ xác nhận cấu hình, kết quả nghiệp vụ nằm ở bảng trên. Không tính lần nạp từ working tree là TC-15.A trên clone sạch.
+
+### TC-11 chưa đạt ở v0.9.3
+
+**Ghi nhận 2027-01-02.** TC-11.A–F cần hai phiên trên cùng infobase. Máy kiểm thử chỉ có 1C:Enterprise Training 8.3.25.1560, nền tảng đã từ chối phiên thứ hai ở [lần thử TC-11.B](evidence/v0_9_2/tc_11/tc_11_sessions.txt). Không chạy lại trong lần ghi nhận này. Số cặp đã chạy: 0. Số cặp chồng lấn: 0.
+
+- Chủ dự án chấp nhận phát hành khi TC-11 chưa đạt nếu không xử lý được. Ngoại lệ chỉ áp dụng cho TC-11 ở v0.9.3.
+- Rủi ro: chưa chứng minh được hệ thống ngăn hai phiên cùng giữ một xe hoặc ca, lập hai hóa đơn cho một đơn, nhận trùng một đơn hay mất cập nhật tải.
+- Để đóng: chạy TC-11.A–F trên môi trường cho phép hai phiên.
+
+Các mục dưới đây giữ kết quả của những lần thử trước.
+
 ## Kiểm tra trùng ca sau v0.9.1
 
 **31/12/2026 (UTC+7) · TC-11 vẫn Blocked.** Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Bản thử từ `75ffd90` trên nhánh `fix/staff-shift-lock`. Thư mục `v0_9_2` là mốc thử dự kiến. Ba infobase mới dùng cùng mã Assignment, gồm một bản nguyên cấu hình và hai bản có thủ tục thử tạm.

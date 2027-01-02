@@ -1,0 +1,8 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: qa_a1 / qa_a2 / qa_none (Driver only, thin client)
+
+CASE|TC-10.A|PASS|owner visible=1 pickup=[] repeat=[] waybills=1 balance=1
+CASE|TC-10.A|PASS|qa_a2 visible=0 pickup=[You can only handle your own assignments.] waybills=0
+CASE|TC-10.B|PASS|qa_none visible=0 pickup=[You can only handle your own assignments.] waybills=0

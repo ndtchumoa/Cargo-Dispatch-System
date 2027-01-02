@@ -1,0 +1,71 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: qa_disp (SystemAdministrator + Dispatcher)
+# Row: TC-12 size sample milliseconds calls=<Query.Execute calls in DispatchRules>; p95 = 19th of 20
+
+BEGIN PERF
+TC-12 10 1 84 calls=31
+TC-12 10 2 57 calls=31
+TC-12 10 3 53 calls=31
+TC-12 10 4 61 calls=31
+TC-12 10 5 50 calls=31
+TC-12 10 6 55 calls=31
+TC-12 10 7 54 calls=31
+TC-12 10 8 56 calls=31
+TC-12 10 9 60 calls=31
+TC-12 10 10 51 calls=31
+TC-12 10 11 53 calls=31
+TC-12 10 12 68 calls=31
+TC-12 10 13 78 calls=31
+TC-12 10 14 60 calls=31
+TC-12 10 15 61 calls=31
+TC-12 10 16 50 calls=31
+TC-12 10 17 49 calls=31
+TC-12 10 18 51 calls=31
+TC-12 10 19 51 calls=31
+TC-12 10 20 45 calls=31
+CASE|TC-12.A|PASS|size=10 median=54.5 p95=78 min=45 max=84 queryExecute=31
+TC-12 100 1 464 calls=301
+TC-12 100 2 594 calls=301
+TC-12 100 3 566 calls=301
+TC-12 100 4 468 calls=301
+TC-12 100 5 449 calls=301
+TC-12 100 6 486 calls=301
+TC-12 100 7 387 calls=301
+TC-12 100 8 403 calls=301
+TC-12 100 9 401 calls=301
+TC-12 100 10 415 calls=301
+TC-12 100 11 403 calls=301
+TC-12 100 12 430 calls=301
+TC-12 100 13 394 calls=301
+TC-12 100 14 382 calls=301
+TC-12 100 15 413 calls=301
+TC-12 100 16 409 calls=301
+TC-12 100 17 430 calls=301
+TC-12 100 18 380 calls=301
+TC-12 100 19 407 calls=301
+TC-12 100 20 414 calls=301
+CASE|TC-12.A|PASS|size=100 median=413.5 p95=566 min=380 max=594 queryExecute=301
+TC-12 500 1 6175 calls=1501
+TC-12 500 2 6137 calls=1501
+TC-12 500 3 5552 calls=1501
+TC-12 500 4 5704 calls=1501
+TC-12 500 5 5411 calls=1501
+TC-12 500 6 11333 calls=1501
+TC-12 500 7 12460 calls=1501
+TC-12 500 8 11973 calls=1501
+TC-12 500 9 11828 calls=1501
+TC-12 500 10 10428 calls=1501
+TC-12 500 11 5923 calls=1501
+TC-12 500 12 10634 calls=1501
+TC-12 500 13 11801 calls=1501
+TC-12 500 14 11174 calls=1501
+TC-12 500 15 11183 calls=1501
+TC-12 500 16 8311 calls=1501
+TC-12 500 17 8155 calls=1501
+TC-12 500 18 14001 calls=1501
+TC-12 500 19 12013 calls=1501
+TC-12 500 20 11111 calls=1501
+CASE|TC-12.A|PASS|size=500 median=10872.5 p95=12460 min=5411 max=14001 queryExecute=1501
+END PERF

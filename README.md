@@ -20,9 +20,11 @@ Trên tuyến A → B → C, khi tài xế giao hàng tại B, hệ thống tạ
 
 ## Kết quả kiểm thử
 
-Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. [Kiểm thử lại](qa/test_results.md) xác nhận hoàn trả trong ngày và quyền nhận hàng của tài xế. Đã đối soát [hai lô 8 và 64 đơn](qa/demo_experiments.md). Hai luồng thử nhanh đạt khi dựng từ commit `60c277a`. Kiểm thử đồng thời còn bị giới hạn kết nối.
+**v0.9.3 đang trình duyệt phát hành theo ngoại lệ TC-11.** Ngày 2027-01-02, Designer đã nạp bản sửa phân công vào infobase trống, cập nhật cơ sở dữ liệu và [kiểm tra cấu hình](qa/test_results.md#kiểm-tra-cấu-hình-v093) thành công. Ngày 2027-01-03, trong 66 ca của vòng này, 60 ca đạt, gồm [TC-15.A từ clone sạch](qa/evidence/v0_9_3/tc_15/tc_15_clean_clone.md) tại `39392dd`. Sáu ca TC-11 bị chặn do giới hạn hai phiên. Hai luồng nghiệp vụ chạy phía máy chủ. Xem [điều kiện nghiệm thu](qa/acceptance_report.md).
 
-[Xem biên bản kiểm thử](qa/test_results.md) · [Kịch bản TC-01–15](qa/test_plan.md)
+**Các lần thử trước.** Đã nạp cấu hình vào infobase trống bằng 1C:Enterprise Training **8.3.25.1560** và cập nhật cấu trúc dữ liệu thành công. Designer không báo lỗi khi kiểm tra ba ngữ cảnh đã chọn. [Kiểm thử lại](qa/test_results.md) xác nhận hoàn trả trong ngày và quyền nhận hàng của tài xế. Đã đối soát [hai lô 8 và 64 đơn](qa/demo_experiments.md). Hai luồng thử nhanh đạt khi dựng từ commit `60c277a`. Kiểm thử đồng thời còn bị giới hạn kết nối.
+
+[Xem biên bản kiểm thử](qa/test_results.md) · [Kịch bản TC-01–16](qa/test_plan.md)
 
 ## Chạy trên máy
 

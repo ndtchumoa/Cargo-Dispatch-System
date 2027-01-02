@@ -2,13 +2,24 @@
 
 Bản vá sau `9693a6f` sửa TC-03.F và TC-04.E trong Order và Assignment. Xem [kiểm thử đối chứng](../../qa/test_results.md). Không đổi metadata, phân quyền hoặc biểu mẫu.
 
+## Bản làm việc v0.9.3
+
+[CheckConfig đã đạt](../../qa/test_results.md#kiểm-tra-cấu-hình-v093). Các [ca tuần tự](../../qa/test_results.md#vòng-dự-kiến-v093) cho những hành vi dưới đây đạt ngày 2027-01-03. Tranh chấp giữa hai phiên (TC-11) chưa được kiểm tra.
+
+| Ca | Cách xử lý |
+| --- | --- |
+| TC-03.F–G | `Order` khóa đơn khi đổi khối lượng hoặc tuyến. Nếu còn phiếu mở, hệ thống từ chối ghi và chỉ rõ trường cần sửa. |
+| TC-03.H | [RouteSegment](../../src/cf/Catalogs/RouteSegment/Ext/ObjectModule.bsl) khóa độc quyền tuyến khi thay đổi cấu trúc chặng. Khi chuyển chặng sang tuyến khác, kiểm tra cả hai tuyến. Phiếu mở chặn thay đổi. Ghi sổ phân công dùng khóa chia sẻ trên tuyến. |
+| TC-04.F, TC-06.B | [DispatchRules](../../src/cf/CommonModules/DispatchRules/Ext/Module.bsl) đối chiếu từng dòng phiếu với vận đơn cùng đơn và chặng khi trả xe tự động hoặc thủ công. Đơn chưa nhận vẫn giữ xe. |
+| TC-04.G–I | Hủy ghi sổ chỉ trả xe đang `InTransit` khi không có phiếu mới hơn. Khi ghi sổ, kiểm tra lại dấu xóa của xe và nhân viên sau khi khóa. |
+
 ## Điều kiện đã có
 
 [ValidateAssignment](../../src/cf/Documents/Assignment/Ext/ObjectModule.bsl) kiểm tra chặng, ca, dòng trống và đơn trùng ngay khi ghi. Bản nháp được phép thiếu tài nguyên. Khi ghi sổ, hàm kiểm tra tính sẵn sàng của từng đơn và cộng khối lượng dòng hợp lệ. Dòng lỗi đã đặt `Cancel = True` nên tổng tạm không được dùng để cho phép ghi sổ.
 
 [IsStaffBusy](../../src/cf/CommonModules/DispatchRules/Ext/Module.bsl) lọc phân công đã ghi sổ theo nhân viên, cùng ngày từ đầu đến cuối ngày và cùng ca, loại trừ tham chiếu hiện tại. TC-04 chứng minh hai tình huống tuần tự. Chưa có kết luận cho hai phiên ghi cùng lúc.
 
-## Kiểm soát khi ghi
+## Kiểm soát khi ghi ở v0.9.2
 
 [Order](../../src/cf/Documents/Order/Ext/ObjectModule.bsl) chỉ lấy khóa riêng khi khối lượng của đơn đã lưu thay đổi. Sau khi khóa, IsOrderInPostedAssignment kiểm tra phiếu đã ghi sổ còn giữ xe theo IsAssignmentOpen. Chỉ cần một phiếu đang mở để từ chối thay đổi. Quy tắc đóng băng sau nhận hàng vẫn áp dụng.
 

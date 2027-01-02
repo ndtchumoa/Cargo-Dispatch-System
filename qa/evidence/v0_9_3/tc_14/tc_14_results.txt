@@ -1,0 +1,17 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-14.A|PASS|distance=50
+CASE|TC-14.A|PASS|weight=100 declared=0 added=1 fee=25,000 status=Pending processing invoiceEmpty=Yes
+CASE|TC-14.B|PASS|weight=100 declared=0 added=0 Only routes with status Active can be used. / Failed to save: "Order"!
+CASE|TC-14.C|PASS|weight=100 declared=0 added=0 Route: The route has no segments. / Failed to save: "Order"!
+CASE|TC-14.D|PASS|segment=2 length=30 segmentWrite=[Điểm bắt đầu phải trùng điểm kết thúc của chặng trước. / Failed to save: "Route segment"!] orderWrite=[n/a]
+CASE|TC-14.E|PASS|segment=1 length=30 segmentWrite=[Số thứ tự chặng đã tồn tại trong tuyến này. / Failed to save: "Route segment"!] orderWrite=[n/a]
+CASE|TC-14.F|PASS|weight=100 declared=0 added=0 Route: SequenceNumber values must be consecutive, starting from 1. / Failed to save: "Order"!
+CASE|TC-14.F|PASS|segment=3 length=30 segmentWrite=[] orderWrite=[Route: SequenceNumber values must be consecutive, starting from 1. / Failed to save: "Order"!]
+CASE|TC-14.G|PASS|segment=2 length=0 segmentWrite=[Chiều dài chặng phải lớn hơn 0. / Failed to save: "Route segment"!] orderWrite=[n/a]
+CASE|TC-14.G|PASS|segment=2 length=-1 segmentWrite=[Chiều dài chặng phải lớn hơn 0. / Failed to save: "Route segment"!] orderWrite=[n/a]
+CASE|TC-14.H|PASS|segment=2 length=30 segmentWrite=[Điểm bắt đầu và điểm kết thúc của chặng phải khác nhau. / Failed to save: "Route segment"!] orderWrite=[n/a]
+NOTE TC-14.F seq 2,3 segment write:

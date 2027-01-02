@@ -1,0 +1,20 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-04.A|PASS|afternoon D=[] morning D+1=[]
+CASE|TC-04.B|PASS| The staff member already has an assignment in this shift. / Failed to post: "Assignment"!
+CASE|TC-04.C|PASS| The vehicle is already in transit on another assignment. / Failed to post: "Assignment"!
+CASE|TC-04.D|PASS|catalog Maintenance: The vehicle is not in status Active. / Failed to post: "Assignment"!
+CASE|TC-04.D|PASS|catalog Inactive: The vehicle is not in status Active. / Failed to post: "Assignment"!
+CASE|TC-04.E|PASS|register Inactive: The operational status of the vehicle must be Active. / Failed to post: "Assignment"!
+CASE|TC-04.E|PASS|register Maintenance: The operational status of the vehicle must be Active. / Failed to post: "Assignment"!
+CASE|TC-04.E|PASS|blank record: The operational status of the vehicle must be Active. / Failed to post: "Assignment"!
+CASE|TC-04.E|PASS|controls: no record=[] Active record=[]
+CASE|TC-04.F|PASS|heldAfterFirst=Yes manual=[Every order must be delivered or returned before releasing the vehicle.] reassign=[The vehicle is already in transit on another assignment. / Failed to post: "Assignment"!] second=[] X=Active waybills=2,2
+CASE|TC-04.G|PASS|undo=[] state=Maintenance reassign=[The operational status of the vehicle must be Active. / Failed to post: "Assignment"!]
+CASE|TC-04.G|PASS|undo=[] state=Inactive reassign=[The operational status of the vehicle must be Active. / Failed to post: "Assignment"!]
+CASE|TC-04.G|PASS|control: normal undo state=Active
+CASE|TC-04.H|PASS|marked=[The vehicle is marked for deletion. / Failed to post "Assignment 000000016 dated 10/12/2026 7:00:00 AM"!] unmarked=[]
+CASE|TC-04.I|PASS|marked=[The staff member is marked for deletion. / Failed to post "Assignment 000000017 dated 10/12/2026 7:00:00 AM"!] replaced=[]

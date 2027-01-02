@@ -1,6 +1,6 @@
 # Bộ kiểm thử vận chuyển hàng hóa qua nhiều chặng
 
-Mỗi dòng là một biến thể của [15 nhóm kiểm thử](test_plan.md). Mã trước dấu chấm xác định nhóm, mức ưu tiên và yêu cầu trong [ma trận truy vết](traceability_matrix.md). Ghi mã đầy đủ vào ghi chú của [biên bản](test_results.md). Các biến thể không làm tăng mẫu số 15 nhóm. Xem trạng thái từng biến thể trong [kết quả thực thi](test_results.md).
+Bộ kiểm thử có 74 biến thể thuộc [16 nhóm](test_plan.md). Vòng v0.9.3 gồm 56 ca ban đầu và 10 ca bổ sung. Tám ca còn lại dành cho các mốc sau. Tra mức ưu tiên và yêu cầu theo [ma trận](traceability_matrix.md), ghi riêng từng mã trong [biên bản](test_results.md).
 
 ## Dữ liệu và cách chạy
 
@@ -85,3 +85,33 @@ Mỗi dòng là một biến thể của [15 nhóm kiểm thử](test_plan.md). 
 | TC-11.C | Hai hóa đơn tranh cùng đơn | Một đơn đã giao đủ, chưa có hóa đơn | Hai phiên lập hai hóa đơn mới cho cùng đơn rồi cùng lưu | Chỉ một hóa đơn được lưu. Liên kết từ đơn trỏ đúng hóa đơn đó, không tính tiền hai lần. |
 | TC-12.A | Đo chi phí ghi sổ | Lô 10, 100 và 500 đơn riêng, mỗi đơn 1 kg | Đặt lại dữ liệu giữa lượt, ghi sổ 20 lần mỗi cỡ, thu số truy vấn và thời gian | Đủ 60 mẫu hợp lệ, báo cáo số truy vấn, trung vị và phân vị 95 theo cỡ lô. Chưa có ngưỡng tốc độ để kết luận đạt. |
 | TC-15.A | Tái lập từ Git | Commit xác định, môi trường mới, 1C Training 8.3.25.1560 | Thực hiện đủ [sáu bước TC-15](test_plan.md#tc-15), gồm dựng cấu hình, giao thành công, hoàn trả và đối soát | Kiểm tra cấu hình không lỗi, hai đơn riêng có hai lượt giao và một lượt trả, chỉ đơn giao đủ có hóa đơn, bản clone vẫn sạch. |
+
+## Bổ sung cho v0.9.3
+
+Chủ dự án đã [duyệt sáu quy tắc phân công](acceptance_report.md#sáu-quy-tắc-đã-duyệt) ngày 2027-01-03. Khi thử từ chối, kiểm tra cả dữ liệu sau khi mở lại và khả năng thực hiện thao tác hợp lệ tiếp theo.
+
+| Mã kiểm thử | Mục tiêu | Điều kiện đầu vào | Các bước thực hiện | Kết quả mong đợi |
+| --- | --- | --- | --- | --- |
+| TC-03.G | Đổi tuyến trên đơn đã phân công | Phiếu chuẩn đã ghi sổ, chưa nhận hàng. Tuyến A → P → C cũng hoạt động, dài 50 km | Giữ 100 kg, đổi tuyến trên đơn rồi lưu. Hủy ghi sổ hợp lệ và thử lại | Lần đầu bị chặn, đơn và phiếu vẫn cùng chặng A → B. Sau hủy và khi không còn phiếu mở, đổi được tuyến, cước vẫn 25.000 VND. |
+| TC-03.H | Sửa chặng từ danh mục tuyến | Như TC-03.G, dùng bản sao tuyến riêng | Thay B bằng P trong tuyến đang dùng, giữ nguyên độ dài. Mở lại phiếu rồi nhận hàng | Chặn sửa hoặc giữ phiên bản tuyến cũ cho đơn. Vận đơn đầu vẫn A → B, không nhảy sang P hay mất chặng. |
+| TC-04.F | Giữ xe khi còn đơn chưa nhận | Phiếu X có hai đơn cùng chặng, chỉ nhận đơn thứ nhất | Giao đơn thứ nhất tại B, thử phân X cho A2 trên phiếu khác. Nhận và giao nốt đơn thứ hai | X vẫn bận và không thể phân lại giữa hai lượt. Đơn thứ hai nhận được trên phiếu cũ. X chỉ rảnh sau khi hết việc, mỗi đơn có đúng một lượt chờ ở B. |
+| TC-04.G | Bảo toàn trạng thái bảo trì | Phiếu X đã ghi sổ, chưa nhận hàng | Chuyển sổ vận hành sang `Maintenance` theo quy trình được phép, hủy ghi sổ rồi thử phân lại | Hủy không ghi đè bảo trì thành `Active`. Không còn giữ ca theo phiếu đã hủy, X vẫn không đủ điều kiện nhận chuyến. Nếu không tạo được tiền đề, ghi `Blocked`. |
+| TC-04.H | Xe đánh dấu xóa | Phiếu nháp hợp lệ, X còn `Active` | Đánh dấu xóa X sau khi chọn xe, thử ghi sổ. Bỏ dấu rồi thử lại | Lượt đầu bị chặn, không giữ ca. Lượt sau thành công và chỉ X chuyển sang bận. |
+| TC-04.I | Nhân viên đánh dấu xóa | Phiếu nháp hợp lệ với A1 | Đánh dấu xóa A1 sau khi chọn, thử ghi sổ. Thay bằng A2 hợp lệ rồi thử lại | Lượt đầu không giữ xe hoặc ca A1. Lượt sau chỉ ghi nhận A2 và X. |
+| TC-11.D | Nhận trùng một đơn | Hai phiên được phép nhận cùng một đơn của phiếu chuẩn | Cùng xác nhận nhận lần đầu rồi đọc lại vận đơn và sổ từ phiên độc lập | Chỉ một lần nhận có hiệu lực, một vận đơn A → B, số dư 1, giờ nhận không bị ghi đè. |
+| TC-11.E | Đối chứng khác ca | Hai phiếu khác đơn, X và Y, cùng A1 ngày D, một sáng và một chiều | Ghi sổ đồng thời rồi đọc lại lịch và xe | Cả hai phiếu thành công, mỗi ca có một phiếu, cả hai xe bận đúng chuyến. |
+| TC-11.F | Sửa tải khi ghi sổ | Phiếu nháp X có 600 + 350 kg. Hai phiên đã mở phiếu và đơn thứ hai | Một phiên ghi sổ, phiên kia lưu 450 kg thay 350 kg. Đọc lại cả đơn và phiếu | Nếu sửa trước, đơn là 450 kg và phiếu 1.050 kg bị từ chối, X rảnh. Nếu ghi sổ trước, giữ 950 kg, X bận và chặn sửa. Không mất cập nhật. |
+| TC-16.A | Khôi phục dữ liệu | Bản thử có đơn chờ, đang đi, đã giao, đã trả và hóa đơn đã trả tiền | Lập bảng đối soát, sao lưu, phục hồi vào infobase trống khác, so sánh trước khi chạy hai luồng thử nhanh | Khớp từng liên kết, số dư, trạng thái xe, tổng tiền và thời điểm trả. Hai luồng đạt, bản nguồn không thay đổi. |
+
+## Ca dự kiến sau v0.9.3
+
+| Mã kiểm thử | Mục tiêu | Điều kiện đầu vào | Các bước thực hiện | Kết quả mong đợi |
+| --- | --- | --- | --- | --- |
+| TC-08.D | Sửa đơn đã lập hóa đơn | Đơn giao đủ đã có hóa đơn chưa thanh toán | Thử riêng sửa giá trị khai báo và dữ liệu tính cước trên đơn, mở lại hóa đơn và in | Theo chính sách được duyệt, chặn sửa hoặc có điều chỉnh truy vết được. Không đổi ngầm số tiền hay mất liên kết. |
+| TC-09.D | Đối soát chính sách thu | ADR-002 đã duyệt, hai đơn có cùng cước 25.000 VND, khai báo 0 và 2.000.000 VND | Tính tay từng khoản theo ADR, tách thu hộ nếu áp dụng. Lập và thanh toán riêng, so với bản in và báo cáo theo tuyến | Tổng cước là 50.000 VND. Từng khoản phải thu và tổng theo đúng ADR, không đếm lại theo chặng. Ghi rõ chỉ tiêu nào chỉ phản ánh cước. |
+| TC-10.C | Quyền từng vai trò | Sáu tài khoản đơn vai trò theo [ma trận quyền](../docs/technical/permissions.md) | Từng tài khoản mở danh sách, thử đọc, sửa, ghi sổ phiếu và xem hóa đơn qua giao diện và dịch vụ tương ứng | Đối chiếu từng quyền với ma trận đã duyệt và phạm vi dữ liệu. Lệnh bị cấm không làm thay đổi dữ liệu. Ghi riêng quyền quản trị. |
+| TC-10.D | Quyền kết hợp | Tài khoản Driver kiêm OrderIntakeClerk, hai tài khoản đơn vai trò đối chứng, đơn của A1 và A2 | Đăng nhập mới từng lượt, tạo đơn, nhận đơn của mình rồi thử nhận thay người khác và thanh toán | Tài khoản kết hợp tạo đơn và nhận đúng phạm vi. Không được nhận thay hay thanh toán. Đối chiếu từng lệnh với hai tài khoản đơn. |
+| TC-12.B | So sánh tốc độ ghi | v0.9.2 và bản ứng viên trên cùng cấu hình máy, bản sao dữ liệu tương đương | Đo theo [quy trình hiệu năng](test_plan.md#đo-hiệu-năng) với 10, 100, 500 đơn | Có 30 mẫu hợp lệ mỗi cỡ mỗi bản, đối soát đúng, so sánh trung vị, p95 và số truy vấn với ngưỡng đã duyệt. |
+| TC-12.C | Đo thời gian chờ khóa | Hai phiên độc lập, cùng cỡ lô và môi trường | Lặp TC-11.B và đối chứng TC-11.E, đo thời gian chờ và tổng thời gian từng phiên | Đúng kết quả nghiệp vụ từng cặp, không khóa chết, tách lỗi hết hạn khỏi từ chối hợp lệ. Báo cáo p95 chờ theo nhóm. |
+| TC-16.B | Nâng cấp có dữ liệu | Bản sao v0.9.2 có bảng đối soát như TC-16.A | Áp dụng bản ứng viên lên bản sao, kiểm tra cấu hình, đối soát và chạy hai luồng | Dữ liệu lịch sử khớp hoặc đổi đúng quy tắc chuyển đổi đã duyệt, hai luồng đạt. |
+| TC-16.C | Quay lui | Có bản sao lưu trước TC-16.B đã thử phục hồi | Mô phỏng dừng triển khai trên bản thử, khôi phục phiên bản cũ và dữ liệu tương ứng vào vùng riêng | Đúng phiên bản và số liệu trước nâng cấp, hai luồng đạt. Ghi thời gian và liệt kê dữ liệu phát sinh sau sao lưu cần xử lý. |

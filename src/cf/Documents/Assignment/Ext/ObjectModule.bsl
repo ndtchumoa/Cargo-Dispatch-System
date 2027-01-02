@@ -69,6 +69,10 @@ Procedure ValidateAssignment(Cancel, IsPosting)
 	EndIf;
 
 	LockPostingResources();
+	If RouteSegment.DeletionMark Then
+		ReportError("The segment is marked for deletion.", "RouteSegment", Cancel);
+		Return;
+	EndIf;
 	TotalWeight = 0;
 	For Each Line In Orders Do
 		Issue = DispatchRules.GetAssignmentLineIssue(Line.Order, RouteSegment, Ref);
@@ -78,6 +82,14 @@ Procedure ValidateAssignment(Cancel, IsPosting)
 			TotalWeight = TotalWeight + Line.Order.Weight;
 		EndIf;
 	EndDo;
+
+	// Deletion marks can be set after the draft selected its vehicle and staff member.
+	If Vehicle.DeletionMark Then
+		ReportError("The vehicle is marked for deletion.", "Vehicle", Cancel);
+	EndIf;
+	If DeliveryStaff.DeletionMark Then
+		ReportError("The staff member is marked for deletion.", "DeliveryStaff", Cancel);
+	EndIf;
 
 	ValidateVehicleState(Cancel);
 
@@ -99,6 +111,10 @@ Procedure LockPostingResources()
 	OrderLock.DataSource = Orders;
 	OrderLock.UseFromDataSource("Ref", "Order");
 	OrderLock.Mode = DataLockMode.Exclusive;
+
+	RouteLock = Locks.Add("Catalog.Route");
+	RouteLock.SetValue("Ref", RouteSegment.Owner);
+	RouteLock.Mode = DataLockMode.Shared;
 
 	VehicleLock = Locks.Add("Catalog.Vehicle");
 	VehicleLock.SetValue("Ref", Vehicle);
@@ -148,7 +164,17 @@ EndProcedure
 
 Procedure UndoPosting(Cancel)
 
-	DispatchRules.SetVehicleOperationalState(Vehicle, Enums.VehicleStatus.Active);
+	Locks = New DataLock;
+	StateLock = Locks.Add("InformationRegister.VehicleOperationalStatus");
+	StateLock.SetValue("Vehicle", Vehicle);
+	StateLock.Mode = DataLockMode.Exclusive;
+	Locks.Lock();
+
+	// Release only this trip. Keep Maintenance or Inactive recorded after posting.
+	If DispatchRules.GetVehicleOperationalState(Vehicle) = Enums.VehicleStatus.InTransit
+		And Not DispatchRules.HasNewerAssignment(Ref) Then
+		DispatchRules.SetVehicleOperationalState(Vehicle, Enums.VehicleStatus.Active);
+	EndIf;
 
 EndProcedure
 

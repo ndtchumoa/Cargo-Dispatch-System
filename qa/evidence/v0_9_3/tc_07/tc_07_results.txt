@@ -1,0 +1,7 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: qa_disp (SystemAdministrator + Dispatcher)
+
+CASE|TC-07.A|PASS|order=Returned events=1 balance=0
+CASE|TC-07.B|PASS|disabled=[The return flow is disabled (Constant AllowReturns). Failed to post "Waybill detail 000000011 dated 1/3/2027 2:04:11 AM"!] noReason=[Comment (reason of return) is required. Failed to post "Waybill detail 000000011 dated 1/3/2027 2:04:11 AM"!]

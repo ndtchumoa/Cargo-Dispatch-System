@@ -1,0 +1,7 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-02.A|PASS|D-1 23:59:59 fee=15,000 D 00:00 fee=25,000
+CASE|TC-02.B|PASS|weight=100 declared=0 added=0 No freight rate is defined for weight 100 kg and distance 50 km on 2026-10-10. / Failed to save: "Order"!

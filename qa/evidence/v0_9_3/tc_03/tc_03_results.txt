@@ -1,0 +1,18 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-03.A|PASS|total=999.99 posted=Yes X=In transit
+CASE|TC-03.B|PASS|total=1000 X=In transit
+CASE|TC-03.C|PASS|600+400.01 Planned weight 1,000.01 kg exceeds the vehicle capacity 1,000 kg. / Failed to post: "Assignment"!
+CASE|TC-03.C|PASS|600+401 Planned weight 1,001 kg exceeds the vehicle capacity 1,000 kg. / Failed to post: "Assignment"!
+CASE|TC-03.D|PASS|Row 2: the order is listed more than once. / Failed to save: "Assignment"!
+CASE|TC-03.E|PASS|missing Vehicle: Vehicle is required. / Failed to post: "Assignment"!
+CASE|TC-03.E|PASS|missing DeliveryStaff: DeliveryStaff is required. / Failed to post: "Assignment"!
+CASE|TC-03.E|PASS|missing Shift: Shift is required. / Failed to post: "Assignment"!
+CASE|TC-03.E|PASS|missing Orders: At least one order is required. / Failed to post: "Assignment"!
+CASE|TC-03.F|PASS|edit while open=[Undo the open assignment before changing the order weight. / Failed to save "Order 00000000015 dated 10/12/2026 6:00:00 AM"!] after undo=[] repost 1050=[Planned weight 1,050 kg exceeds the vehicle capacity 1,000 kg. / Failed to post "Assignment 000000003 dated 10/12/2026 7:00:00 AM"!]
+CASE|TC-03.G|PASS|open=[Undo the open assignment before changing the order route. / Failed to save "Order 00000000016 dated 10/12/2026 6:00:00 AM"!] after undo=[] fee=25,000
+CASE|TC-03.H|PASS|B->P=[Không thể sửa chặng khi tuyến còn phiếu phân công đang mở. / Failed to save "Leg1 (Route segment)"!] length=[Không thể sửa chặng khi tuyến còn phiếu phân công đang mở. / Failed to save "Leg1 (Route segment)"!] pickup=[]
+CASE|TC-03.H|PASS|control: edit segment of unused route

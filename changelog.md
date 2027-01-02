@@ -1,8 +1,37 @@
 # Changelog
 
-This project follows Keep a Changelog and Semantic Versioning. The initial target is 0.9.0. No release is recorded here yet.
+This project follows Keep a Changelog and Semantic Versioning. Dates below refer to the tagged commits.
 
 ## [Unreleased]
+
+### Added
+
+- [Roadmap to v1.0.0](docs/project/roadmap.md) and 18 additional [test cases](qa/test_cases.md), including 10 for the planned v0.9.3 regression cycle.
+
+### Changed
+
+- Rename the project to Cargo Transportation Management System (CTMS) and update repository links and the MI4800 report title.
+- Distinguish the [v0.9.3 acceptance status](qa/acceptance_report.md) from earlier test results.
+
+### Fixed
+
+- Block route changes on assigned orders and segment edits on routes with open assignments.
+- Reject deletion-marked vehicles and staff at posting. Preserve maintenance and inactive states on reversal.
+- Require a completed or returned waybill for each assigned order before manual or automatic vehicle release.
+
+## [0.9.2] - 2026-12-31
+
+### Fixed
+
+- Lock the staff record before checking shift availability during assignment posting. Concurrent verification remains blocked on Training.
+
+## [0.9.1] - 2026-12-31
+
+### Fixed
+
+- Prevent weight changes on open assignments and reject conflicting or empty vehicle state records before posting.
+
+## [0.9.0] - 2026-12-31
 
 ### Added
 
@@ -20,16 +49,10 @@ This project follows Keep a Changelog and Semantic Versioning. The initial targe
 
 ### Fixed
 
-- Lock the staff record before checking shift availability during assignment posting. Concurrent verification remains blocked on Training.
-
-- Prevent weight changes on open assignments and reject conflicting or empty vehicle state records before posting.
-
 - Preserve same-day return timestamps and check driver ownership without granting direct session parameter access.
 - Count posted trips independently of waybills, report returns at their closing time and include movements in the cutoff second.
 
 ### Changed
-
-- Rename the project to Cargo Transportation Management System (CTMS) and update repository links and the MI4800 report title.
 
 - Separate freight and declared value labels, expose waiting and transit weights, and calculate delivery success by vehicle and staff.
 - Simplify BSL comments and retain exported method contracts.

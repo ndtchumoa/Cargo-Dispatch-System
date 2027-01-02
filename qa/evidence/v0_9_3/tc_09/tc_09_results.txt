@@ -1,0 +1,8 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access); qa_disp (SystemAdministrator + Dispatcher)
+
+CASE|TC-09.A|PASS|total=2,025,000 printHasTotal=Yes reportFee=25,000 paid=2,025,000
+CASE|TC-09.C|PASS|edit=[A paid invoice cannot be changed or deleted. / Failed to save "Invoice 000000002 dated 1/3/2027 2:03:21 AM"!] delete=[Failed to save "Invoice 000000002 dated 1/3/2027 2:03:21 AM"!]
+CASE|TC-09.B|PASS|legs=2 billedOrders=1 fee=25,000 renderedRows=144

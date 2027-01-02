@@ -1,0 +1,10 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: qa_disp (SystemAdministrator + Dispatcher)
+
+CASE|TC-06.A|PASS|order=Delivered balance=0 Y=Active blocker=[]
+CASE|TC-06.B|PASS|afterFirst=In transit afterSecond=Active
+CASE|TC-06.C|PASS|Row 1: The previous segment has not been delivered yet. / Failed to post: "Assignment"!
+CASE|TC-06.D|PASS|offset=-1 deliver=[DeliveryTime must not be earlier than PickupTime. / Failed to post "Waybill detail 000000007 dated 10/12/2026 8:00:00 AM"!] waybills=1
+CASE|TC-06.D|PASS|offset=0 deliver=[] waybills=2

@@ -35,5 +35,6 @@ Giám đốc đối chiếu [ba báo cáo](../technical/architecture.md) theo c�
 - Chưa ghi sổ hoặc chưa chọn dòng thì kiểm tra trạng thái phân công và vùng chọn.
 - Tài xế không thấy phân công thì đối chiếu tài khoản, `DeliveryStaff.UserName` và [quyền đọc](../technical/permissions.md).
 - Khi báo quá tải, tách lô hoặc đổi xe, sau đó kiểm tra lại tổng kg và ca.
-- Cần sửa khối lượng đơn đang chờ thì nhờ điều phối viên hủy ghi sổ phân công đang mở nếu chưa có vận đơn liên kết. Sau khi sửa, kiểm tra lại cước và tổng tải trước khi ghi sổ.
+- Nếu cần đổi tuyến hoặc khối lượng đơn đang chờ, nhờ điều phối viên hủy ghi sổ phiếu đang mở khi chưa có vận đơn liên kết. Kiểm tra lại chặng, cước và tổng tải trước khi ghi sổ lại. Muốn sửa chặng trong danh mục, kiểm tra cả các phiếu khác đang dùng tuyến.
+- Nếu xe chưa được trả sau khi giao hàng, đối chiếu từng đơn trên phiếu, kể cả đơn chưa nhận. Chỉ trả xe khi tất cả các đơn đã giao xong chặng hoặc đã hoàn trả. Khi xe đang bảo trì, hủy ghi sổ không đưa xe về trạng thái sẵn sàng.
 - Nếu xe bị từ chối, đối chiếu trạng thái danh mục với sổ vận hành. Chọn xe khác khi xe đang đi, bảo trì, ngừng hoạt động hoặc bản ghi thiếu trạng thái.

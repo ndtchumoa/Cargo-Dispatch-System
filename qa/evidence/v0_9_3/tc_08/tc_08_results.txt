@@ -1,0 +1,11 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-08.A|PASS|lines=2
+CASE|TC-08.B|PASS|order Pending processing: Row 1: the order is not fully delivered. / Failed to save: "Invoice"!
+CASE|TC-08.B|PASS|order In transit: Row 1: the order is not fully delivered. / Failed to save: "Invoice"!
+CASE|TC-08.B|PASS|order Pending processing: Row 1: the order is not fully delivered. / Failed to save: "Invoice"!
+CASE|TC-08.B|PASS|order Delivered already invoiced: Row 1: the order is already invoiced. / Failed to save: "Invoice"!
+CASE|TC-08.C|PASS|two senders=[Row 2: the Sender differs from the invoice Customer. / Failed to save: "Invoice"!] duplicate=[Row 2: duplicate order. / Failed to save: "Invoice"!]

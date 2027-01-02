@@ -1,6 +1,8 @@
 # Kiểm thử Cargo Transportation Management System
 
-[Bảng kiểm thử theo tình huống](test_cases.md) gồm ca hợp lệ, không hợp lệ, giá trị biên và ngoại lệ của 15 nhóm kiểm thử.
+[Phiếu chạy thử v0.9.3](manual_run.md) gồm 66 ca, hướng dẫn chụp bằng chứng và mẫu ghi kết quả.
+
+[Bảng kiểm thử theo tình huống](test_cases.md) gồm ca hợp lệ, không hợp lệ, giá trị biên và ngoại lệ của 16 nhóm kiểm thử. Trong 74 biến thể, 66 thuộc vòng v0.9.3 và 8 dành cho các mốc sau. Xem [phạm vi theo phiên bản](traceability_matrix.md) và [lộ trình](../docs/project/roadmap.md).
 
 [Thiết lập dữ liệu](../docs/guides/setup.md) · [Kịch bản](test_plan.md) · [Kết quả](test_results.md) · [Thực nghiệm và báo cáo](demo_experiments.md) · [Tiêu chí chất lượng](../rules.md#qa)
 
@@ -24,7 +26,7 @@ Tỷ lệ đạt bằng số Passed chia tổng Passed và Failed. Nếu mẫu s
 
 ## Bằng chứng và lỗi
 
-Ví dụ đường dẫn từ gốc kho là `qa/evidence/v0_9_0/tc_03/tc_03_capacity_exceeded.png`. Có thể dùng ảnh, video, log đã lọc, truy vấn đối soát, báo cáo tự động, bảng đối chiếu mong đợi và thực tế, bản in hoặc báo cáo xuất. Chỉ đính kèm bằng chứng thật đã xử lý dữ liệu nhạy cảm.
+Ví dụ đường dẫn từ gốc kho là `qa/evidence/v0_9_3/tc_11/tc_11_b.txt`. Có thể dùng ảnh, video, log đã lọc, truy vấn đối soát, báo cáo tự động, bảng đối chiếu mong đợi và thực tế, bản in hoặc báo cáo xuất. Chỉ đính kèm bằng chứng thật đã xử lý dữ liệu nhạy cảm.
 
 Theo dõi lỗi trên GitHub Issues. Dùng mức Blocker khi không thể tiếp tục, Critical cho mất dữ liệu, sai tiền hoặc sai quyền, Major cho lỗi luồng chính, Minor cho chức năng phụ và Trivial cho lỗi trình bày. Luồng chuẩn là Open → In Progress → Resolved → Verified → Closed. Dùng Reopened, Duplicate, Rejected hoặc Deferred khi phù hợp, ghi rõ lý do.
 

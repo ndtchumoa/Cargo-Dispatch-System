@@ -1,0 +1,18 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access); qa_clerk (OrderIntakeClerk only, thin client)
+
+CASE|TC-13.A|PASS|weight=100 declared=0 added=1 fee=25,000 status=Pending processing invoiceEmpty=Yes
+CASE|TC-13.B|PASS|weight=100 declared=0 added=0 Sender and Recipient must be different customers. / Failed to save: "Order"!
+CASE|TC-13.C|PASS|weight=100 declared=0 added=0 Sender is required. / Failed to save: "Order"!
+CASE|TC-13.C|PASS|weight=100 declared=0 added=0 Recipient is required. / Failed to save: "Order"!
+CASE|TC-13.D|PASS|weight=0 declared=0 added=0 Weight must be greater than 0. / Failed to save: "Order"!
+CASE|TC-13.E|PASS|weight=0 declared=0 added=0 Weight must be greater than 0. / Failed to save: "Order"!
+CASE|TC-13.F|PASS|negative declared value not retained: 0
+CASE|TC-13.F|PASS|weight=100 declared=0 added=1 fee=25,000 status=Pending processing invoiceEmpty=Yes
+CASE|TC-13.G|PASS|weight=100 declared=0 added=0 Sender is marked for deletion. / Failed to save: "Order"!
+CASE|TC-13.G|PASS|weight=100 declared=0 added=0 Recipient is marked for deletion. / Failed to save: "Order"!
+NOTE TC-13.E in-memory value after assigning -0.01: 0
+NOTE TC-13.F in-memory value after assigning -1: 0
+CASE|TC-13.A|PASS|as OrderIntakeClerk

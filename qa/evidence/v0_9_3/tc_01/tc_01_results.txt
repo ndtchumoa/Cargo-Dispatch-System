@@ -1,0 +1,17 @@
+# 2027-01-03 (UTC+7), Windows, 1C:Enterprise Training 8.3.25.1560, file mode
+# Source: ac772bd + uncommitted working tree src/cf (blobs listed in qa/test_results.md)
+# Method: temporary server-side harness on a copy of src/cf; object/service layer, no UI interaction
+# Role: infobase without users (full access)
+
+CASE|TC-01.A|PASS|weight=99 declared=0 added=1 fee=9,900 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.A|PASS|weight=99.99 declared=0 added=1 fee=9,999 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.A|PASS|weight=100 declared=0 added=1 fee=15,000 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.A|PASS|weight=199.99 declared=0 added=1 fee=29,999 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.A|PASS|weight=200 declared=0 added=1 fee=40,000 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.B|PASS|weight=100 declared=0 added=1 fee=49,995 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.B|PASS|weight=100 declared=0 added=0 No freight rate is defined for weight 100 kg and distance 100 km on 2026-10-12. / Failed to save: "Order"!
+CASE|TC-01.C|PASS|weight=1,999.99 declared=0 added=1 fee=399,998 status=Pending processing invoiceEmpty=Yes
+CASE|TC-01.C|PASS|weight=2,000 declared=0 added=0 No freight rate is defined for weight 2,000 kg and distance 50 km on 2026-10-12. / Failed to save: "Order"!
+CASE|TC-01.D|PASS|tiers=4>4 fee=25,000 Tier 4 overlaps 2 other tier(s) in the same effective period. Failed to save: "Freight rate table"!
+NOTE TC-01.B route distance=99.99
+NOTE TC-01.B route distance=100

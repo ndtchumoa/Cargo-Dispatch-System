@@ -88,7 +88,7 @@ Bộ kiểm thử có 74 biến thể thuộc [16 nhóm](test_plan.md). Vòng v0
 
 ## Bổ sung cho v0.9.3
 
-Các tiêu chí về sửa tuyến, giữ xe và danh mục đánh dấu xóa là đề xuất cần chủ nghiệp vụ xác nhận trước khi kết luận. Khi thử từ chối, kiểm tra cả dữ liệu sau khi mở lại và khả năng thực hiện thao tác hợp lệ tiếp theo.
+Chủ dự án đã [duyệt sáu quy tắc phân công](acceptance_report.md#sáu-quy-tắc-đã-duyệt) ngày 2027-01-03. Khi thử từ chối, kiểm tra cả dữ liệu sau khi mở lại và khả năng thực hiện thao tác hợp lệ tiếp theo.
 
 | Mã kiểm thử | Mục tiêu | Điều kiện đầu vào | Các bước thực hiện | Kết quả mong đợi |
 | --- | --- | --- | --- | --- |

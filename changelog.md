@@ -4,6 +4,11 @@ This project follows Keep a Changelog and Semantic Versioning. Dates below refer
 
 ## [Unreleased]
 
+### Release candidate v0.9.3
+
+- [Acceptance review](qa/acceptance_report.md) pending owner approval. All 60 executed cases passed. Six concurrency cases (TC-11.A–F) remain blocked. The exception applies only to v0.9.3.
+- v0.10.0 requires two-session verification and resolution of any discrepancies in all six cases.
+
 ### Added
 
 - [Roadmap to v1.0.0](docs/project/roadmap.md) and 18 additional [test cases](qa/test_cases.md), including 10 for the planned v0.9.3 regression cycle.

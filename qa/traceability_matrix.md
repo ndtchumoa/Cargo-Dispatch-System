@@ -25,7 +25,7 @@
 
 - Trước khi thay đổi, tìm các dòng chứa quy tắc liên quan và lấy hợp các mã TC để chọn ca hồi quy. Ví dụ thay đổi BR-12 cần xem FR-10, FR-11 và FR-12.
 - Với TC-13 và TC-14, đối chiếu từng biến thể trong [biên bản](test_results.md). Với TC-15, lưu kết quả dựng mới và [hai luồng thử nhanh](README.md) cùng mã commit.
-- Có 16/16 yêu cầu đề xuất liên kết ít nhất một mã TC. Đây là số liên kết thiết kế theo yêu cầu. Chỉ tính tỷ lệ bao phủ thực thi khi chốt phạm vi và có kết quả theo [quy tắc QA](README.md).
+- Có 16/16 yêu cầu đề xuất liên kết ít nhất một mã TC. Đây là số liên kết thiết kế theo yêu cầu. Ở v0.9.3, 12 FR và NFR-01, NFR-03, NFR-04 có ít nhất một ca đã chạy, đạt 15/16 (93,75%). NFR-02 còn bị chặn. Xem [giới hạn và ngoại lệ](acceptance_report.md).
 
 ## Truy vết 18 ca bổ sung
 

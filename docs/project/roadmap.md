@@ -6,8 +6,8 @@ Dùng v0.9.2 (`3eada76`) làm mốc so sánh. Các tuần tính từ lúc chốt
 
 | Thời điểm | Mục tiêu và thứ tự xử lý | Điều kiện chuyển bước |
 | --- | --- | --- |
-| Tuần 1–3 · v0.9.3 | Bảo toàn phân công. Chuẩn bị hai phiên ngay tuần đầu, chốt thời điểm trả xe và quy tắc sửa tuyến. Kiểm tra đổi tải, sửa chặng, hủy phiếu và tranh chấp | Đối chiếu đủ [66 ca](../../qa/test_results.md), gồm TC-15.A và TC-16.A. Nếu vẫn thiếu môi trường hai phiên, ghi riêng [ngoại lệ TC-11.A–F](../../qa/acceptance_report.md#ngoại-lệ-tc-11-cho-v093) khi xét phát hành. Không còn sai lệch phiếu, xe hoặc số dư |
-| Tuần 4–5 · v0.10.0 | Chủ nghiệp vụ chốt [ADR-002](../decisions/adr_002_invoice_amount_policy.md), phân biệt cước, giá trị khai báo và tiền thu hộ. Duyệt [quyền hiệu lực](../technical/permissions.md) | TC-08.D, TC-09.D, TC-10.C–D đạt. Cập nhật kỳ vọng TC-09.A theo quyết định, đối chiếu hóa đơn, bản in và báo cáo theo tuyến |
+| Tuần 1–3 · v0.9.3 | Đã chốt sáu quy tắc phân công. [60/66 ca đạt](../../qa/test_results.md), gồm TC-15.A và TC-16.A | Trình duyệt theo [ngoại lệ TC-11.A–F](../../qa/acceptance_report.md#ngoại-lệ-tc-11-cho-v093) dành riêng cho v0.9.3 |
+| Tuần 4–5 · v0.10.0 | Ưu tiên gỡ chặn TC-11, kiểm tra hai phiên và sửa sai lệch nếu có. Chủ nghiệp vụ chốt [ADR-002](../decisions/adr_002_invoice_amount_policy.md), phân biệt cước, giá trị khai báo và tiền thu hộ. Duyệt [quyền hiệu lực](../technical/permissions.md) | TC-11.A–F phải đạt, có log chồng lấn và đối soát sau ghi. TC-08.D, TC-09.D, TC-10.C–D đạt. Cập nhật kỳ vọng TC-09.A theo quyết định, đối chiếu hóa đơn, bản in và báo cáo theo tuyến |
 | Tuần 6 · v0.10.1 | Đo lại cùng dữ liệu, ưu tiên giảm truy vấn lặp khi ghi sổ và thời gian chờ khóa | TC-12.B–C đạt ngưỡng đã duyệt, không làm sai kết quả TC-03, TC-04 và TC-11 |
 | Tuần 7–8 · v1.0.0-rc.1 | Chạy đủ 74 ca trên ứng viên, diễn tập nâng cấp và quay lui TC-16.B–C | Có bằng chứng theo phiên bản, đối soát dữ liệu và [biên bản nghiệm thu](../../qa/acceptance_report.md) |
 | Sau nghiệm thu · v1.0.0 | Chốt hồ sơ bàn giao và phiên bản chính thức | Chủ dự án duyệt phát hành đúng commit đã kiểm tra |

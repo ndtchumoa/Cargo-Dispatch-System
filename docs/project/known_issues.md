@@ -8,8 +8,8 @@
 | Quyền tài xế | TC-10 đã đạt ở lớp dịch vụ, chưa kiểm tra đủ biểu mẫu | Xác minh danh sách và lệnh trên giao diện theo từng vai trò |
 | Hoàn trả | TC-07 đạt với dữ liệu mới. Ngày trả cũ có thể thiếu giờ | Sao lưu và kiểm tra dữ liệu lịch sử trước khi cập nhật. TC-15 đã đạt trên clone sạch |
 | Phân công | TC-03.F và TC-04.E đã đạt trên bản sửa. Vẫn còn rủi ro tài nguyên đánh dấu xóa và ghi đồng thời | [Rà soát và kiểm tra lại](../technical/assignment_review.md) |
-| Cạnh tranh khi ghi | Kiểm tra tuần tự chưa chứng minh an toàn khi hai phiên tranh cùng tài nguyên | [TC-11.A–F `Blocked` ở v0.9.3](../../qa/test_results.md#tc-11-chưa-đạt-ở-v093). Chạy trên môi trường hai phiên, gồm nhận trùng vận đơn theo [ADR-001](../decisions/adr_001_shipment_tracking_model.md) |
-| Tuyến đã phân công | Có nguy cơ lệch chặng giữa đơn, phiếu và vận đơn | Xác nhận chính sách sửa tuyến rồi chạy TC-03.G–H |
+| Cạnh tranh khi ghi | Kiểm tra tuần tự chưa chứng minh an toàn khi hai phiên tranh cùng tài nguyên | [TC-11.A–F `Blocked` ở v0.9.3](../../qa/test_results.md#tc-11-chưa-đạt-ở-v093). Ưu tiên xử lý ở v0.10.0. Chỉ đóng khi cả sáu ca đạt trên môi trường hai phiên, gồm nhận trùng vận đơn theo [ADR-001](../decisions/adr_001_shipment_tracking_model.md) |
+| Tuyến đã phân công | Có nguy cơ lệch chặng giữa đơn, phiếu và vận đơn | [Đã duyệt chính sách](../../qa/acceptance_report.md#sáu-quy-tắc-đã-duyệt), TC-03.G–H đạt ở lớp đối tượng |
 | Giải phóng xe | Cần phân biệt đơn chưa nhận với đơn đã hoàn tất và tránh ghi đè bảo trì | So sánh TC-04.F–G với TC-06.B, đối chiếu sổ và phiếu mở |
 | Tài nguyên đánh dấu xóa | Phiếu nháp có thể giữ tham chiếu cũ | Thử TC-04.H–I trước và sau thay đổi danh mục |
 | Dữ liệu mô phỏng | [DemoData](../../src/cf/CommonModules/DemoData/Ext/Module.bsl) dừng khi kỳ đã có đơn. Sau một lô thành công một phần, chạy lại có thể không tạo các đơn thiếu | Giữ kết quả lô, tái lập trên infobase thử mới với cùng dữ liệu nền |

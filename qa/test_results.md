@@ -1,16 +1,16 @@
 # Biên bản kiểm thử
 
-## Vòng dự kiến v0.9.3
+## Kết quả v0.9.3
 
-Chưa chọn commit ứng viên. Trong 66 biến thể: 59 `Passed`, 6 `Blocked` (TC-11.A–F), 1 `Not Run` (TC-15.A). Đã thực thi 59/66 (89,4%), tất cả ca đã thực thi đều đạt. Tám ca thuộc [các mốc sau](traceability_matrix.md) nằm ngoài mẫu số.
+Ứng viên `39392dd` có 60 `Passed`, 6 `Blocked` (TC-11.A–F), 0 `Not Run`. Đã chạy 60/66 ca (90,9%), đạt 60/60 ca đã chạy. Tám ca thuộc [các mốc sau](traceability_matrix.md) nằm ngoài mẫu số.
 
-**Cách chạy ngày 2027-01-03 (UTC+7).** Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Nguồn là `ac772bd` cộng working tree chưa commit, xem [blob các module](#kiểm-tra-cấu-hình-v093). Bản sao `src/cf` được gắn mã thử tạm ngoài Git, gọi đối tượng và dịch vụ phía máy chủ trên infobase thử với dữ liệu giả ngày D = 12/10/2026 theo [kịch bản](test_cases.md).
+**Cách chạy ngày 2027-01-03 (UTC+7).** Windows, 1C:Enterprise Training 8.3.25.1560, chế độ tệp. Riêng [TC-15.A](evidence/v0_9_3/tc_15/tc_15_clean_clone.md) chạy từ clone sạch tại `39392dd`. Nguồn của 59 ca trước là `ac772bd` cộng working tree chưa commit, xem [blob các module](#kiểm-tra-cấu-hình-v093). Bản sao `src/cf` được gắn mã thử tạm ngoài Git, gọi đối tượng và dịch vụ phía máy chủ trên infobase thử với dữ liệu giả ngày D = 12/10/2026 theo [kịch bản](test_cases.md).
 
 Giới hạn của kết quả:
 
 - Chưa thao tác qua giao diện, kể cả nhập liệu của TC-13.
 - TC-13.B–G chạy bằng quyền đầy đủ, không phải `OrderIntakeClerk` như [kế hoạch](test_plan.md#tc-13).
-- Kỳ vọng của TC-03.G–H và TC-04.F–I là đề xuất trong [bộ ca](test_cases.md#bổ-sung-cho-v093). `Passed` ở đây nghĩa là khớp đề xuất, còn chờ chủ nghiệp vụ xác nhận.
+- Chủ dự án đã [duyệt sáu quy tắc](acceptance_report.md#sáu-quy-tắc-đã-duyệt) của TC-03.G–H và TC-04.F–I ngày 2027-01-03.
 
 | Mã | Vai trò | Trạng thái | Thực tế | Bằng chứng |
 | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Giới hạn của kết quả:
 | TC-14.F | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Thứ tự không bắt đầu từ 1 hoặc bị khuyết bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
 | TC-14.G | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Độ dài 0 và −1 bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
 | TC-14.H | Quản trị đầy đủ (infobase chưa có người dùng) | Passed | Điểm đầu trùng điểm cuối bị chặn | [log](evidence/v0_9_3/tc_14/tc_14_results.txt) |
-| TC-15.A | — | Not Run | Cần commit ứng viên và clone sạch, thay đổi hiện chưa commit | — |
+| TC-15.A | SystemAdministrator + Dispatcher, kiểm tra đăng nhập theo vai trò | Passed | Clone sạch trước và sau. CheckConfig đạt, 2 lượt giao, 1 lượt trả, 1 hóa đơn Paid 25.000 VND khớp bản in và báo cáo | [Log](evidence/v0_9_3/tc_15/tc_15_clean_clone.md) |
 | TC-16.A | SystemAdministrator + Dispatcher | Passed | Bản phục hồi khớp nguồn, hai luồng thử nhanh đạt, nguồn không đổi | [log](evidence/v0_9_3/tc_16/tc_16_restore.txt) |
 
 ### TC-12.A ở v0.9.3
